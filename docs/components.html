@@ -29,7 +29,7 @@ document.addEventListener('click', (e) => {
   startTour([
     { title: 'Boas-vindas à Agenda', mark: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/></svg>',
       text: ['A Agenda reúne os contatos da equipe num lugar só, com busca e importação de planilhas.', 'Quer conhecer o básico? O tour leva menos de um minuto.'] },
-    { target: '#ex-tour-search', title: 'Busca', text: 'Por nome, e-mail ou empresa. A lista filtra enquanto você digita.',
+    { target: '#ex-tour-search', title: 'Busca', text: 'Por nome, e-mail ou empresa. A lista filtra durante a digitação.',
       action: 'Digite um nome na busca', done: () => !!document.querySelector('#ex-tour-search input').value.trim() },
     { target: '#ex-tour-import', title: 'Importação', text: 'Linhas com problema aparecem primeiro, para corrigir antes de entrar na agenda.', action: 'Clique em Importar', click: true },
     { target: '#ex-tour-start', title: 'Fim do tour', text: 'O tour pode ser repetido por este botão.' },
@@ -204,10 +204,10 @@ document.addEventListener('click', (e) => {
         <div class="demo" data-code><div class="demo-stage column">
 <div class="alert" role="status"><i data-icon="info"></i><div class="alert-body">A planilha tem 1.284 linhas. As colunas foram reconhecidas pelo cabeçalho.</div></div>
 <div class="alert warn" role="status"><i data-icon="alert-triangle"></i><div class="alert-body"><span class="alert-title">14 linhas sem e-mail.</span> A pessoa entra no cadastro, mas não recebe convites. Complete o e-mail ou siga mesmo assim.</div></div>
-<div class="alert crit" role="alert"><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title">Não foi possível salvar agora.</span> Seus dados continuam no formulário. Tente de novo em instantes. Código: ERR-7F3A<div class="alert-actions"><button type="button" class="btn xs">Tentar de novo</button></div></div></div>
+<div class="alert crit" role="alert"><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title">Não foi possível salvar agora.</span> Os dados continuam no formulário. Tentar de novo repete o envio. Código: ERR-7F3A<div class="alert-actions"><button type="button" class="btn xs">Tentar de novo</button></div></div></div>
 <div class="alert ok" role="status"><i data-icon="check-circle"></i><div class="alert-body">Importação concluída: 1.270 pessoas novas e 14 atualizadas.</div></div>
 <div class="alert neutral"><i data-icon="info"></i><div class="alert-body">Os dados desta tela são fictícios.</div></div>
-<div class="alert brand"><i data-icon="lightbulb"></i><div class="alert-body"><span class="alert-title">Dica.</span> Calibre o modelo com uma empresa que você conhece para estreitar a faixa.</div></div>
+<div class="alert brand"><i data-icon="lightbulb"></i><div class="alert-body"><span class="alert-title">Dica.</span> Uma empresa com valores conhecidos calibra o modelo e estreita a faixa.</div></div>
         </div></div>
         <p class="class-list"><code>.alert</code> + <code>brand</code> · <code>warn</code> · <code>crit</code> · <code>ok</code> · <code>neutral</code> · <code>.alert-body</code> · <code>.alert-title</code> · <code>.alert-actions</code></p>
       </section>
@@ -259,7 +259,6 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
   <div class="chip-group"><span class="chip"><button type="button" class="chip-label">Com problemas</button><button type="button" class="chip-remove" aria-label="Remover filtro Com problemas"><i data-icon="x"></i></button></span></div>
   <span class="spacer"></span>
   <button type="button" class="btn icon" aria-label="Corrigir automaticamente" data-tooltip="Corrigir automaticamente"><i data-icon="wand"></i></button>
-  <button type="button" class="btn icon ghost" aria-label="Altura da linha" data-tooltip="Altura da linha"><i data-icon="rows"></i></button>
   <button type="button" class="btn ghost"><i data-icon="columns"></i>Colunas</button>
 </div>
 <div class="popover filter-panel" id="ex-filters" role="dialog" aria-label="Filtros" data-draggable>
@@ -291,7 +290,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </div></div>
         <p class="class-list"><code>.table-wrap</code> (<code>.table-cards</code>: lista de cartões no celular, com <code>data-label</code> nas células) · <code>.table-header</code> · <code>.table-toolbar</code> (<code>.spacer</code>) · <code>.filter-panel</code> · <code>.filter-group</code> · <code>.filter-option</code> · <code>.filter-count</code> · <code>.table</code> (<code>.compact</code>) · <code>.cell-main</code> · <code>.numeric</code> · <code>.select-col</code> · <code>.cell-crit</code> · <code>.cell-warn</code> · <code>.cell-info</code> · <code>.cell-edited</code> · <code>.cell-empty</code> · <code>.cell-derived</code> · <code>.cell-diff</code> · <code>.cell-link</code> · <code>tr.row-deleted</code> · <code>tr.row-current</code> · <code>.sticky-col</code> (<code>.last</code>) · <code>th[scope=row]</code> · <code>.th-filter</code> · <code>.col-resize</code> · <code>.table-wrap.scroll</code> · <code>.select-all-banner</code> · <code>.rows-per-page</code> · <code>.pagination</code> · <code>.pages</code> · <code>.bulk-bar</code></p>
         <ul class="docs-list">
-          <li>A tabela é o conteúdo principal da tela. Acima dela fica uma barra de uma linha (<code>.table-toolbar</code>) com a busca, o botão Filtros e os filtros ativos como chips; as opções de exibição (correção automática, altura da linha, colunas) ficam à direita, depois de <code>.spacer</code>. Fora do cartão, a barra não tem borda; dentro de <code>.table-wrap</code>, é a primeira linha do cartão.</li>
+          <li>A tabela é o conteúdo principal da tela. Acima dela fica uma barra de uma linha (<code>.table-toolbar</code>) com a busca, o botão Filtros e os filtros ativos como chips; as ações da tabela (correção automática, colunas) ficam à direita, depois de <code>.spacer</code>. A densidade e a altura da linha não entram na barra: ficam só no painel Aparência. Fora do cartão, a barra não tem borda; dentro de <code>.table-wrap</code>, é a primeira linha do cartão.</li>
           <li>O botão Filtros abre o painel <code>.popover.filter-panel</code> por cima da tabela, sem diminuir a largura nem a altura dela. Cada grupo é um <code>fieldset.filter-group</code> com <code>legend</code>, e cada opção é um <code>label.filter-option</code> com a casinha, o nome e o número de linhas (<code>.filter-count</code>). Os filtros marcados aparecem também como chips na barra. O painel fecha com Esc ou com um clique fora. Com <code>data-draggable</code>, o painel se move pelo título (<code>.popover-title</code>), para mostrar o que está embaixo sem fechar; depois de movido, dispara o evento <code>grin:moved</code> com a posição. A altura máxima do painel cabe na janela, e o conteúdo rola dentro dele. Um grupo de nível de problema leva o ícone e o tom do nível na <code>legend</code> (<code>legend.crit</code>, <code>legend.warn</code>, <code>legend.info</code>).</li>
           <li>A altura da linha segue a densidade: 36 px na compacta (padrão) e 48 px na confortável (<code>--row-h</code>). O cabeçalho tem a mesma altura da linha. <code>.table.compact</code> mantém as linhas de 36 px mesmo na densidade confortável.</li>
           <li>Uma situação dentro da célula (<code>.badge</code>) aparece só com ícone e texto, sem a pílula, porque a pílula se repetiria em todas as linhas. O ícone fica, para que a situação não dependa só da cor.</li>
@@ -329,14 +328,14 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 <button type="button" class="btn" data-open="ex-drawer">Abrir registro</button>
 <dialog class="dialog" id="ex-dialog" aria-labelledby="ex-dialog-title">
   <div class="dialog-header"><span class="dialog-icon crit"><i data-icon="trash"></i></span><h2 id="ex-dialog-title">Excluir 3 pessoas?</h2><button type="button" class="btn icon ghost xs" aria-label="Fechar" data-close><i data-icon="x"></i></button></div>
-  <div class="dialog-body"><p>As 3 pessoas saem das listas e dos eventos. Você pode desfazer por 30 dias na Lixeira.</p></div>
+  <div class="dialog-body"><p>As 3 pessoas saem das listas e dos eventos. A Lixeira guarda a exclusão por 30 dias.</p></div>
   <div class="dialog-footer"><button type="button" class="btn" data-close autofocus>Cancelar</button><button type="button" class="btn danger" data-close>Excluir 3 pessoas</button></div>
 </dialog>
 <dialog class="drawer" id="ex-drawer" aria-labelledby="ex-drawer-title">
   <div class="drawer-header"><span class="avatar lg ok">AL</span><div class="drawer-heading"><h2 id="ex-drawer-title">Ana Lima</h2><span class="text-secondary">Diretora de TI · Norte Sul</span></div><button type="button" class="btn icon ghost" aria-label="Fechar" data-close><i data-icon="x"></i></button></div>
   <div class="drawer-body">
     <div class="facts"><div><small>Eventos</small><b>4</b></div><div><small>Atualizado</small><b>há 5 min</b></div></div>
-    <div class="alert warn"><i data-icon="alert-triangle"></i><div class="alert-body">O telefone tem só 8 dígitos. Confira o DDD.</div></div>
+    <div class="alert warn"><i data-icon="alert-triangle"></i><div class="alert-body">O telefone tem só 8 dígitos. Pode faltar o DDD.</div></div>
     <div>
       <div class="field-row"><label class="field-label" for="ex-dr-name">Nome</label><input class="input" id="ex-dr-name" value="Ana Lima"></div>
       <div class="field-row"><label class="field-label" for="ex-dr-email">E-mail</label><input class="input" id="ex-dr-email" value="ana.lima@nortesul.com.br"></div>
@@ -413,7 +412,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 <div class="popover appearance" id="ex-appearance" data-appearance></div>
 <div class="popover help-menu" id="ex-help" role="dialog" aria-label="Ajuda">
   <button type="button" class="menu-item"><i data-icon="map"></i><span class="menu-label">Tour guiado</span></button>
-  <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.1</a></span></div>
+  <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.2</a></span></div>
 </div>
         </div></div>
         <p class="class-list"><code>[data-popover="help"]</code> com <code>.popover.help-menu</code> · <code>.menu-item</code> · <code>.help-about</code> · <code>[data-theme-toggle]</code> (sol ou lua, colocado pelo <code>theme.js</code>) · <code>.popover.appearance[data-appearance]</code> com <code>components/appearance/appearance.js</code>. As três partes são obrigatórias em toda ferramenta e ficam no rodapé da barra lateral, em todas as telas, nesta ordem: Ajuda, tema, Aparência. O painel Ajuda tem os itens de ajuda da ferramenta (tour guiado, documentação) e, no fim, o bloco Sobre (<code>.help-about</code>) com o nome, a versão e o autor da ferramenta e a versão do Grin. A assinatura da ferramenta fica só ali. Escolher um item fecha o painel. A assinatura no fim da página (<code>.app-footer</code>) fica só em sites de documentação, como o do Grin. Veja <a href="installation.html#required">Instalação</a>.</p>
@@ -446,8 +445,8 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         <div class="demo" data-code><div class="demo-stage column">
 <article class="prose">
   <h3>Importar convidados de uma planilha</h3>
-  <p class="lead">Leva cerca de 5 minutos. Você precisa de uma planilha com nome e e-mail.</p>
-  <p>Confira se a primeira linha tem os nomes das colunas. Linhas sem e-mail entram como pendência.</p>
+  <p class="lead">Leva cerca de 5 minutos. A importação precisa de uma planilha com nome e e-mail.</p>
+  <p>A primeira linha precisa ter os nomes das colunas. Linhas sem e-mail entram como pendência.</p>
   <ul><li>Formatos aceitos: .xlsx e .csv.</li><li>Até 5.000 linhas por arquivo.</li></ul>
   <blockquote>A planilha original nunca é alterada.</blockquote>
   <dl><dt>Tempo</dt><dd>5 minutos</dd><dt>Precisa de</dt><dd>Planilha com nome e e-mail</dd></dl>
@@ -465,8 +464,8 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
   <li class="step"><span class="step-title">Revisão</span></li>
 </ol>
 <ol class="steps">
-  <li class="step" data-state="done"><span class="step-title">Escolha a planilha</span><div class="step-body"><p>convidados-novembro.xlsx · 1.284 linhas</p></div></li>
-  <li class="step" data-state="current" aria-current="step"><span class="step-title">Confira as colunas <span class="badge brand">Agora</span></span><div class="step-body"><p>Diga qual coluna é o nome e qual é o e-mail.</p><div class="row"><button type="button" class="btn primary">Continuar</button></div></div></li>
+  <li class="step" data-state="done"><span class="step-title">Planilha</span><div class="step-body"><p>convidados-novembro.xlsx · 1.284 linhas</p></div></li>
+  <li class="step" data-state="current" aria-current="step"><span class="step-title">Colunas <span class="badge brand">Agora</span></span><div class="step-body"><p>Cada coluna recebe o seu campo, como o nome e qual é o e-mail.</p><div class="row"><button type="button" class="btn primary">Continuar</button></div></div></li>
   <li class="step"><span class="step-title">Corrija as pendências</span><div class="step-body"><p>Linhas sem e-mail ou empresa aparecem primeiro.</p></div></li>
 </ol>
         </div></div>
@@ -546,7 +545,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
           <li>O primeiro passo sem alvo é a boas-vindas. Ele aparece como um cartão maior, de até 480 px, no centro da tela, também no celular. Não entra na contagem e oferece "Começar o tour" e "Agora não".</li>
           <li>A boas-vindas tem o título "Boas-vindas a" e o nome da ferramenta e dois parágrafos curtos (<code>text</code> aceita uma lista). O primeiro diz o que a ferramenta faz e com quais dados. O segundo oferece o tour, diz quanto tempo leva e qual exemplo ele usa. <code>mark</code> recebe o desenho do logo da ferramenta em SVG. <code>list</code> é opcional.</li>
           <li>Os passos seguintes têm uma ou duas frases que dizem o que é a parte destacada e para que serve. <code>action</code> diz o que fazer, começando por um verbo.</li>
-          <li>O passo com <code>action</code> diz o que a pessoa faz na tela, num quadro abaixo do texto. Com <code>click: true</code>, o tour espera o clique no alvo; o clique segue para a própria tela. Com <code>done</code>, uma função que devolve <code>true</code> quando a tarefa está feita, o tour confere a tela a cada 250 ms. Enquanto o passo espera, o recorte pulsa e "Próximo" fica esmaecido. Feita a ação, o cartão continua aberto, mostra "Feito. Clique em Próximo para continuar." e libera "Próximo". O tour nunca avança sozinho: quem lê devagar ou ainda está digitando não perde o passo.</li>
+          <li>O passo com <code>action</code> diz o que a pessoa faz na tela, num quadro abaixo do texto. Com <code>click: true</code>, o tour espera o clique no alvo; o clique segue para a própria tela. Com <code>done</code>, uma função que devolve <code>true</code> quando a tarefa está feita, o tour confere a tela a cada 250 ms. Enquanto o passo espera, o recorte pulsa e "Próximo" fica esmaecido. Feita a ação, o cartão continua aberto, mostra "Feito. Próximo segue para o passo seguinte." e libera "Próximo". O tour nunca avança sozinho: quem lê devagar ou ainda está digitando não perde o passo.</li>
           <li>O tour não troca de tela sozinho. Quem navega e preenche é a pessoa. "Voltar" só aparece quando o passo anterior está na tela de agora.</li>
           <li>Fora do recorte, o clique é segurado. O cartão balança e diz o que fazer. Dentro do recorte, o clique só passa nos passos que esperam uma ação.</li>
           <li>Um alvo dentro da barra lateral abre a gaveta da barra no celular e a fecha no passo seguinte. Em tela estreita (abaixo de 600 px), o cartão vira uma folha presa embaixo ou em cima, e a página rola para o alvo ficar no espaço livre.</li>
@@ -612,7 +611,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
       <section class="docs-section" id="dropzone" aria-labelledby="t-dropzone">
         <header><h2 id="t-dropzone">Upload de arquivo</h2><p class="aka">Também chamado: dropzone, arrastar e soltar, drag and drop, file input, importar arquivo</p></header>
         <div class="demo" data-code><div class="demo-stage column">
-<label class="dropzone"><i data-icon="upload"></i><b>Arraste um arquivo CSV ou XLSX para cá</b><small>ou</small><span class="btn">Escolher arquivo</span><input type="file" accept=".csv,.xlsx"></label>
+<label class="dropzone"><i data-icon="upload"></i><b>Arquivo CSV ou XLSX solto aqui</b><small>ou</small><span class="btn">Escolher arquivo</span><input type="file" accept=".csv,.xlsx"></label>
 <div class="dropzone-file"><i data-icon="table"></i><div><b>convidados-novembro.xlsx</b><small>1.284 linhas · 3 planilhas</small></div><button type="button" class="btn xs">Trocar</button></div>
         </div></div>
         <p class="class-list"><code>label.dropzone</code> com <code>input[type=file]</code> · <code>.over</code> ao arrastar · <code>.dropzone-file</code> · evento <code>grin:files</code> · <code>components/dropzone/dropzone.js</code></p>

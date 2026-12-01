@@ -1,5 +1,11 @@
 # Mudanças
 
+## 3.2 · 01/12/2026
+- Escrita: as regras de texto de interface pedem frases impessoais, sem segunda pessoa, sem ordens e sem tom de conversa, com o verbo no infinitivo nos botões. A tabela de exemplos troca o estado vazio "Nenhuma pessoa ainda. Importe uma planilha para começar." por "Sem pessoas importadas." e ganha exemplos de campo que falta, erro de consulta e dado preenchido por uma fonte. O exemplo Vazio de Padrões segue o mesmo texto.
+- Exemplos (Agenda, página de apresentação e demonstrações dos componentes) reescritos pelas mesmas regras: sem segunda pessoa, sem ordens nas mensagens de erro e nos passos; a trilha de navegação usa aria-label "Trilha de navegação".
+- Tour: as mensagens de erro e de passo feito descrevem os botões em vez de dar ordens.
+- Tabela: o exemplo da barra não tem mais o botão de altura da linha. A densidade fica só no painel Aparência, como já dizia Padrões › Lista.
+
 ## 3.1 · 01/12/2026
 - Painel que se move: `.popover` com `data-draggable` se move pelo título (`.popover-title`) e fica dentro da janela. Depois de movido, o `popover.js` não o recoloca junto do botão e dispara o evento `grin:moved` com a posição. Os botões do título continuam funcionando.
 - Painel de filtros: o grupo de um nível de problema leva o ícone e o tom do nível na `legend` (`legend.crit`, `legend.warn`, `legend.info`). O exemplo da documentação usa `data-draggable`.

@@ -51,11 +51,11 @@
   <div class="popover help-menu" id="help" role="dialog" aria-label="Ajuda">
     <button type="button" class="menu-item" id="help-tour"><i data-icon="map"></i><span class="menu-label">Tour guiado</span></button>
     <a class="menu-item" href="../index.html"><i data-icon="book"></i><span class="menu-label">Design system</span></a>
-    <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.1</a></span></div>
+    <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.2</a></span></div>
   </div>
   <div class="app-main">
     <div class="page-header">
-      <nav class="breadcrumb" aria-label="Você está em"><i data-icon="book-open"></i><a href="#">Tutoriais</a><i data-icon="chevron-right"></i><span aria-current="page">Importar convidados</span></nav>
+      <nav class="breadcrumb" aria-label="Trilha de navegação"><i data-icon="book-open"></i><a href="#">Tutoriais</a><i data-icon="chevron-right"></i><span aria-current="page">Importar convidados</span></nav>
       <div class="page-title-row">
         <div>
           <span class="overline">Tutorial · Pessoas</span>
@@ -71,7 +71,7 @@
       <div class="with-toc">
         <article class="prose">
           <h2 id="antes">Antes de começar</h2>
-          <p>Você precisa de uma planilha com uma linha por pessoa e os nomes das colunas na primeira linha. A agenda lê o <button type="button" class="term" aria-expanded="false" data-popover="def-cnpj">CNPJ</button> para ligar cada pessoa à empresa certa.</p>
+          <p>A importação precisa de uma planilha com uma linha por pessoa e os nomes das colunas na primeira linha. A agenda lê o <button type="button" class="term" aria-expanded="false" data-popover="def-cnpj">CNPJ</button> para ligar cada pessoa à empresa certa.</p>
           <div class="popover" id="def-cnpj" role="dialog" aria-label="CNPJ"><span class="popover-title"><span>CNPJ<small>Cadastro Nacional da Pessoa Jurídica</small></span></span><p>O número que identifica uma empresa no Brasil: 14 dígitos, como 12.345.678/0001-90.</p><div class="popover-footer"><a class="link" href="#g-cnpj">Ver no glossário</a></div></div>
           <ul><li>Formatos: .xlsx e .csv, até 5.000 linhas.</li><li>Colunas obrigatórias: nome e e-mail.</li><li>Colunas opcionais: empresa, CNPJ, cargo, telefone.</li></ul>
           <div class="alert"><i data-icon="lightbulb"></i><div class="alert-body"><span class="alert-title">Dica.</span> Exporte a lista do seu evento anterior e use como modelo: as colunas já estão na ordem certa.</div></div>
@@ -79,9 +79,9 @@
           <h2 id="passos">Passo a passo</h2>
           <ol class="steps">
             <li class="step" data-state="done"><span class="step-title">Abra Pessoas</span><div class="step-body"><p>No menu da esquerda, clique em <b>Pessoas</b>.</p></div></li>
-            <li class="step" data-state="done"><span class="step-title">Escolha o arquivo</span><div class="step-body"><p>Clique em <b>Importar</b> e escolha a planilha. A agenda lê o arquivo no seu computador.</p>
+            <li class="step" data-state="done"><span class="step-title">Arquivo</span><div class="step-body"><p><b>Importar</b> abre a escolha da planilha. A agenda lê o arquivo no próprio computador.</p>
               <div class="mock"><div class="search" id="tour-search"><i data-icon="search"></i><input class="input" type="search" placeholder="Buscar pessoas" aria-label="Buscar pessoas (exemplo)"></div><button type="button" class="btn" id="tour-import"><i data-icon="upload"></i>Importar</button></div></div></li>
-            <li class="step" data-state="current" aria-current="step"><span class="step-title">Confira as colunas <span class="badge brand">Agora</span></span><div class="step-body"><p>Diga qual coluna é o nome e qual é o e-mail. Colunas que a agenda não conhece ficam de fora, e você vê quais.</p></div></li>
+            <li class="step" data-state="current" aria-current="step"><span class="step-title">Colunas <span class="badge brand">Agora</span></span><div class="step-body"><p>Cada coluna recebe o seu campo, como o nome e qual é o e-mail. Colunas que a agenda não conhece ficam de fora, e a tela mostra quais.</p></div></li>
             <li class="step"><span class="step-title">Corrija as pendências</span><div class="step-body"><p>Linhas com <span class="badge crit"><span class="dot crit"></span>Crítico</span> não entram até serem corrigidas. Linhas com <span class="badge warn"><span class="dot warn"></span>Atenção</span> entram, mas vale conferir.</p></div></li>
           </ol>
 
@@ -96,7 +96,7 @@
           <div class="accordion">
             <details open><summary>A planilha original é alterada?</summary><div class="accordion-body"><p>Não. A agenda lê uma cópia; o arquivo no seu computador fica como estava.</p></div></details>
             <details><summary>Posso desfazer uma importação?</summary><div class="accordion-body"><p>Sim, por 30 dias, em <b>Importações</b>. As pessoas saem da agenda e dos eventos.</p></div></details>
-            <details><summary>O que acontece com pessoas repetidas?</summary><div class="accordion-body"><p>Vão para <b>Duplicados</b>, onde você escolhe entre mesclar e manter as duas.</p></div></details>
+            <details><summary>O que acontece com pessoas repetidas?</summary><div class="accordion-body"><p>Vão para <b>Duplicados</b>, onde cada par pode ser mesclado ou mantido.</p></div></details>
           </div>
 
           <h2 id="glossario">Glossário</h2>
@@ -120,9 +120,9 @@ import '../scripts/theme.js';
 import { paintIcons } from '../scripts/utils.js';
 import { startTour } from '../components/tour/tour.js';
 const tour = () => startTour([
-  { target: null, title: 'Boas-vindas', text: 'Em 3 passos você vê como seguir este tutorial.' },
-  { target: '.toc', title: 'Índice', text: 'Mostra a seção que você está lendo. Clique para pular para outra.' },
-  { target: '.step[data-state="current"]', title: 'Onde você parou', text: 'O passo atual fica marcado. Os feitos aparecem com um visto.' },
+  { target: null, title: 'Boas-vindas', text: 'Três passos mostram como seguir este tutorial.' },
+  { target: '.toc', title: 'Índice', text: 'Mostra a seção em leitura. Um clique leva a outra seção.' },
+  { target: '.step[data-state="current"]', title: 'Passo atual', text: 'O passo atual fica marcado. Os feitos aparecem com um visto.' },
   { target: '#tour-import', title: 'Importar', text: 'Quando estiver pronto, este é o botão que abre a importação.' },
 ]);
 for (const id of ['start-tour', 'help-tour']) document.getElementById(id).addEventListener('click', tour);

@@ -189,7 +189,7 @@
       <section class="docs-section" id="states" aria-labelledby="t-states">
         <header><h2 id="t-states">Estados da tela</h2><p>Estados que toda tela precisa tratar além do conteúdo.</p></header>
         <div class="guide-grid two">
-          <div class="guide-card"><h3>Vazio</h3><div class="guide-stage"><div class="empty-state" style="padding:20px 12px;gap:6px"><span class="empty-state-icon" style="width:44px;height:44px"><i data-icon="users"></i></span><b>Nenhuma pessoa ainda</b><span class="text-secondary text-sm">Importe uma planilha para começar.</span><span class="btn xs primary">Importar</span></div></div><p>Informa o que vai aparecer e qual é a primeira ação.</p></div>
+          <div class="guide-card"><h3>Vazio</h3><div class="guide-stage"><div class="empty-state" style="padding:20px 12px;gap:6px"><span class="empty-state-icon" style="width:44px;height:44px"><i data-icon="users"></i></span><b>Sem pessoas importadas</b><span class="text-secondary text-sm">As pessoas de uma planilha importada aparecem aqui.</span><span class="btn xs primary">Importar</span></div></div><p>Informa o que vai aparecer e qual é a primeira ação.</p></div>
           <div class="guide-card"><h3>Vazio por filtro</h3><div class="guide-stage"><div class="empty-state" style="padding:20px 12px;gap:6px"><span class="empty-state-icon" style="width:44px;height:44px"><i data-icon="search"></i></span><b>Nenhum resultado</b><span class="text-secondary text-sm">Nenhuma pessoa com esses filtros.</span><span class="btn xs">Limpar filtros</span></div></div><p>Oferece "Limpar filtros".</p></div>
           <div class="guide-card"><h3>Carregando</h3><div class="guide-stage"><div class="progress-field"><div class="progress-label"><span>Importando pessoas</span><b>512 de 1.284</b></div><div class="progress"><i style="width:40%"></i></div></div></div><p>Após 1 segundo, mostra a operação em andamento e o progresso.</p></div>
           <div class="guide-card"><h3>Erro</h3><div class="guide-stage"><div class="alert crit"><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title">A lista não carregou.</span><div class="alert-actions"><span class="btn xs">Tentar de novo</span></div></div></div></div><p>Alerta crítico com "Tentar de novo".</p></div>
@@ -235,7 +235,7 @@
       </section>
 
       <section class="docs-section" id="writing" aria-labelledby="t-writing">
-        <header><h2 id="t-writing">Escrita</h2><p>Regras para os textos de interface das telas: frases curtas, voz ativa, sem exclamação, maiúscula só no início da frase e em nomes próprios. Os textos da documentação do Grin seguem a seção Linguagem de <a href="https://github.com/saulossorio/grin/blob/main/AGENTS.md#linguagem-obrigatório">AGENTS.md</a>.</p></header>
+        <header><h2 id="t-writing">Escrita</h2><p>Regras para os textos de interface das telas: frases curtas e impessoais, sem exclamação, maiúscula só no início da frase e em nomes próprios. O texto diz o que a coisa é ou o que acontece; não fala com a pessoa (sem "você", "seu", "sua"), não dá ordens (sem "Confira", "Informe", "Use", "Clique") e não usa tom de conversa ("ainda", "dá para", "Ops"). Botões e itens de menu usam o verbo no infinitivo ("Salvar pessoa", "Escolher arquivo"). A única exceção é o quadro de ação do tour guiado, que diz o gesto do exercício ("Clique em Importar"). Os textos da documentação do Grin seguem a seção Linguagem de <a href="https://github.com/saulossorio/grin/blob/main/AGENTS.md#linguagem-obrigatório">AGENTS.md</a>.</p></header>
         <div class="table-wrap"><table class="table docs-table format-table">
           <thead><tr><th scope="col">Onde</th><th scope="col">Assim</th><th scope="col">Não assim</th></tr></thead>
           <tbody>
@@ -243,7 +243,10 @@
             <tr><td>Título de confirmação</td><td>Excluir 3 pessoas?</td><td>Tem certeza?</td></tr>
             <tr><td>Toast</td><td>3 pessoas arquivadas.</td><td>Operação realizada com sucesso!</td></tr>
             <tr><td>Título de seção</td><td>Dados da empresa</td><td>Dados Da Empresa</td></tr>
-            <tr><td>Estado vazio</td><td>Nenhuma pessoa ainda. Importe uma planilha para começar.</td><td>Ops! Não há nada aqui.</td></tr>
+            <tr><td>Estado vazio</td><td>Sem pessoas importadas. As pessoas de uma planilha importada aparecem aqui.</td><td>Nenhuma pessoa ainda. Importe uma planilha para começar.</td></tr>
+            <tr><td>Campo que falta</td><td>Falta a receita líquida.</td><td>Informe a receita líquida.</td></tr>
+            <tr><td>Erro de consulta</td><td>A consulta não respondeu. Os campos podem ser preenchidos à mão.</td><td>Tente de novo ou preencha à mão.</td></tr>
+            <tr><td>Dado preenchido por uma fonte</td><td>Preenchido pela Receita Federal: nome e estado. Os valores podem ser corrigidos.</td><td>Confira e corrija se precisar.</td></tr>
           </tbody></table></div>
       </section>
 

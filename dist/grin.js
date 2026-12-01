@@ -1,8 +1,8 @@
-/* Grin 3.1 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.2 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.1';
+Grin.version = '3.2';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1076,7 +1076,7 @@ function startTour(steps, { onEnd } = {}) {
     next.innerHTML = welcome ? `Começar o tour${icon('arrow-right', 16)}` : last ? `${icon('check', 16)}Concluir` : `Próximo${icon('arrow-right', 16)}`;
     next.classList.toggle('waiting', waiting());
     $('[data-tour="skip"]').textContent = intro && i === 0 ? 'Agora não' : 'Pular tour';
-    if (failed) message('Não foi possível mostrar esta parte agora. Clique em Tentar de novo ou siga para o próximo passo.', 'crit');
+    if (failed) message('Não foi possível mostrar esta parte agora. Tentar de novo repete o passo; Próximo segue para o seguinte.', 'crit');
     spot.classList.toggle('pulse', waiting());
     place();
     if (el && await clear(el, seq)) place();
@@ -1098,7 +1098,7 @@ function startTour(steps, { onEnd } = {}) {
   function finish(seq) {
     T.done = true;
     spot.classList.remove('pulse'); $('[data-tour="next"]').classList.remove('waiting');
-    message('Feito. Clique em Próximo para continuar.', 'ok'); // the tour waits for the person: it never moves on by itself
+    message('Feito. Próximo segue para o passo seguinte.', 'ok'); // the tour waits for the person: it never moves on by itself
   }
   function next() { if (T.i >= steps.length - 1) return end(); if (waiting()) return nudge(); show(T.i + 1); }
 
