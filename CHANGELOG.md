@@ -1,5 +1,17 @@
 # Mudanças
 
+## 3.0 · 01/12/2026
+- Densidade compacta como padrão: controles de 32 px e texto de 14 px. A densidade confortável (44 px e 16 px) continua no painel Aparência, e `data-density="comfortable"` a aplica numa tela ou numa seção.
+- Linha de tabela pela densidade: token `--row-h`, 36 px na compacta e 48 px na confortável (`--size-row-compact`, `--size-row-comfortable`). O cabeçalho da tabela tem a mesma altura da linha. Antes a linha tinha 64 px.
+- Células de tabela com o texto em `--foreground`, padding lateral de 16 px na primeira e na última coluna e coluna de seleção de 44 px.
+- `.cell-crit` e `.cell-warn` sem fundo: texto na cor do tom e uma linha de 2 px na borda esquerda.
+- `.badge` dentro de uma célula aparece só com ícone e texto, sem a pílula.
+- Barra da tabela (`.table-toolbar`): uma linha de controles com espaço de 8 px e `.spacer` para levar as opções de exibição à direita. Fora de `.table-wrap` não tem borda.
+- Painel de filtros (`.popover.filter-panel`): abre por cima da tabela pelo botão Filtros, com grupos (`.filter-group`), opções (`.filter-option`) e o número de linhas de cada opção (`.filter-count`).
+- `.page-meta`: linha de dados sob o título da tela (arquivo, número de linhas, problemas, estado de salvamento), com altura fixa.
+- Cabeçalho da tela mais baixo: título de 24 px, padding superior de 24 px e 24 px entre o cabeçalho e o conteúdo. Item da barra lateral de 36 px, item de menu de 34 px, chip de 28 px e paginação na altura do controle.
+- Documentação da tabela com a barra, o painel de filtros e as regras novas; tabelas de densidade em Fundamentos e Instalação atualizadas.
+
 ## 2.55 · 26/11/2026
 - Painel Ajuda: botão Ajuda (ícone `help-circle`) no rodapé da barra lateral, acima do tema e da Aparência, que abre `.popover.help-menu` com os itens de ajuda da ferramenta (`.menu-item`: tour guiado, documentação) e, no fim, o bloco Sobre (`.help-about`) com o nome, a versão e o autor da ferramenta e a versão do Grin.
 - A assinatura da ferramenta sai do fim da tela inicial e das páginas de ajuda e fica só no painel Ajuda. `.app-footer` continua só para sites de documentação.

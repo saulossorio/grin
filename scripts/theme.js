@@ -6,7 +6,7 @@
 //   <button data-set-theme="dark">           sets a theme
 //   <button data-theme-toggle>               toggles light/dark; shows a sun ("Tema claro") in the dark theme and a moon ("Tema escuro") in the light theme
 //   <button data-contrast-toggle>            turns high contrast on/off; aria-pressed shows the state (or a checkbox switch: checked)
-//   <input type="radio" data-set-density value="comfortable|compact">
+//   <input type="radio" data-set-density value="compact|comfortable">
 //   <input type="radio" data-set-scale value="100|112|125">  or  <input type="range" class="slider" data-set-scale min="100" max="125" data-stops="100,112.5,125">
 //   (the slider moves freely while dragged and the font size changes once, on release, after it settles on a stop)
 // ?theme=dark and ?contrast=more in the URL set them on load (handy to share a preview). ?theme=hc = high contrast.
@@ -44,7 +44,7 @@ export function setContrast(contrast) {
   sync(); announce();
 }
 export function setDensity(density) {
-  if (density === 'compact') root.setAttribute('data-density', 'compact'); else root.removeAttribute('data-density');
+  if (density === 'comfortable') root.setAttribute('data-density', 'comfortable'); else root.removeAttribute('data-density');
   write('density', density);
   sync();
 }
@@ -56,7 +56,7 @@ export function setScale(scale) {
 
 // Brings every control on the page in line with the current choice.
 export function sync() {
-  const t = getTheme(), d = read('density', 'comfortable'), s = read('scale', '100');
+  const t = getTheme(), d = read('density', 'compact'), s = read('scale', '100');
   document.querySelectorAll('[data-theme-select]').forEach((el) => { el.value = t; });
   document.querySelectorAll('button[data-set-theme]').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.setTheme === t)));
   document.querySelectorAll('[data-contrast-toggle]').forEach((el) => { if (el.matches('input')) el.checked = effectiveContrast() === 'more'; else el.setAttribute('aria-pressed', String(effectiveContrast() === 'more')); });
@@ -84,7 +84,7 @@ if (getTheme() === 'hc') { write('theme', 'light'); write('contrast', 'more'); }
 // before this script ran keeps it.
 const t0 = getTheme(); if (t0 !== 'system') root.setAttribute('data-theme', t0);
 const c0 = getContrast(); if (c0 !== 'system') root.setAttribute('data-contrast', c0);
-if (read('density', 'comfortable') === 'compact') root.setAttribute('data-density', 'compact');
+if (read('density', 'compact') === 'comfortable') root.setAttribute('data-density', 'comfortable');
 const s0 = read('scale', '100'); if (s0 !== '100') root.setAttribute('data-scale', s0);
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync, { once: true }); else sync();

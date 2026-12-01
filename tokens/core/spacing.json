@@ -78,12 +78,12 @@
   },
   "size": {
     "control-compact": {
-      "$value": "36px",
-      "$description": "Altura de botão e campo na densidade compacta."
+      "$value": "32px",
+      "$description": "Altura de botão e campo na densidade compacta (padrão)."
     },
     "control-comfortable": {
       "$value": "44px",
-      "$description": "Altura de botão e campo na densidade confortável (padrão)."
+      "$description": "Altura de botão e campo na densidade confortável."
     },
     "control-sm": {
       "$value": "40px",
@@ -93,8 +93,16 @@
       "$value": "32px",
       "$description": "Botão pequeno dentro de tabelas e barras."
     },
+    "row-compact": {
+      "$value": "36px",
+      "$description": "Altura da linha e do cabeçalho da tabela na densidade compacta (padrão)."
+    },
+    "row-comfortable": {
+      "$value": "48px",
+      "$description": "Altura da linha e do cabeçalho da tabela na densidade confortável."
+    },
     "nav-item": {
-      "$value": "40px",
+      "$value": "36px",
       "$description": "Item da barra lateral."
     },
     "topbar": {

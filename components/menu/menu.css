@@ -4,7 +4,7 @@
 /* Exit: add .closing, remove the menu when the animation ends (closeMenu() in animations.js does it) */
 .menu.closing { animation: grin-scale-in var(--dur-fast) var(--ease) reverse forwards; pointer-events: none; }
 .menu-header { padding: 8px 10px 4px; font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--muted-foreground); }
-.menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--foreground); font-size: var(--control-text); font-weight: var(--weight-medium); text-align: left; text-decoration: none; transition: background-color var(--dur-fast); }
+.menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--foreground); font-size: var(--control-text); font-weight: var(--weight-medium); text-align: left; text-decoration: none; transition: background-color var(--dur-fast); }
 .menu-item svg { width: 18px; height: 18px; color: var(--muted-foreground); }
 .menu-item:has(small) svg { margin-top: 2px; }
 .menu-item .ok svg, .menu-item svg.ok { color: var(--ok-fg); } .menu-item .warn svg { color: var(--warn-fg); } .menu-item .crit svg { color: var(--crit-fg); } .menu-item .info svg { color: var(--info-fg); }

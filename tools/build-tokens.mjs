@@ -35,7 +35,7 @@ const fixed = [
   ...leaves(core.font['line-height'], '--leading'),
   ['--dur-fast', core.motion.duration.fast.$value], ['--dur', core.motion.duration.base.$value], ['--dur-slow', core.motion.duration.slow.$value],
   ['--ease', core.motion.easing.out.$value], ['--ease-in-out', core.motion.easing['in-out'].$value], ['--ease-spring', core.motion.easing.spring.$value],
-  ['--control-h', 'var(--size-control-comfortable)'], ['--control-text', 'var(--text-base)'],
+  ['--control-h', 'var(--size-control-compact)'], ['--control-text', 'var(--text-sm)'], ['--row-h', 'var(--size-row-compact)'],
 ].map(([k, v]) => `  ${k}: ${v};`).join('\n');
 
 const css = `/* Grin: variáveis geradas por tools/build-tokens.mjs a partir de tokens/. Não edite à mão. */
@@ -47,9 +47,9 @@ ${fixed}
 ${block()}
 }
 
-/* Densidade. Vale na raiz ou numa seção (data-density em qualquer elemento). Confortável (padrão): 44 px e texto de 16 px; compacta: 36 px e 14 px */
-:root[data-density="compact"], [data-density="compact"] { --control-h: var(--size-control-compact); --control-text: var(--text-sm); }
-[data-density="comfortable"] { --control-h: var(--size-control-comfortable); --control-text: var(--text-base); }
+/* Densidade. Vale na raiz ou numa seção (data-density em qualquer elemento). Compacta (padrão): controles de 32 px, texto de 14 px e linha de tabela de 36 px; confortável: 44 px, 16 px e 48 px */
+:root[data-density="compact"], [data-density="compact"] { --control-h: var(--size-control-compact); --control-text: var(--text-sm); --row-h: var(--size-row-compact); }
+:root[data-density="comfortable"], [data-density="comfortable"] { --control-h: var(--size-control-comfortable); --control-text: var(--text-base); --row-h: var(--size-row-comfortable); }
 
 /* Tema claro numa seção, dentro de uma página escura */
 [data-theme="light"]:not(:root) {

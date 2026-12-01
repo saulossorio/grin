@@ -15,8 +15,8 @@ export function mountAppearance(root = document) {
       <div class="field"><label class="field-label" for="${k}-theme">Tema</label><select class="select" id="${k}-theme" data-theme-select><option value="system">Do sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
       <label class="switch"><input type="checkbox" role="switch" data-contrast-toggle>Alto contraste</label>
       <div class="field"><span class="field-label" id="${k}-dl">Densidade</span><div class="segmented" role="radiogroup" aria-labelledby="${k}-dl">
-        <label><input type="radio" name="${k}-density" value="comfortable" data-set-density><span>Confortável</span></label>
         <label><input type="radio" name="${k}-density" value="compact" data-set-density><span>Compacta</span></label>
+        <label><input type="radio" name="${k}-density" value="comfortable" data-set-density><span>Confortável</span></label>
       </div></div>
       <div class="slider-field">
         <div class="slider-head"><label class="field-label" for="${k}-scale">Tamanho da fonte</label><output for="${k}-scale" data-format="percent">100%</output></div>

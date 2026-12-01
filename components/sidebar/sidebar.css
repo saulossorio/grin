@@ -72,15 +72,21 @@
 .breadcrumb a:hover { color: var(--foreground); }
 .breadcrumb svg { width: 16px; height: 16px; color: var(--border-strong); }
 .breadcrumb [aria-current="page"] { color: var(--foreground); }
-.page-header { display: flex; flex-direction: column; gap: 20px; padding: 32px 32px 0; }
+.page-header { display: flex; flex-direction: column; gap: 16px; padding: 24px 32px 0; }
 /* Actions line up with the top of the title, so they stay in the same place whatever the description length */
 .page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .page-title-row > :first-child { flex: 1 1 320px; min-width: 0; }
 .page-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.page-title h1 { font-size: var(--text-3xl); }
+.page-title h1 { font-size: var(--text-2xl); }
 .page-description { margin-top: 6px; color: var(--muted-foreground); font-size: var(--text-lg); }
+/* Page meta: one line of facts under the title (file name, row count, problems, save state), separated by a middle dot.
+   It has a fixed height, so the title and the actions do not move when the facts change. */
+.page-meta { display: flex; align-items: center; gap: 0 6px; flex-wrap: wrap; min-height: 20px; margin-top: 4px; font-size: var(--text-sm); color: var(--muted-foreground); }
+.page-meta > * + *::before { content: '·'; margin-right: 6px; color: var(--border-strong); }
+.page-meta .text-crit { color: var(--crit-fg); } .page-meta .text-warn { color: var(--warn-fg); }
+.page-meta b { color: var(--foreground); font-weight: var(--weight-medium); }
 .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.page-content { display: flex; flex-direction: column; gap: 28px; min-width: 0; padding: 28px 32px 64px; }
+.page-content { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 24px 32px 48px; }
 /* Wider than the reference screen (1200 px): content grows up to --size-content, then stays centered */
 .page-header, .page-content { width: 100%; max-width: calc(var(--size-content) + 64px); margin-inline: auto; }
 
@@ -111,6 +117,6 @@
   body.sidebar-open::after { content: ''; position: fixed; inset: 0; z-index: 55; background: var(--overlay); backdrop-filter: blur(2px); animation: grin-fade var(--dur) ease-out; }
   .topbar, .page-header, .page-content { padding-left: 16px; padding-right: 16px; }
   .page-header { padding-top: 20px; }
-  .page-title h1 { font-size: var(--text-2xl); }
+  .page-title h1 { font-size: var(--text-xl); }
   .page-description { font-size: var(--text-base); }
 }
