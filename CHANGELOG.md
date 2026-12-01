@@ -1,7 +1,10 @@
 # Mudanças
 
+## 3.6 · 01/12/2026
+- Barra lateral volta a 12 px dos lados (28 px em cima continua): com 16 px, rótulos como "Dados financeiros" com contagem eram cortados.
+
 ## 3.5 · 01/12/2026
-- Mais espaço em todas as telas: margens da página de 48 px em cima e 56 px dos lados (antes 24 e 32), título da página em 32 px (`--text-3xl`), barra lateral com 28 px em cima e itens de 40 px. O título continua no mesmo lugar em todas as telas.
+- Mais espaço em todas as telas: margens da página de 48 px em cima e 56 px dos lados (antes 24 e 32), título da página em 32 px (`--text-3xl`), barra lateral com 28 px em cima e itens de 40 px (lados em 16 px, revisto na 3.6). O título continua no mesmo lugar em todas as telas.
 - Tela inicial: `.action-cards.start-actions`, cards maiores com as formas de começar, no lugar de um estado vazio com passos.
 - Exemplo do card de ação sem ordem ("Dados de uma empresa digitados um a um").
 
