@@ -368,7 +368,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </div></div>
         <p class="class-list"><code>.empty-state</code> · <code>.empty-state-icon</code> · <code>.spinner</code></p>
         <ul class="docs-list">
-          <li>O estado vazio aparece quando a lista ainda não tem itens ou quando os filtros não acham nada. Ele diz o que vai aparecer ali e oferece a primeira ação.</li>
+          <li>O estado vazio aparece quando a lista não tem itens ou quando os filtros não acham nada. Ele diz o que vai aparecer ali e oferece a primeira ação.</li>
           <li>Com a tela vazia, a primeira ação fica só no estado vazio. O cabeçalho não repete o mesmo botão. O botão volta ao cabeçalho quando a lista tem itens.</li>
           <li>Uma tela de escolha, como os cards para escolher como começar, não é estado vazio. Ela usa <code>.action-card</code> dentro da <a href="patterns.html#start">Tela inicial</a>, sem <code>.empty-state</code>.</li>
         </ul>
@@ -611,16 +611,16 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
       <section class="docs-section" id="dropzone" aria-labelledby="t-dropzone">
         <header><h2 id="t-dropzone">Upload de arquivo</h2><p class="aka">Também chamado: dropzone, arrastar e soltar, drag and drop, file input, importar arquivo</p></header>
         <div class="demo" data-code><div class="demo-stage column">
-<label class="dropzone"><i data-icon="upload"></i><b>Arquivo CSV ou XLSX solto aqui</b><small>ou</small><span class="btn">Escolher arquivo</span><input type="file" accept=".csv,.xlsx"></label>
+<label class="dropzone"><i data-icon="upload"></i><b>Arquivo CSV ou XLSX</b><small>Solto nesta área ou escolhido no computador.</small><span class="dropzone-actions"><span class="btn primary">Escolher arquivo</span></span><input type="file" accept=".csv,.xlsx"></label>
 <div class="dropzone-file"><i data-icon="table"></i><div><b>convidados-novembro.xlsx</b><small>1.284 linhas · 3 planilhas</small></div><button type="button" class="btn xs">Trocar</button></div>
         </div></div>
-        <p class="class-list"><code>label.dropzone</code> com <code>input[type=file]</code> · <code>.over</code> ao arrastar · <code>.dropzone-file</code> · evento <code>grin:files</code> · <code>components/dropzone/dropzone.js</code></p>
+        <p class="class-list"><code>label.dropzone</code> com <code>input[type=file]</code> · título em <code>b</code> (formatos aceitos), uma linha em <code>small</code>, botões em <code>.dropzone-actions</code> (sem “ou” solto entre eles) · <code>.over</code> ao arrastar · <code>.dropzone-file</code> · evento <code>grin:files</code> · <code>components/dropzone/dropzone.js</code></p>
       </section>
 
       <section class="docs-section" id="banner" aria-labelledby="t-banner">
         <header><h2 id="t-banner">Banner</h2><p class="aka">Também chamado: faixa de aviso, aviso global, system banner, announcement bar</p></header>
         <div class="demo" data-code><div class="demo-stage column" style="padding:0;gap:0">
-<div class="banner warn" role="status"><i data-icon="alert-triangle"></i><span class="banner-text">Os dados ficam só neste navegador. Exporte antes de limpar o histórico.</span><button type="button" class="btn xs">Exportar</button><button type="button" class="btn icon xs ghost" aria-label="Fechar aviso"><i data-icon="x"></i></button></div>
+<div class="banner warn" role="status"><i data-icon="alert-triangle"></i><span class="banner-text">Os dados ficam só neste navegador. A exportação guarda uma cópia.</span><button type="button" class="btn xs">Exportar</button><button type="button" class="btn icon xs ghost" aria-label="Fechar aviso"><i data-icon="x"></i></button></div>
 <div class="banner" role="status"><i data-icon="info"></i><span class="banner-text">Nova versão dos parâmetros de 2026.</span><a class="link" href="#banner">Ver mudanças</a></div>
         </div></div>
         <p class="class-list"><code>.banner</code> + <code>warn</code> · <code>crit</code> · <code>ok</code> · <code>.banner-text</code>. Vale para o app ou a página inteira; para uma seção, use o alerta.</p>
