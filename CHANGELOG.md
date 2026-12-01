@@ -1,5 +1,9 @@
 # Mudanças
 
+## 3.1 · 01/12/2026
+- Painel que se move: `.popover` com `data-draggable` se move pelo título (`.popover-title`) e fica dentro da janela. Depois de movido, o `popover.js` não o recoloca junto do botão e dispara o evento `grin:moved` com a posição. Os botões do título continuam funcionando.
+- Painel de filtros: o grupo de um nível de problema leva o ícone e o tom do nível na `legend` (`legend.crit`, `legend.warn`, `legend.info`). O exemplo da documentação usa `data-draggable`.
+
 ## 3.0 · 01/12/2026
 - Densidade compacta como padrão: controles de 32 px e texto de 14 px. A densidade confortável (44 px e 16 px) continua no painel Aparência, e `data-density="comfortable"` a aplica numa tela ou numa seção.
 - Linha de tabela pela densidade: token `--row-h`, 36 px na compacta e 48 px na confortável (`--size-row-compact`, `--size-row-comfortable`). O cabeçalho da tabela tem a mesma altura da linha. Antes a linha tinha 64 px.

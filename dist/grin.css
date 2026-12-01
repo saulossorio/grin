@@ -1,4 +1,4 @@
-/* Grin 3.0 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
+/* Grin 3.1 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -1268,16 +1268,23 @@ a.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
 
 /* Filter panel: a floating panel opened by the "Filtros" button of the table bar (popover.js places it under the button).
    Groups of options, each with how many rows it matches; the active ones also show as chips in the bar.
-   Markup: <div class="popover filter-panel" id="…"><div class="popover-title">Filtros <button class="btn icon ghost">…</button></div>
+   Markup: <div class="popover filter-panel" id="…" data-draggable><div class="popover-title">Filtros <button class="btn icon ghost">…</button></div>
    <fieldset class="filter-group"><legend>Saúde</legend><label class="filter-option"><input type="checkbox"><span>Crítico</span><span class="filter-count">9</span></label>…</fieldset>
    <div class="popover-footer"><button class="btn ghost">Limpar filtros</button></div></div> */
 .filter-panel { width: 300px; max-height: min(560px, calc(100vh - 96px)); overflow: auto; gap: 16px; padding: 16px; }
 .filter-group { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; border: 0; min-width: 0; }
-.filter-group legend { padding: 0; margin-bottom: 4px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--muted-foreground); }
+.filter-group legend { display: flex; align-items: center; gap: 6px; padding: 0; margin-bottom: 4px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--muted-foreground); }
+/* A group for a problem level carries the level icon and tone, so the group does not depend on the title text alone */
+.filter-group legend svg { width: 14px; height: 14px; flex-shrink: 0; }
+.filter-group legend.crit { color: var(--crit-fg); } .filter-group legend.warn { color: var(--warn-fg); } .filter-group legend.info { color: var(--info-fg); }
 .filter-option { display: flex; align-items: center; gap: 10px; min-height: 30px; color: var(--foreground); cursor: pointer; }
 .filter-option > span:first-of-type { flex: 1 1 auto; min-width: 0; }
 .filter-count { color: var(--muted-foreground); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .filter-panel .popover-footer { margin-top: 0; }
+/* Movable panel (data-draggable): the title is the handle */
+.popover[data-draggable] .popover-title { cursor: grab; user-select: none; touch-action: none; }
+.popover[data-draggable].dragging, .popover[data-draggable].dragging .popover-title { cursor: grabbing; }
+.popover[data-draggable].dragging { box-shadow: var(--shadow-lg); }
 
 /* ---------- components/tabs/tabs.css ---------- */
 /* Grin tabs: switch between views of the same object. A white piece slides to the chosen tab on a soft track

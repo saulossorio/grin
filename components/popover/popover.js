@@ -49,6 +49,7 @@ document.addEventListener('click', (e) => {
     close();
     if (same || !panel) return;
     panel.classList.add('open'); button.setAttribute('aria-expanded', 'true');
+    delete panel.dataset.moved;
     place(panel, button);
     open = { panel, button };
     hideTip();
@@ -58,5 +59,28 @@ document.addEventListener('click', (e) => {
   if (open && (!open.panel.contains(e.target) || e.target.closest('.menu-item'))) close();
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hideTip(); close(true); } });
-addEventListener('scroll', () => { if (open) place(open.panel, open.button); }, true);
-addEventListener('resize', () => { if (open) place(open.panel, open.button); });
+addEventListener('scroll', () => { if (open && !('moved' in open.panel.dataset)) place(open.panel, open.button); }, true);
+addEventListener('resize', () => { if (open && !('moved' in open.panel.dataset)) place(open.panel, open.button); });
+
+/* Movable panel: a .popover with data-draggable moves by its title (.popover-title), so the person can see what is
+   under it without closing it. The panel stays inside the window. After a move it gets data-moved (popover.js stops
+   placing it next to its button) and fires "grin:moved" with { x, y }, so a tool that redraws the panel can keep the
+   position. Buttons inside the title still work as buttons. */
+document.addEventListener('pointerdown', (e) => {
+  const handle = e.target.closest?.('.popover[data-draggable] .popover-title');
+  if (!handle || e.button !== 0 || e.target.closest('button, a, input, select')) return;
+  const panel = handle.closest('.popover'), r = panel.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+  e.preventDefault();
+  panel.classList.add('dragging');
+  const move = (ev) => {
+    const x = Math.round(Math.min(Math.max(8, ev.clientX - dx), innerWidth - r.width - 8));
+    const y = Math.round(Math.min(Math.max(8, ev.clientY - dy), innerHeight - 48));
+    panel.style.left = x + 'px'; panel.style.top = y + 'px'; panel.dataset.moved = '';
+  };
+  const up = () => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+    panel.classList.remove('dragging');
+    if ('moved' in panel.dataset) panel.dispatchEvent(new CustomEvent('grin:moved', { bubbles: true, detail: { x: parseInt(panel.style.left, 10), y: parseInt(panel.style.top, 10) } }));
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+});
