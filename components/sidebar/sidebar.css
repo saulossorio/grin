@@ -1,7 +1,7 @@
 /* Grin app shell: sidebar, top bar and content. The sidebar collapses to icons only;
    on narrow screens it becomes a strip at the top. (Folder kept as "sidebar" for history.) */
 .app { display: flex; min-height: 100vh; }
-.sidebar { position: sticky; top: 0; flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; width: var(--size-sidebar); height: 100vh; overflow-x: hidden; overflow-y: auto; padding: 20px 12px; transition: width var(--dur-slow) var(--ease), padding var(--dur-slow) var(--ease); background: var(--sidebar); border-right: 1px solid var(--border); }
+.sidebar { position: sticky; top: 0; flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; width: var(--size-sidebar); height: 100vh; overflow-x: hidden; overflow-y: auto; padding: 28px 16px; transition: width var(--dur-slow) var(--ease), padding var(--dur-slow) var(--ease); background: var(--sidebar); border-right: 1px solid var(--border); }
 
 /* In a short window the items keep their height and the sidebar scrolls */
 .sidebar > * { flex-shrink: 0; }
@@ -72,12 +72,13 @@
 .breadcrumb a:hover { color: var(--foreground); }
 .breadcrumb svg { width: 16px; height: 16px; color: var(--border-strong); }
 .breadcrumb [aria-current="page"] { color: var(--foreground); }
-.page-header { display: flex; flex-direction: column; gap: 16px; padding: 24px 32px 0; }
+/* Margens da página: 48 px em cima e 56 px dos lados, iguais em todas as telas, para o título não mudar de lugar */
+.page-header { display: flex; flex-direction: column; gap: 16px; padding: 48px 56px 0; }
 /* Actions line up with the top of the title, so they stay in the same place whatever the description length */
 .page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .page-title-row > :first-child { flex: 1 1 320px; min-width: 0; }
 .page-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.page-title h1 { font-size: var(--text-2xl); }
+.page-title h1 { font-size: var(--text-3xl); }
 .page-description { margin-top: 6px; color: var(--muted-foreground); font-size: var(--text-lg); }
 /* Page meta: one line of facts under the title (file name, row count, problems, save state), separated by a middle dot.
    It has a fixed height, so the title and the actions do not move when the facts change. */
@@ -86,9 +87,9 @@
 .page-meta .text-crit { color: var(--crit-fg); } .page-meta .text-warn { color: var(--warn-fg); }
 .page-meta b { color: var(--foreground); font-weight: var(--weight-medium); }
 .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.page-content { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 24px 32px 48px; }
+.page-content { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 32px 56px 64px; }
 /* Wider than the reference screen (1200 px): content grows up to --size-content, then stays centered */
-.page-header, .page-content { width: 100%; max-width: calc(var(--size-content) + 64px); margin-inline: auto; }
+.page-header, .page-content { width: 100%; max-width: calc(var(--size-content) + 112px); margin-inline: auto; }
 
 /* Top bar parts: a search for the whole app and the account button (avatar, name, role) */
 .topbar .search { width: min(480px, 100%); }

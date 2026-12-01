@@ -7,4 +7,12 @@
    Markup: <div class="page-header">…h1, p.page-description…</div>
            <main class="page-content start-screen"><div class="start-screen-body">…</div></main> */
 .start-screen-body { display: flex; flex-direction: column; gap: var(--space-4); }
+/* Cards de início: as formas de começar, lado a lado, com ícone, título e uma linha. Ficam logo abaixo do cabeçalho,
+   no lugar do estado vazio, quando a ferramenta não tem dados.
+   Markup: <div class="action-cards start-actions"><button class="action-card">svg, b, span</button>…</div> */
+.start-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+.start-actions .action-card { gap: 12px; padding: 28px; }
+.start-actions .action-card > svg { width: 24px; height: 24px; margin-bottom: 4px; }
+.start-actions .action-card b { font-size: var(--text-lg); }
+.start-actions .action-card span { font-size: var(--text-sm); }
 .page-header .page-description, .start-screen-body .lead { max-width: var(--size-prose); }

@@ -102,7 +102,7 @@
       "$description": "Altura da linha e do cabeçalho da tabela na densidade confortável."
     },
     "nav-item": {
-      "$value": "36px",
+      "$value": "40px",
       "$description": "Item da barra lateral."
     },
     "topbar": {

@@ -1,5 +1,10 @@
 # Mudanças
 
+## 3.5 · 01/12/2026
+- Mais espaço em todas as telas: margens da página de 48 px em cima e 56 px dos lados (antes 24 e 32), título da página em 32 px (`--text-3xl`), barra lateral com 28 px em cima e itens de 40 px. O título continua no mesmo lugar em todas as telas.
+- Tela inicial: `.action-cards.start-actions`, cards maiores com as formas de começar, no lugar de um estado vazio com passos.
+- Exemplo do card de ação sem ordem ("Dados de uma empresa digitados um a um").
+
 ## 3.4 · 01/12/2026
 - Upload de arquivo com respiro: `.dropzone` com 48px de altura interna, ícone separado do texto, título com os formatos aceitos, uma linha de apoio e os botões em `.dropzone-actions`, lado a lado, sem "ou" solto entre eles.
 - Exemplos da documentação sem ordem ("A exportação guarda uma cópia", "Importação de planilha").
