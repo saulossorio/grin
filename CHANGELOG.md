@@ -353,3 +353,8 @@ Revisão completa de design e de organização.
 
 ## 1.0 · 19/11/2026
 - Primeira versão: tokens em três camadas, temas claro, escuro e alto contraste, duas densidades, 14 componentes, 3 exemplos e 4 guias.
+## [Não lançado]
+
+### Ferramentas
+- `tools/check-tone.cjs` recusa qualquer "ainda" e "empresas suas", como os verificadores do Vezen e do Laika. Sem mudança no CSS nem no JS.
+
