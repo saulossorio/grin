@@ -52,7 +52,7 @@
   <div class="popover appearance" id="appearance" data-appearance></div>
   <div class="popover help-menu" id="help" role="dialog" aria-label="Ajuda">
     <a class="menu-item" href="../index.html"><i data-icon="book"></i><span class="menu-label">Design system</span></a>
-    <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.2</a></span></div>
+    <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.3</a></span></div>
   </div>
   <div class="app-main">
     <div class="page-header">
@@ -75,7 +75,7 @@
         <div class="stat"><span class="stat-label"><span class="stat-icon warn"><i data-icon="alert-triangle"></i></span>Com atenção</span><span class="stat-value">69</span><span class="stat-delta"><span class="delta warn">podem entrar</span>vale conferir</span></div>
       </div>
       <section class="table-wrap table-cards" aria-labelledby="t-people">
-        <div class="table-header"><div><h2 id="t-people">Lista de pessoas <span class="badge" id="total"></span></h2><p>Toque numa pessoa para abrir. Marque várias para ações em massa.</p></div><button type="button" class="btn"><i data-icon="columns"></i>Colunas</button></div>
+        <div class="table-header"><div><h2 id="t-people">Lista de pessoas <span class="badge" id="total"></span></h2><p>Cada pessoa abre com um toque. Várias pessoas marcadas recebem ações em massa.</p></div><button type="button" class="btn"><i data-icon="columns"></i>Colunas</button></div>
         <div class="table-toolbar">
           <div class="search"><i data-icon="search"></i><input class="input" id="search" type="search" aria-label="Buscar pessoas" placeholder="Buscar por nome, e-mail ou empresa"></div>
           <div class="chip-group" id="chips">
@@ -138,7 +138,7 @@ function render() {
   const list = people.filter((p) => (filter === 'all' || (filter === 'ok' ? p.state === 'ok' : p.state !== 'ok')) && (!q || [p.name, p.company, p.email].some((v) => v.toLowerCase().includes(q))));
   const body = document.querySelector('#people tbody');
   if (!list.length) {
-    body.innerHTML = `<tr><td colspan="6" style="height:auto;padding:16px"><div class="empty-state" style="border:0"><span class="empty-state-icon">${icon('search')}</span><h3>Nenhuma pessoa corresponde à busca.</h3><p>Procure por outro nome, e-mail ou empresa.</p><div class="row"><button type="button" class="btn" id="clear-search">Limpar busca</button></div></div></td></tr>`;
+    body.innerHTML = `<tr><td colspan="6" style="height:auto;padding:16px"><div class="empty-state" style="border:0"><span class="empty-state-icon">${icon('search')}</span><h3>Nenhuma pessoa corresponde à busca.</h3><p>A busca aceita nome, e-mail ou empresa.</p><div class="row"><button type="button" class="btn" id="clear-search">Limpar busca</button></div></div></td></tr>`;
   } else {
     body.innerHTML = list.map((p) => {
       const i = people.indexOf(p); const [tone, ic, label] = STATE[p.state];

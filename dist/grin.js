@@ -1,8 +1,8 @@
-/* Grin 3.2 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.3 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.2';
+Grin.version = '3.3';
 
 // ---------- scripts/utils.js ----------
 {
@@ -998,8 +998,8 @@ function startTour(steps, { onEnd } = {}) {
   function nudge() {
     card.classList.remove('nudge'); void card.offsetWidth; card.classList.add('nudge');
     const a = steps[T.i].action || '';
-    message(waiting() ? `Para continuar, faça o que o quadro pede na área destacada: ${a.charAt(0).toLowerCase() + a.slice(1)}.`
-      : 'Durante o tour, use Próximo e Voltar para navegar. Para explorar a tela livremente, pule o tour.');
+    message(waiting() ? `O passo continua depois da ação na área destacada: ${a.charAt(0).toLowerCase() + a.slice(1)}.`
+      : 'Durante o tour, Próximo e Voltar levam de um passo a outro. Pular o tour libera a tela.');
   }
 
   function place() {

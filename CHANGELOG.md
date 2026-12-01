@@ -1,5 +1,10 @@
 # Mudanças
 
+## 3.3 · 01/12/2026
+- Verificador de tom: `tools/check-tone.cjs` confere os textos de interface dos componentes e dos exemplos e falha com segunda pessoa, ordens, "ainda", "dá para" e exclamação. Entra na lista de "Antes de commitar" do AGENTS.md como regra dura.
+- Tour: "Durante o tour, Próximo e Voltar levam de um passo a outro. Pular o tour libera a tela." e "O passo continua depois da ação na área destacada" no lugar das frases com ordem.
+- Exemplos: os últimos textos com ordem (lista de pessoas, formulário, apresentação e tutorial) reescritos.
+
 ## 3.2 · 01/12/2026
 - Escrita: as regras de texto de interface pedem frases impessoais, sem segunda pessoa, sem ordens e sem tom de conversa, com o verbo no infinitivo nos botões. A tabela de exemplos troca o estado vazio "Nenhuma pessoa ainda. Importe uma planilha para começar." por "Sem pessoas importadas." e ganha exemplos de campo que falta, erro de consulta e dado preenchido por uma fonte. O exemplo Vazio de Padrões segue o mesmo texto.
 - Exemplos (Agenda, página de apresentação e demonstrações dos componentes) reescritos pelas mesmas regras: sem segunda pessoa, sem ordens nas mensagens de erro e nos passos; a trilha de navegação usa aria-label "Trilha de navegação".

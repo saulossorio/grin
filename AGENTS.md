@@ -61,6 +61,7 @@ Releia cada frase nova contra as regras acima. Se uma frase tiver dois-pontos se
 - Componentes usam só tokens semânticos (`var(--crit-fg)`), nunca cor literal nem token de escala.
 - Nomes: classes, variáveis CSS, ícones e funções JS em inglês. Textos de interface e documentação em português do Brasil.
 - Classes: bloco, partes com hífen (`.card-header`), variações como classe extra (`.btn.primary`). Tons: `crit`, `warn`, `info`, `ok`, `brand`. Estados por atributos ARIA, não por classe. Uma ferramenta não cria regras para essas classes soltas (`.ok { … }`), porque elas mudariam os componentes do Grin que usam o tom; a regra vai com o bloco antes (`.estado.ok`).
+- **Tom dos textos de interface (regra dura).** Os textos que aparecem na tela (componentes, exemplos, mensagens do tour e dos avisos) seguem Padrões › Escrita: impessoais, sem "você", sem ordens ("Confira", "Informe", "Use", "Clique"), sem "ainda" nem "dá para", botões no infinitivo. Única exceção: o quadro de ação do tour (`action`). `node tools/check-tone.cjs` falha com qualquer texto fora da regra; rode-o depois de qualquer texto novo ou editado. Não afrouxe o verificador para um texto passar: reescreva o texto. Toda ferramenta feita com o Grin leva o mesmo verificador.
 - Nenhuma informação só por cor. Texto a 4,5:1 (7:1 no alto contraste), interface a 3:1.
 - Movimento só como resposta a uma ação, de 140 a 320 ms, sempre desligado por `prefers-reduced-motion`.
 - Não apague nem renomeie arquivos: o repositório tem um hook que bloqueia commits com remoções (proteção da cópia no Proton Drive do dono). Se precisar remover, pergunte ao dono.
@@ -72,6 +73,7 @@ Releia cada frase nova contra as regras acima. Se uma frase tiver dois-pontos se
 node tools/build-tokens.mjs      # se mexeu em tokens/
 node tools/check-contrast.mjs    # contraste nos quatro temas
 node tools/check-markup.mjs      # toda classe usada existe no CSS e todo ícone existe
+node tools/check-tone.cjs        # textos de interface dos componentes e exemplos: impessoais, sem ordens (regra dura)
 node tools/bundle.mjs            # regenera dist/ (sempre que mudar CSS, JS ou tokens)
 ```
 
