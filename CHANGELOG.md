@@ -1,5 +1,9 @@
 # Mudanças
 
+## 3.8 · 01/12/2026
+- Tabela: a célula com avatar e duas linhas (`.cell-main`) cabe na linha. Avatar de 28 px na densidade compacta e 36 px na confortável; a linha cresce com 8 px em cima e embaixo; a segunda linha (e-mail, cidade) fica pequena e cinza, e a cor do problema fica só na coluna de situação. Texto que quebra (`td.wrap`) ganha o mesmo respiro.
+- Etiqueta do combobox (`.combobox-tag.leaving`) sai animada com `grin-scale-out`, como os painéis e menus da 3.7.
+
 ## 3.7 · 01/12/2026
 - Saída dos painéis (`.popover`, como Ajuda e Aparência) e dos menus (`.menu`) volta a animar: o `.closing` usava a mesma animação da entrada ao contrário, que o navegador não reinicia, e o painel sumia de uma vez. Agora usa `grin-scale-out`, com nome próprio.
 

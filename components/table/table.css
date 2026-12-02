@@ -45,13 +45,21 @@
 /* A status (.badge) inside a cell shows only icon and text, without the pill: in a column of statuses the pills repeat on every row */
 .table td .badge { height: auto; padding: 0; border-color: transparent; background: transparent; }
 /* Text that may be long (job title, notes) can wrap instead of widening the table */
-.table td.wrap { white-space: normal; min-width: 120px; }
+.table td.wrap { white-space: normal; min-width: 120px; padding-top: 8px; padding-bottom: 8px; line-height: var(--leading-tight); }
 
 /* Main cell: a <div class="cell-main"> inside the first column, with avatar + name + second line (e-mail, city) */
-.cell-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.cell-main b { display: block; color: var(--foreground); font-weight: var(--weight-medium); }
-.cell-main small { display: block; color: var(--muted-foreground); font-size: var(--text-sm); }
-.cell-main small.text-crit { color: var(--crit-fg); } .cell-main small.text-warn { color: var(--warn-fg); }
+/* The avatar follows the density (28 px compact, 36 px comfortable) and the row grows with 8 px above and below, so the two
+   lines never touch the row edges. The second line stays gray and small: the status column carries the color of the problem. */
+.cell-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.cell-main .avatar { width: 28px; height: 28px; font-size: var(--text-xs); }
+:root[data-density="comfortable"] .cell-main .avatar, [data-density="comfortable"] .cell-main .avatar { width: 36px; height: 36px; font-size: var(--text-sm); }
+:root .table.compact .cell-main .avatar { width: 28px; height: 28px; font-size: var(--text-xs); }
+.cell-main b { display: block; color: var(--foreground); font-weight: var(--weight-medium); line-height: var(--leading-tight); }
+.cell-main small { display: block; margin-top: 2px; color: var(--muted-foreground); font-size: var(--text-xs); line-height: var(--leading-tight); }
+:root[data-density="comfortable"] .cell-main small, [data-density="comfortable"] .cell-main small { font-size: var(--text-sm); }
+.table.compact .cell-main small { font-size: var(--text-xs); }
+.cell-main small.text-crit, .cell-main small.text-warn { color: var(--muted-foreground); }
+.table td:has(> .cell-main) { padding-top: 8px; padding-bottom: 8px; }
 
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 6px 16px; font-size: var(--text-sm); color: var(--muted-foreground); }
 .table-wrap > .pagination { border-top: 1px solid var(--border-soft); }

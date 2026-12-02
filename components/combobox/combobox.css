@@ -12,7 +12,7 @@
 .combobox-tag { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 4px 0 10px; border-radius: var(--radius-pill); background: var(--brand-bg); border: 1px solid var(--brand-border); color: var(--brand-fg); font-size: var(--text-sm); font-weight: var(--weight-medium); animation: grin-scale-in var(--dur) var(--ease-spring); }
 .combobox-tag button { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; }
 .combobox-tag button:hover { background: var(--hover); }
-.combobox-tag.leaving { animation: grin-scale-in var(--dur-fast) var(--ease) reverse forwards; }
+.combobox-tag.leaving { animation: grin-scale-out var(--dur-fast) var(--ease) forwards; }
 /* Select: the same list without typing; the field shows the choice and the whole control opens it */
 .combobox.listbox .combobox-input { cursor: pointer; caret-color: transparent; }
 .combobox.listbox .combobox-control { cursor: pointer; }
