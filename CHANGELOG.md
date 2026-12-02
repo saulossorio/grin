@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.10 · 02/12/2026
+- Site da documentação: o botão Aparência sai da barra superior e vai para o rodapé da barra lateral, logo abaixo do botão de tema, como no Vezen e no Laika.
+
 ## 3.9 · 02/12/2026
 - Página inicial: a seção de exemplos passa a se chamar "Visão geral", com descrição impessoal ("Exemplos dos componentes do Grin com dados fictícios. Cada exemplo abre a documentação do componente.").
 

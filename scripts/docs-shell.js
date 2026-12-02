@@ -25,7 +25,7 @@ const PAGES = [
 ];
 // Grin mark: an equilateral triangle, 2/3 of the cap height of the word (Geist cap height = 0.71em), sitting on the baseline
 export const GRIN_MARK = '<svg class="app-logo-mark" viewBox="0 0 100 86.6025" aria-hidden="true" focusable="false"><path d="M0 86.6025 50 0 100 86.6025Z"/></svg>';
-export const VERSION = '3.9';
+export const VERSION = '3.10';
 
 function buildNav(nav) {
   const base = nav.dataset.base ?? '';
@@ -36,15 +36,16 @@ function buildNav(nav) {
     + PAGES.map(({ heading, items }) => (heading ? `<div class="nav-heading">${heading}</div>` : '') + items.map(([id, href, label, ic]) =>
       `<a class="nav-item" href="${base}${href}"${id === here ? ' aria-current="page"' : ''}>${icon(ic)}<span class="label">${label}</span></a>`).join('')).join('')
     + `<div class="sidebar-footer"><a class="nav-item small" href="https://github.com/saulossorio/grin">${icon('external-link')}<span class="label">Repositório</span></a>`
-    + `<button type="button" class="nav-item small" data-theme-toggle>${icon('moon')}<span class="label">Tema escuro</span></button></div>`;
+    + `<button type="button" class="nav-item small" data-theme-toggle>${icon('moon')}<span class="label">Tema escuro</span></button>`
+    + `<button type="button" class="nav-item small" data-popover="docs-appearance" aria-expanded="false">${icon('sliders')}<span class="label">Aparência</span></button></div>`;
+  // the Aparência panel is fixed-positioned, so it lives in <body>, outside the sidebar
+  if (!document.getElementById('docs-appearance')) document.body.insertAdjacentHTML('beforeend', '<div class="popover appearance" id="docs-appearance" data-appearance></div>');
 }
 
 function buildTop(top) {
   const base = document.querySelector('[data-docs-nav]')?.dataset.base ?? '';
   top.innerHTML = `<button type="button" class="btn icon ghost docs-menu-button" id="docs-menu-button" aria-expanded="false" aria-controls="docs-nav" aria-label="Abrir navegação">${icon('sidebar')}</button><span class="docs-crumb">${top.dataset.title ?? ''}</span><span class="spacer"></span>
-    <button type="button" class="docs-search-button" id="docs-search-open" data-base="${base}">${icon('search')}<span>Buscar no Grin</span><kbd>⌘K</kbd></button>
-    <button type="button" class="btn icon" aria-label="Aparência" data-tooltip="Aparência" aria-expanded="false" data-popover="docs-appearance">${icon('sliders')}</button>
-    <div class="popover appearance" id="docs-appearance" data-appearance></div>`;
+    <button type="button" class="docs-search-button" id="docs-search-open" data-base="${base}">${icon('search')}<span>Buscar no Grin</span><kbd>⌘K</kbd></button>`;
 }
 
 /* Search: ⌘K or "/" opens it. The index is read from the documentation pages themselves (every section with an id,
