@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.7 · 01/12/2026
+- Saída dos painéis (`.popover`, como Ajuda e Aparência) e dos menus (`.menu`) volta a animar: o `.closing` usava a mesma animação da entrada ao contrário, que o navegador não reinicia, e o painel sumia de uma vez. Agora usa `grin-scale-out`, com nome próprio.
+
 ## 3.6 · 01/12/2026
 - Barra lateral volta a 12 px dos lados (28 px em cima continua): com 16 px, rótulos como "Dados financeiros" com contagem eram cortados.
 

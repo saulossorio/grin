@@ -69,6 +69,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @keyframes grin-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes grin-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes grin-scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+/* exit with its own name: the same name played in reverse does not restart, and the panel vanished at once */
+@keyframes grin-scale-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }
 @keyframes grin-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes grin-slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @keyframes grin-spin { to { transform: rotate(360deg); } }
