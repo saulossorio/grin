@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.11 · 02/12/2026
+- O botão de tema (`data-theme-toggle`) passa a ser opcional. O tema se escolhe no painel Aparência, que continua obrigatório; o botão fica para a ferramenta que quiser a troca a um clique, logo acima de Aparência. Sem ele, a barra lateral ganha espaço.
+
 ## 3.10 · 02/12/2026
 - Site da documentação: o botão Aparência sai da barra superior e vai para o rodapé da barra lateral, logo abaixo do botão de tema, como no Vezen e no Laika.
 
