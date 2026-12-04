@@ -1,0 +1,5 @@
+/* Grin masked fields: phone with the country beside the number, and identification with its mask. Uses mask.js. */
+.phone-field { display: flex; gap: 8px; width: 100%; min-width: 0; }
+.phone-field > .select { flex: 0 0 auto; width: 9.5rem; }
+.phone-field > .input { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; }
+.input[data-mask], .input[data-mask-from] { font-variant-numeric: tabular-nums; }

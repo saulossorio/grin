@@ -1,0 +1,14 @@
+/* Grin field filter: chips with one filter each and a panel to choose field, operator and value. Uses filter.js. */
+.field-filter { position: relative; }
+.field-filter-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 320px; max-width: calc(100vw - 24px); gap: 12px; padding: 12px; }
+.field-filter-fields { display: flex; flex-direction: column; gap: 2px; max-height: 280px; overflow: auto; }
+.field-filter-fields .menu-item { justify-content: space-between; }
+.field-filter-type { font-size: var(--text-xs); color: var(--muted-foreground); white-space: nowrap; }
+.field-filter-head { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.field-filter-head b { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.field-filter-options { display: flex; flex-direction: column; max-height: 240px; overflow: auto; }
+.field-filter-row { display: flex; gap: 8px; }
+.field-filter-row > * { flex: 1 1 0; min-width: 0; }
+.field-filter-panel .date-field { max-width: none; }
+.field-filter-panel .popover-footer { display: flex; justify-content: flex-end; gap: 8px; }
+.field-filter-add { flex-shrink: 0; }

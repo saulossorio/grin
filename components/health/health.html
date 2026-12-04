@@ -1,0 +1,8 @@
+<!-- Grin health indicator. The button shows the worst level; the popover lists every problem with its action. Uses popover.js. -->
+<button type="button" class="health warn" data-popover="health-ana" aria-expanded="false" aria-label="Saúde: Atenção, 2 problemas"><i data-icon="alert-triangle"></i>Atenção</button>
+<div class="popover health-list" id="health-ana" role="dialog" aria-label="Problemas de Ana Lima">
+  <ul>
+    <li class="health-item warn"><i data-icon="alert-triangle"></i><b>Domínio do e-mail diferente da empresa</b><small>ana.lima@gmail.com não é de nortesul.com.br.</small><div class="health-actions"><button type="button" class="btn xs">Editar</button></div></li>
+    <li class="health-item info"><i data-icon="info"></i><b>Sem verificação há 2 anos</b><small>Última verificação em 12/03/2024.</small><div class="health-actions"><button type="button" class="btn xs">Confirmar dados</button></div></li>
+  </ul>
+</div>

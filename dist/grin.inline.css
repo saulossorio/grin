@@ -1,4 +1,4 @@
-/* Grin 3.12 · CSS com as fontes dentro (Geist e Geist Mono, licença SIL OFL 1.1) · https://github.com/saulossorio/grin
+/* Grin 3.13 · CSS com as fontes dentro (Geist e Geist Mono, licença SIL OFL 1.1) · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -1986,3 +1986,43 @@ body.tour-open .menu, body.tour-open .popover { z-index: 125; }
 .calendar-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: var(--weight-semibold); }
 .calendar-day[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); font-weight: var(--weight-semibold); }
 .calendar-day:disabled { color: var(--muted-foreground); opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- components/mask/mask.css ---------- */
+/* Grin masked fields: phone with the country beside the number, and identification with its mask. Uses mask.js. */
+.phone-field { display: flex; gap: 8px; width: 100%; min-width: 0; }
+.phone-field > .select { flex: 0 0 auto; width: 9.5rem; }
+.phone-field > .input { flex: 1 1 auto; min-width: 0; font-variant-numeric: tabular-nums; }
+.input[data-mask], .input[data-mask-from] { font-variant-numeric: tabular-nums; }
+
+/* ---------- components/health/health.css ---------- */
+/* Grin health indicator: the level of a record's worst problem (Crítico, Atenção, Info), with icon and text.
+   The button opens a popover (popover.js) with the list of problems; each problem has its action. No problem: nothing is shown. */
+.health { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: var(--radius-sm); background: transparent; font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: background-color var(--dur-fast); }
+.health:hover, .health[aria-expanded="true"] { background: var(--hover); }
+.health svg { width: 16px; height: 16px; flex-shrink: 0; }
+.health.crit { color: var(--crit-fg); } .health.warn { color: var(--warn-fg); } .health.info { color: var(--info-fg); }
+.health-list { width: min(360px, calc(100vw - 24px)); padding: 8px; gap: 0; }
+.health-list > ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.health-item { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 2px 10px; padding: 10px; border-radius: var(--radius-sm); }
+.health-item + .health-item { border-top: 1px solid var(--border-soft); border-radius: 0; }
+.health-item > svg { width: 16px; height: 16px; margin-top: 2px; }
+.health-item.crit > svg { color: var(--crit-fg); } .health-item.warn > svg { color: var(--warn-fg); } .health-item.info > svg { color: var(--info-fg); }
+.health-item b { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--foreground); }
+.health-item small { grid-column: 2; font-size: var(--text-sm); color: var(--muted-foreground); }
+.health-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+/* ---------- components/filter/filter.css ---------- */
+/* Grin field filter: chips with one filter each and a panel to choose field, operator and value. Uses filter.js. */
+.field-filter { position: relative; }
+.field-filter-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 320px; max-width: calc(100vw - 24px); gap: 12px; padding: 12px; }
+.field-filter-fields { display: flex; flex-direction: column; gap: 2px; max-height: 280px; overflow: auto; }
+.field-filter-fields .menu-item { justify-content: space-between; }
+.field-filter-type { font-size: var(--text-xs); color: var(--muted-foreground); white-space: nowrap; }
+.field-filter-head { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.field-filter-head b { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.field-filter-options { display: flex; flex-direction: column; max-height: 240px; overflow: auto; }
+.field-filter-row { display: flex; gap: 8px; }
+.field-filter-row > * { flex: 1 1 0; min-width: 0; }
+.field-filter-panel .date-field { max-width: none; }
+.field-filter-panel .popover-footer { display: flex; justify-content: flex-end; gap: 8px; }
+.field-filter-add { flex-shrink: 0; }

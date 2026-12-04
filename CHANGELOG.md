@@ -1,5 +1,10 @@
 # Mudanças
 
+## 3.13 · 04/12/2026
+- Novo componente Campo com máscara (`components/mask/`). `.phone-field` junta o país e o número, escreve o número no formato do país e troca o país ao colar um número com código internacional. `input[data-mask]` e `input[data-mask-from]` aplicam a máscara de CNPJ (com letras), NIT, RUT, CUIT, RFC e EIN e conferem o dígito verificador. Ao sair do campo, o resultado vai em `aria-invalid` e no evento `grin:validate`. As funções `formatIdent`, `validateIdent`, `parsePhone`, `formatPhone` e `validatePhone` ficam disponíveis para páginas que desenham os próprios campos.
+- Novo componente Filtro por campo (`.field-filter`, `components/filter/`). O painel escolhe o campo e depois o operador e o valor conforme o tipo (texto, lista, data, número); cada filtro vira um chip. O evento é `grin:filter`; `matchFilter`, `filterSummary` e `FILTER_OPS` ficam disponíveis para páginas que filtram as próprias linhas.
+- Novo componente Indicador de saúde (`button.health`, `.health-list`, `.health-item`, `components/health/`). O botão mostra o nível do problema mais grave com ícone e texto e abre a lista de problemas, cada um com a sua ação.
+
 ## 3.12 · 04/12/2026
 - Combobox: com `data-create`, o texto digitado que não corresponde a nenhuma opção aparece como última opção, "Criar “texto”" (`.combobox-create`). Escolher essa opção dispara `grin:create` com `detail.text` e não seleciona nada; a página cria o registro.
 - Novo componente Campo de data (`.date-field`, `components/datefield/`). O campo recebe dd/mm/aaaa, marca com `aria-invalid` a data que não existe ou fica fora de `data-min` e `data-max`, e abre um calendário (`.calendar`) com navegação pelo teclado.

@@ -1,0 +1,14 @@
+<!-- Grin masked fields. Phone: country select (value = country code) beside the number. Identification: data-mask with the type,
+     or data-mask-from pointing to the select with the type. -->
+<div class="field">
+  <label class="field-label" for="celular">Celular</label>
+  <div class="phone-field">
+    <select class="select" aria-label="País do celular"><option value="BR" selected>Brasil +55</option><option value="AR">Argentina +54</option><option value="CL">Chile +56</option><option value="CO">Colômbia +57</option><option value="US">Estados Unidos +1</option><option value="MX">México +52</option><option value="PE">Peru +51</option></select>
+    <input class="input" id="celular" type="tel" inputmode="tel" autocomplete="off" placeholder="11 99000-0123">
+  </div>
+</div>
+<div class="field">
+  <label class="field-label" for="cnpj">CNPJ</label>
+  <input class="input" id="cnpj" data-mask="cnpj" autocomplete="off" placeholder="00.000.000/0000-00">
+</div>
+<script type="module" src="mask.js"></script>

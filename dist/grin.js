@@ -1,8 +1,8 @@
-/* Grin 3.12 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.13 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.12';
+Grin.version = '3.13';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1307,6 +1307,261 @@ function setup(box) {
 function setupDateFields(root = document) { root.querySelectorAll('.date-field').forEach((b) => { if (b.dataset.grinDate) return; b.dataset.grinDate = '1'; setup(b); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setupDateFields(), { once: true }); else setupDateFields();
 Object.assign(Grin, { parseDate, maskDate, setupDateFields });
+}
+
+// ---------- components/mask/mask.js ----------
+{
+// Grin masked fields: phone by country and company identification (CNPJ, NIT, RUT, CUIT, RFC, EIN).
+// Phone: .phone-field > select.select (countries, value = country code such as BR) + input.input[type=tel]. The number is
+// written in the national format; pasting "+55 11 99000-0123" or "0055…" sets the country. A number with the wrong
+// length sets aria-invalid. The input keeps the full number in data-e164 (+5511990000123).
+// Identification: input.input[data-mask="cnpj|nit|rut|cuit|rfc|ein"], or data-mask-from="#select-id" to follow a select
+// with the type. Typing keeps letters and digits and writes the mask; a value with a wrong check digit sets aria-invalid.
+// Both fire grin:validate with detail { value, valid, error } on blur. The functions below also serve pages that draw
+// their own fields: formatIdent, validateIdent, parsePhone, formatPhone, validatePhone.
+const PHONE_COUNTRIES = {
+  BR: { name: 'Brasil', code: '55', len: [10, 11] }, AR: { name: 'Argentina', code: '54', len: [10, 11] },
+  CL: { name: 'Chile', code: '56', len: [9, 9] }, CO: { name: 'Colômbia', code: '57', len: [10, 10] },
+  US: { name: 'Estados Unidos', code: '1', len: [10, 10] }, MX: { name: 'México', code: '52', len: [10, 10] },
+  PE: { name: 'Peru', code: '51', len: [8, 9] },
+};
+const byCodeLength = Object.entries(PHONE_COUNTRIES).sort((a, b) => b[1].code.length - a[1].code.length);
+
+function parsePhone(raw, country = 'BR') {
+  const s = (raw || '').trim(); let d = s.replace(/\D/g, '');
+  if (s.startsWith('+') || s.startsWith('00')) {
+    if (s.startsWith('00')) d = d.slice(2);
+    const hit = byCodeLength.find(([, c]) => d.startsWith(c.code));
+    if (hit) return { country: hit[0], number: d.slice(hit[1].code.length) };
+  }
+  return { country, number: d };
+}
+function formatPhone(country, n) {
+  if (!n) return '';
+  const L = n.length;
+  if (country === 'BR' && L >= 10) { const r = n.slice(2); return `${n.slice(0, 2)} ${r.length === 9 ? `${r.slice(0, 5)}-${r.slice(5)}` : `${r.slice(0, 4)}-${r.slice(4)}`}`; }
+  if (country === 'US' && L === 10) return `${n.slice(0, 3)}-${n.slice(3, 6)}-${n.slice(6)}`;
+  if (country === 'CO' && L === 10) return `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
+  if (country === 'CL' && L === 9) return `${n.slice(0, 1)} ${n.slice(1, 5)} ${n.slice(5)}`;
+  if (country === 'MX' && L === 10) return `${n.slice(0, 2)} ${n.slice(2, 6)} ${n.slice(6)}`;
+  if (country === 'AR' && L >= 10) return `${n.slice(0, 2)} ${n.slice(2, L - 4)}-${n.slice(-4)}`;
+  if (country === 'PE' && L === 9) return `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
+  return n;
+}
+function validatePhone(country, n) {
+  if (!n) return { value: '', valid: true };
+  const c = PHONE_COUNTRIES[country], [a, b] = c ? c.len : [6, 15];
+  if (n.length < a || n.length > b) return { value: n, valid: false, error: `Telefone com ${n.length} dígitos; o esperado é ${a === b ? a : `${a} a ${b}`}, sem o código do país.` };
+  return { value: `+${c ? c.code : ''}${n}`, valid: true };
+}
+
+const cleanIdent = (s) => (s || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+const cnpjDV = (s) => {
+  const v = [...s.slice(0, 12)].map((c) => c.charCodeAt(0) - 48);
+  const w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2], w2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  const a = v.reduce((t, x, i) => t + x * w1[i], 0) % 11, d1 = a < 2 ? 0 : 11 - a;
+  const b = [...v, d1].reduce((t, x, i) => t + x * w2[i], 0) % 11, d2 = b < 2 ? 0 : 11 - b;
+  return `${d1}${d2}`;
+};
+const nitDV = (n) => { const w = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71]; const s = [...n].reverse().reduce((t, x, i) => t + Number(x) * w[i], 0) % 11; return String(s > 1 ? 11 - s : s); };
+const rutDV = (n) => { let s = 0, m = 2; for (const c of [...n].reverse()) { s += Number(c) * m; m = m === 7 ? 2 : m + 1; } const r = 11 - (s % 11); return r === 11 ? '0' : r === 10 ? 'K' : String(r); };
+const cuitDV = (n) => { const w = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2]; const r = 11 - ([...n].reduce((t, x, i) => t + Number(x) * w[i], 0) % 11); return r === 11 ? '0' : r === 10 ? '9' : String(r); };
+const dots = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+// Mask while typing: the value as far as it goes
+function formatIdent(type, raw) {
+  const v = cleanIdent(raw), t = (type || '').toUpperCase();
+  if (t === 'CNPJ') { const x = v.slice(0, 14); return [x.slice(0, 2), x.slice(2, 5), x.slice(5, 8)].filter(Boolean).join('.') + (x.length > 8 ? `/${x.slice(8, 12)}` : '') + (x.length > 12 ? `-${x.slice(12)}` : ''); }
+  if ((t === 'NIT' || t === 'RUT') && v.length > 1) return `${dots(v.slice(0, -1))}-${v.slice(-1)}`;
+  if (t === 'CUIT') { const x = v.replace(/\D/g, '').slice(0, 11); return x.length > 10 ? `${x.slice(0, 2)}-${x.slice(2, 10)}-${x.slice(10)}` : x.length > 2 ? `${x.slice(0, 2)}-${x.slice(2)}` : x; }
+  if (t === 'EIN') { const x = v.replace(/\D/g, '').slice(0, 9); return x.length > 2 ? `${x.slice(0, 2)}-${x.slice(2)}` : x; }
+  return v;
+}
+function validateIdent(type, raw) {
+  const c = cleanIdent(raw), t = (type || '').toUpperCase();
+  if (!c) return { value: '', valid: true };
+  const bad = (error) => ({ value: c, valid: false, error });
+  if (t === 'CNPJ') {
+    if (c.length !== 14 || !/^[0-9A-Z]{12}\d{2}$/.test(c)) return bad('CNPJ com 14 caracteres, como 48.291.735/0001-48.');
+    if (/^(\d)\1{13}$/.test(c) || c.slice(12) !== cnpjDV(c)) return bad('Dígito verificador do CNPJ não confere.');
+  } else if (t === 'NIT') { if (!/^\d{9,10}\d$/.test(c) || nitDV(c.slice(0, -1)) !== c.slice(-1)) return bad('Dígito verificador do NIT não confere.'); }
+  else if (t === 'RUT') { if (!/^\d{7,8}[0-9K]$/.test(c) || rutDV(c.slice(0, -1)) !== c.slice(-1)) return bad('Dígito verificador do RUT não confere.'); }
+  else if (t === 'CUIT') { if (!/^\d{11}$/.test(c) || cuitDV(c.slice(0, 10)) !== c.slice(-1)) return bad('Dígito verificador do CUIT não confere.'); }
+  else if (t === 'RFC') { if (!/^[A-Z&Ñ]{3,4}\d{6}[A-Z0-9]{3}$/.test(c)) return bad('RFC com 12 ou 13 caracteres, como ABC010203XY1.'); }
+  else if (t === 'EIN') { if (!/^\d{9}$/.test(c)) return bad('EIN com 9 dígitos, como 12-3456789.'); }
+  return { value: c, valid: true };
+}
+
+const report = (input, r) => { input.setAttribute('aria-invalid', String(!r.valid)); input.dispatchEvent(new CustomEvent('grin:validate', { bubbles: true, detail: r })); };
+
+function setupPhone(box) {
+  const sel = box.querySelector('select'), input = box.querySelector('input');
+  const apply = (raw) => { const p = parsePhone(raw, sel.value); sel.value = p.country; input.value = formatPhone(p.country, p.number); return p; };
+  const done = () => { const p = apply(input.value); const r = validatePhone(p.country, p.number); if (r.valid && r.value) input.dataset.e164 = r.value; else delete input.dataset.e164; report(input, r); };
+  input.addEventListener('paste', (e) => { const t = e.clipboardData?.getData('text'); if (!t) return; e.preventDefault(); apply(t); input.dispatchEvent(new Event('input', { bubbles: true })); });
+  input.addEventListener('blur', done); sel.addEventListener('change', () => { if (input.value) done(); });
+  if (input.value) apply(input.value);
+}
+function setupIdent(input) {
+  const from = input.dataset.maskFrom ? document.querySelector(input.dataset.maskFrom) : null;
+  const type = () => (from ? from.value : input.dataset.mask);
+  input.addEventListener('input', () => { const end = input.selectionStart === input.value.length; input.value = formatIdent(type(), input.value); if (end) input.setSelectionRange(input.value.length, input.value.length); });
+  input.addEventListener('blur', () => report(input, validateIdent(type(), input.value)));
+  from?.addEventListener('change', () => { input.value = formatIdent(type(), input.value); if (input.value) report(input, validateIdent(type(), input.value)); });
+  if (input.value) input.value = formatIdent(type(), input.value);
+}
+// setupMasks() also prepares fields added later by the page
+function setupMasks(root = document) {
+  root.querySelectorAll('.phone-field').forEach((b) => { if (b.dataset.grinMask) return; b.dataset.grinMask = '1'; setupPhone(b); });
+  root.querySelectorAll('input[data-mask], input[data-mask-from]').forEach((i) => { if (i.dataset.grinMask) return; i.dataset.grinMask = '1'; setupIdent(i); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setupMasks(), { once: true }); else setupMasks();
+Object.assign(Grin, { PHONE_COUNTRIES, parsePhone, formatPhone, validatePhone, cleanIdent, formatIdent, validateIdent, setupMasks });
+}
+
+// ---------- components/filter/filter.js ----------
+{
+// Grin field filter: filters chosen field by field, with operators that depend on the field type.
+// Markup: .field-filter[data-fields] > .chip-group > button.field-filter-add. data-fields is JSON:
+// [{ "key": "cidade", "label": "Cidade", "type": "text|list|date|number", "options": ["…"] (list only) }].
+// The button opens a panel in two steps: the field (with search), then the operator and the value. Each filter becomes a
+// chip ("Cidade: é qualquer de “Recife”, “Natal”"); the chip label reopens the filter and the × removes it.
+// Operators. Text: contém, é, é qualquer de (values separated by comma, semicolon or line break), não é, está vazio,
+// não está vazio. List: é qualquer de, não é, está vazio, não está vazio. Date: antes de, depois de, entre, últimos N dias,
+// meses ou anos, está vazio. Number: igual, maior que, menor que, entre, está vazio.
+// Every change fires grin:filter with detail = the list of filters { key, op, value, value2, values, n, unit }.
+// matchFilter(value, filter, type) and filterSummary(filter, field) serve pages that filter their own rows.
+const { icon } = Grin;
+const { parseDate, maskDate, setupDateFields } = Grin;
+const FILTER_OPS = {
+  text: [['contains', 'contém'], ['is', 'é'], ['anyOf', 'é qualquer de'], ['isNot', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
+  list: [['any', 'é qualquer de'], ['not', 'não é'], ['empty', 'está vazio'], ['notEmpty', 'não está vazio']],
+  date: [['before', 'antes de'], ['after', 'depois de'], ['between', 'entre'], ['last', 'últimos'], ['empty', 'está vazio']],
+  number: [['eq', 'igual'], ['gt', 'maior que'], ['lt', 'menor que'], ['between', 'entre'], ['empty', 'está vazio']],
+};
+const TYPE_NAMES = { text: 'Texto', list: 'Lista', date: 'Data', number: 'Número' };
+const fold = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const splitValues = (v) => String(v || '').split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
+const isoToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const shift = (iso, n, unit) => { const d = new Date(`${iso}T00:00`); if (unit === 'dias') d.setDate(d.getDate() + n); else if (unit === 'meses') d.setMonth(d.getMonth() + n); else d.setFullYear(d.getFullYear() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const brDate = (iso) => (iso ? iso.split('-').reverse().join('/') : '');
+const toNum = (v) => Number(String(v).replace(/\./g, '').replace(',', '.'));
+const empty = (v) => v == null || v === '' || (Array.isArray(v) && !v.length);
+
+function matchFilter(val, f, type) {
+  const op = f.op;
+  if (op === 'empty') return empty(val);
+  if (op === 'notEmpty') return !empty(val);
+  if (type === 'text') { const s = fold(val), q = fold(f.value); if (op === 'contains') return s.includes(q); if (op === 'is') return s === q; if (op === 'isNot') return s !== q; if (op === 'anyOf') return splitValues(f.value).some((x) => fold(x) === s); }
+  if (type === 'list') { const arr = Array.isArray(val) ? val : empty(val) ? [] : [val], sel = f.values || []; if (op === 'any') return arr.some((x) => sel.includes(x)); if (op === 'not') return !arr.some((x) => sel.includes(x)); }
+  if (type === 'date') { if (empty(val)) return false; const d = String(val).slice(0, 10); if (op === 'before') return d < f.value; if (op === 'after') return d > f.value; if (op === 'between') return d >= f.value && d <= f.value2; if (op === 'last') return d >= shift(isoToday(), -Number(f.n || 0), f.unit || 'dias') && d <= isoToday(); }
+  if (type === 'number') { if (empty(val)) return false; const n = Number(val), a = toNum(f.value), b = toNum(f.value2); if (op === 'eq') return n === a; if (op === 'gt') return n > a; if (op === 'lt') return n < a; if (op === 'between') return n >= a && n <= b; }
+  return true;
+}
+function filterSummary(f, field) {
+  const t = field.type, op = f.op, label = (k) => (FILTER_OPS[t].find((o) => o[0] === k) || [, k])[1];
+  if (op === 'empty' || op === 'notEmpty') return label(op);
+  if (t === 'list') return (op === 'not' ? 'não é ' : '') + (f.values || []).join(', ');
+  if (t === 'text') return op === 'anyOf' ? `é qualquer de ${splitValues(f.value).map((x) => `“${x}”`).join(', ')}` : `${label(op)} “${f.value || ''}”`;
+  if (t === 'date') { if (op === 'last') return `últimos ${f.n} ${Number(f.n) === 1 ? { dias: 'dia', meses: 'mês', anos: 'ano' }[f.unit] : f.unit}`; if (op === 'between') return `entre ${brDate(f.value)} e ${brDate(f.value2)}`; return `${label(op)} ${brDate(f.value)}`; }
+  if (t === 'number') return op === 'between' ? `entre ${f.value} e ${f.value2}` : `${label(op)} ${f.value}`;
+  return '';
+}
+
+function setup(box) {
+  const fields = JSON.parse(box.dataset.fields || '[]'), group = box.querySelector('.chip-group'), add = box.querySelector('.field-filter-add');
+  let filters = [], panel = null, st = null;
+  const fieldOf = (k) => fields.find((x) => x.key === k);
+  const emit = () => box.dispatchEvent(new CustomEvent('grin:filter', { bubbles: true, detail: filters.map((f) => ({ ...f })) }));
+  const chips = () => {
+    group.querySelectorAll('.chip').forEach((c) => c.remove());
+    filters.forEach((f, i) => {
+      const d = fieldOf(f.key), text = `${d.label}: ${filterSummary(f, d)}`;
+      add.insertAdjacentHTML('beforebegin', `<span class="chip"><button type="button" class="chip-label" data-edit="${i}" title="${esc(text)}">${esc(text)}</button><button type="button" class="chip-remove" data-remove="${i}" aria-label="Remover filtro ${esc(d.label)}">${icon('x', 14)}</button></span>`);
+    });
+  };
+  const close = (back) => { if (!panel) return; panel.remove(); panel = null; add.setAttribute('aria-expanded', 'false'); if (back) (back.isConnected ? back : add).focus(); };
+  const valid = () => {
+    const d = fieldOf(st.key), t = d.type; if (['empty', 'notEmpty'].includes(st.op)) return true;
+    if (t === 'list') return st.values.length > 0; if (t === 'text') return !!st.value.trim();
+    if (t === 'date') return st.op === 'last' ? Number(st.n) > 0 : st.op === 'between' ? !!(st.value && st.value2) : !!st.value;
+    return st.op === 'between' ? st.value !== '' && st.value2 !== '' : st.value !== '';
+  };
+  const apply = () => {
+    if (!valid()) return; const d = fieldOf(st.key), f = { key: st.key, op: st.op };
+    if (!['empty', 'notEmpty'].includes(st.op)) { if (d.type === 'list') f.values = st.values; else if (d.type === 'date' && st.op === 'last') { f.n = st.n; f.unit = st.unit; } else { f.value = st.value; if (st.op === 'between') f.value2 = st.value2; } }
+    if (st.idx != null) filters[st.idx] = f; else filters.push(f);
+    chips(); emit(); close(add);
+  };
+  const dateInput = (k, label) => `<div class="date-field"><input class="input" data-date="${k}" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" aria-label="${label}" value="${brDate(st[k])}"><button type="button" class="btn ghost icon sm" aria-label="Abrir calendário de ${label}">${icon('calendar')}</button></div>`;
+  const render = () => {
+    if (st.step === 'field') {
+      const q = fold(st.q), used = new Set(filters.map((f) => f.key));
+      const items = fields.filter((d) => !q || fold(d.label).includes(q));
+      panel.innerHTML = `<input class="input sm" type="search" data-q placeholder="Buscar campo" aria-label="Buscar campo" value="${esc(st.q)}" autocomplete="off">
+        <div class="field-filter-fields" role="list">${items.map((d) => `<button type="button" class="menu-item" data-field="${esc(d.key)}"><span>${esc(d.label)}</span><small class="field-filter-type">${used.has(d.key) ? 'em uso · ' : ''}${TYPE_NAMES[d.type]}</small></button>`).join('') || '<p class="field-hint">Nenhum campo encontrado.</p>'}</div>`;
+      return;
+    }
+    const d = fieldOf(st.key), t = d.type, need = !['empty', 'notEmpty'].includes(st.op);
+    let val = '';
+    if (need && t === 'list') {
+      const opts = (d.options || []).filter((o) => !st.q2 || fold(o).includes(fold(st.q2)));
+      val = `${(d.options || []).length > 8 ? `<input class="input sm" type="search" data-q2 placeholder="Buscar valor" aria-label="Buscar valor" value="${esc(st.q2 || '')}" autocomplete="off">` : ''}<div class="field-filter-options">${opts.map((o) => `<label class="filter-option"><input type="checkbox" data-opt="${esc(o)}"${st.values.includes(o) ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
+    } else if (need && t === 'text') val = `<input class="input" data-v="value" aria-label="Valor" value="${esc(st.value)}" autocomplete="off">${st.op === 'anyOf' ? '<div class="field-hint">Valores separados por vírgula ou ponto e vírgula.</div>' : ''}`;
+    else if (need && t === 'date' && st.op === 'last') val = `<div class="field-filter-row"><input class="input" data-v="n" inputmode="numeric" aria-label="Quantidade" value="${esc(st.n)}"><select class="select" data-v="unit" aria-label="Unidade">${['dias', 'meses', 'anos'].map((u) => `<option${u === st.unit ? ' selected' : ''}>${u}</option>`).join('')}</select></div>`;
+    else if (need && t === 'date') val = st.op === 'between' ? `<div class="field-filter-row">${dateInput('value', 'Data inicial')}${dateInput('value2', 'Data final')}</div>` : dateInput('value', 'Data');
+    else if (need && t === 'number') val = st.op === 'between' ? `<div class="field-filter-row"><input class="input" data-v="value" inputmode="decimal" aria-label="De" value="${esc(st.value)}"><input class="input" data-v="value2" inputmode="decimal" aria-label="Até" value="${esc(st.value2)}"></div>` : `<input class="input" data-v="value" inputmode="decimal" aria-label="Valor" value="${esc(st.value)}">`;
+    panel.innerHTML = `<div class="field-filter-head">${st.idx == null ? `<button type="button" class="btn ghost icon sm" data-back aria-label="Voltar aos campos">${icon('chevron-left')}</button>` : ''}<b>${esc(d.label)}</b></div>
+      <select class="select sm" data-op aria-label="Operador">${FILTER_OPS[t].map(([v, l]) => `<option value="${v}"${v === st.op ? ' selected' : ''}>${l}</option>`).join('')}</select>${val}
+      <div class="popover-footer">${st.idx != null ? '<button type="button" class="btn sm ghost" data-del>Remover</button>' : ''}<button type="button" class="btn sm primary" data-apply${valid() ? '' : ' disabled'}>${st.idx != null ? 'Atualizar filtro' : 'Aplicar filtro'}</button></div>`;
+    if (setupDateFields) setupDateFields(panel);
+  };
+  const refreshApply = () => { const b = panel.querySelector('[data-apply]'); if (b) b.disabled = !valid(); };
+  const openPanel = (state) => {
+    close(); st = state; panel = document.createElement('div'); panel.className = 'popover field-filter-panel open'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Filtro');
+    box.append(panel); add.setAttribute('aria-expanded', 'true'); render();
+    (panel.querySelector('[data-q]') || panel.querySelector('[data-op]'))?.focus();
+    panel.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.matches('[data-q]')) { st.q = el.value; render(); const i = panel.querySelector('[data-q]'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); return; }
+      if (el.matches('[data-q2]')) { st.q2 = el.value; render(); const i = panel.querySelector('[data-q2]'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); return; }
+      if (el.matches('[data-v]')) st[el.dataset.v] = el.dataset.v === 'n' ? el.value.replace(/\D/g, '').slice(0, 4) : el.value;
+      if (el.matches('[data-date]')) { const d = parseDate(maskDate(el.value)); const k = el.dataset.date; st[k] = d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : ''; }
+      refreshApply();
+    });
+    panel.addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.matches('[data-op]')) { st.op = el.value; render(); panel.querySelector('[data-op]').focus(); return; }
+      if (el.matches('[data-opt]')) { const o = el.dataset.opt; st.values = el.checked ? [...st.values, o] : st.values.filter((x) => x !== o); refreshApply(); }
+      if (el.matches('[data-v="unit"]')) st.unit = el.value;
+      if (el.matches('[data-date]')) el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    panel.addEventListener('click', (e) => {
+      const fb = e.target.closest('[data-field]');
+      if (fb) { const d = fieldOf(fb.dataset.field); Object.assign(st, { step: 'value', key: d.key, op: FILTER_OPS[d.type][0][0], values: [], value: '', value2: '', n: '2', unit: 'anos', q2: '' }); if (d.type === 'date') st.op = 'last'; render(); panel.querySelector('[data-op]').focus(); return; }
+      if (e.target.closest('[data-back]')) { st.step = 'field'; render(); panel.querySelector('[data-q]').focus(); return; }
+      if (e.target.closest('[data-apply]')) { apply(); return; }
+      if (e.target.closest('[data-del]')) { filters.splice(st.idx, 1); chips(); emit(); close(add); }
+    });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !e.target.closest('.calendar')) { e.preventDefault(); close(add); }
+      else if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox]):not([data-q]):not([data-q2])')) { e.preventDefault(); apply(); }
+    });
+  };
+  add.setAttribute('aria-haspopup', 'dialog'); add.setAttribute('aria-expanded', 'false');
+  add.addEventListener('click', () => (panel && st.idx == null ? close(add) : openPanel({ step: 'field', q: '' })));
+  group.addEventListener('click', (e) => {
+    const ed = e.target.closest('[data-edit]'), rm = e.target.closest('[data-remove]');
+    if (rm) { filters.splice(Number(rm.dataset.remove), 1); chips(); emit(); add.focus(); return; }
+    if (ed) { const i = Number(ed.dataset.edit), f = filters[i]; openPanel({ step: 'value', idx: i, key: f.key, op: f.op, values: [...(f.values || [])], value: f.value || '', value2: f.value2 || '', n: f.n || '2', unit: f.unit || 'anos', q2: '' }); }
+  });
+  document.addEventListener('pointerdown', (e) => { if (panel && !box.contains(e.target)) close(); });
+}
+// setupFilters() also prepares filters added later by the page
+function setupFilters(root = document) { root.querySelectorAll('.field-filter').forEach((b) => { if (b.dataset.grinFilter) return; b.dataset.grinFilter = '1'; setup(b); }); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setupFilters(), { once: true }); else setupFilters();
+Object.assign(Grin, { FILTER_OPS, splitValues, matchFilter, filterSummary, setupFilters });
 }
 
 // Ícones: troca <i data-icon> pelos desenhos quando a página termina de carregar

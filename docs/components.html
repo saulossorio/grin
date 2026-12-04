@@ -24,6 +24,8 @@
 <script type="module" src="../components/dropzone/dropzone.js"></script>
 <script type="module" src="../components/table/table.js"></script>
 <script type="module" src="../components/datefield/datefield.js"></script>
+<script type="module" src="../components/mask/mask.js"></script>
+<script type="module" src="../components/filter/filter.js"></script>
 <script type="module">
 import { startTour } from '../components/tour/tour.js';
 document.addEventListener('click', (e) => {
@@ -46,7 +48,7 @@ document.addEventListener('click', (e) => {
     <header class="topbar" data-docs-top data-title="Componentes"></header>
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Componentes</h1>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#new">Novo componente</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#new">Novo componente</a></nav>
       </section>
 
       <section class="docs-section" id="button" aria-labelledby="t-button">
@@ -657,6 +659,65 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </div></div>
         <p>O campo recebe a data digitada no formato dd/mm/aaaa e guarda só os números. Uma data completa que não existe, ou fora dos limites, marca o campo com <code>aria-invalid</code>. O botão abre um calendário abaixo do campo. No calendário, as setas mudam o dia ou a semana, Page Up e Page Down mudam o mês, Home e End vão ao início e ao fim da semana, Enter escolhe e Esc fecha.</p>
         <p class="class-list"><code>.date-field</code> (<code>data-min</code> e <code>data-max</code> no formato aaaa-mm-dd) com <code>input.input</code> e o botão <code>.btn.ghost.icon.sm</code> · <code>.calendar</code> · <code>.calendar-head</code> · <code>.calendar-grid</code> · <code>.calendar-day</code> (<code>.outside</code>; hoje com <code>aria-current="date"</code>, escolhido com <code>aria-selected</code>) · eventos <code>input</code> e <code>change</code> no campo · <code>setupDateFields()</code> para campos criados depois · <code>components/datefield/datefield.js</code></p>
+      </section>
+
+      <section class="docs-section" id="mask" aria-labelledby="t-mask">
+        <header><h2 id="t-mask">Campo com máscara</h2><p class="aka">Também chamado: input mask, telefone com país, CNPJ, identificação fiscal, tax ID</p></header>
+        <div class="demo" data-code><div class="demo-stage" style="align-items:flex-start;gap:24px;flex-wrap:wrap">
+<div class="field" style="width:min(360px,100%)">
+  <label class="field-label" for="mk-phone">Celular</label>
+  <div class="phone-field">
+    <select class="select" aria-label="País do celular"><option value="BR" selected>Brasil +55</option><option value="AR">Argentina +54</option><option value="CL">Chile +56</option><option value="CO">Colômbia +57</option><option value="US">Estados Unidos +1</option><option value="MX">México +52</option><option value="PE">Peru +51</option></select>
+    <input class="input" id="mk-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="11 99000-0123">
+  </div>
+</div>
+<div class="field" style="width:min(260px,100%)">
+  <label class="field-label" for="mk-type">Tipo de identificação</label>
+  <select class="select" id="mk-type"><option>CNPJ</option><option>NIT</option><option>RUT</option><option>CUIT</option><option>RFC</option><option>EIN</option></select>
+</div>
+<div class="field" style="width:min(260px,100%)">
+  <label class="field-label" for="mk-id">Identificação</label>
+  <input class="input" id="mk-id" data-mask-from="#mk-type" autocomplete="off" value="48291735000148">
+</div>
+        </div></div>
+        <p>O telefone fica no formato do país escolhido. Ao colar um número com código do país, como +55 11 99000-0123, o país muda junto. A identificação recebe letras e números e mostra a máscara do tipo; o CNPJ aceita letras nas 12 primeiras posições. Ao sair do campo, um número com tamanho errado ou dígito verificador que não confere marca o campo com <code>aria-invalid</code> e dispara <code>grin:validate</code> com a mensagem.</p>
+        <p class="class-list"><code>.phone-field</code> com <code>select.select</code> (valor = sigla do país: BR, AR, CL, CO, US, MX, PE) e <code>input.input[type=tel]</code> (número completo em <code>data-e164</code>) · <code>input[data-mask]</code> (<code>cnpj</code>, <code>nit</code>, <code>rut</code>, <code>cuit</code>, <code>rfc</code>, <code>ein</code>) ou <code>input[data-mask-from]</code> com o seletor do campo de tipo · evento <code>grin:validate</code> (<code>{ value, valid, error }</code>) · funções <code>formatIdent</code>, <code>validateIdent</code>, <code>parsePhone</code>, <code>formatPhone</code>, <code>validatePhone</code> para páginas que desenham os próprios campos · <code>setupMasks()</code> · <code>components/mask/mask.js</code></p>
+      </section>
+
+      <section class="docs-section" id="filter" aria-labelledby="t-filter">
+        <header><h2 id="t-filter">Filtro por campo</h2><p class="aka">Também chamado: filter builder, filtro avançado, filtros com operadores, query builder</p></header>
+        <div class="demo" data-code><div class="demo-stage" style="min-height:440px;align-items:flex-start">
+<div class="field-filter" data-fields='[{"key":"nome","label":"Nome","type":"text"},{"key":"cidade","label":"Cidade","type":"text"},{"key":"situacao","label":"Situação","type":"list","options":["Ativa","Inativa","Arquivada"]},{"key":"atualizado","label":"Atualizado em","type":"date"},{"key":"eventos","label":"Eventos","type":"number"}]'>
+  <div class="chip-group"><button type="button" class="btn sm field-filter-add"><i data-icon="filter"></i>Filtro</button></div>
+</div>
+        </div></div>
+        <p>O botão abre um painel com dois passos. No primeiro, escolhe-se o campo, com busca pelo nome. No segundo, o operador e o valor, que dependem do tipo do campo. Cada filtro vira um chip; o texto do chip reabre o filtro e o × o remove.</p>
+        <div class="table-wrap"><table class="table compact"><thead><tr><th scope="col">Tipo</th><th scope="col">Operadores</th></tr></thead><tbody>
+          <tr><td>Texto</td><td>contém, é, é qualquer de (valores separados por vírgula, ponto e vírgula ou quebra de linha), não é, está vazio, não está vazio</td></tr>
+          <tr><td>Lista</td><td>é qualquer de, não é, está vazio, não está vazio</td></tr>
+          <tr><td>Data</td><td>antes de, depois de, entre, últimos N dias, meses ou anos, está vazio</td></tr>
+          <tr><td>Número</td><td>igual, maior que, menor que, entre, está vazio</td></tr>
+        </tbody></table></div>
+        <p class="class-list"><code>.field-filter[data-fields]</code> (JSON com <code>key</code>, <code>label</code>, <code>type</code> e, nas listas, <code>options</code>) · <code>.chip-group</code> · <code>.field-filter-add</code> · <code>.field-filter-panel</code> · evento <code>grin:filter</code> (<code>detail</code> com a lista de filtros) · funções <code>matchFilter</code>, <code>filterSummary</code>, <code>FILTER_OPS</code> · <code>setupFilters()</code> · <code>components/filter/filter.js</code></p>
+      </section>
+
+      <section class="docs-section" id="health" aria-labelledby="t-health">
+        <header><h2 id="t-health">Indicador de saúde</h2><p class="aka">Também chamado: qualidade do registro, status de dados, problemas do registro, data health</p></header>
+        <div class="demo" data-code><div class="demo-stage" style="min-height:300px;align-items:flex-start;gap:32px">
+<button type="button" class="health crit" data-popover="hl-bruno" aria-expanded="false" aria-label="Saúde: Crítico, 1 problema"><i data-icon="alert-circle"></i>Crítico</button>
+<div class="popover health-list" id="hl-bruno" role="dialog" aria-label="Problemas de Bruno Reis">
+  <ul><li class="health-item crit"><i data-icon="alert-circle"></i><b>Sem e-mail</b><small>O e-mail é obrigatório para pessoas.</small><div class="health-actions"><button type="button" class="btn xs">Editar</button></div></li></ul>
+</div>
+<button type="button" class="health warn" data-popover="hl-ana" aria-expanded="false" aria-label="Saúde: Atenção, 2 problemas"><i data-icon="alert-triangle"></i>Atenção</button>
+<div class="popover health-list" id="hl-ana" role="dialog" aria-label="Problemas de Ana Lima">
+  <ul>
+    <li class="health-item warn"><i data-icon="alert-triangle"></i><b>Domínio do e-mail diferente da empresa</b><small>ana.lima@exemplo.com não é de nortesul.com.br.</small><div class="health-actions"><button type="button" class="btn xs">Editar</button></div></li>
+    <li class="health-item info"><i data-icon="info"></i><b>Sem verificação há 2 anos</b><small>Última verificação em 12/03/2024.</small><div class="health-actions"><button type="button" class="btn xs">Confirmar dados</button></div></li>
+  </ul>
+</div>
+        </div></div>
+        <p>O indicador mostra o nível do problema mais grave do registro, com ícone e texto, para não depender só da cor. O clique abre a lista de problemas, do mais grave ao menos grave, cada um com a ação que o resolve. Registro sem problema não mostra o indicador.</p>
+        <p class="class-list"><code>button.health</code> (<code>.crit</code>, <code>.warn</code>, <code>.info</code>; <code>aria-label</code> com o nível e a quantidade) com <code>data-popover</code> · <code>.popover.health-list</code> · <code>.health-item</code> (tom) com ícone, <code>b</code>, <code>small</code> e <code>.health-actions</code> · <code>components/health/health.css</code> e <code>components/popover/popover.js</code></p>
       </section>
 
       <section class="docs-section" id="dropzone" aria-labelledby="t-dropzone">
