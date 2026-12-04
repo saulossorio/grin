@@ -3,6 +3,8 @@
 // Typing filters and highlights; arrows move; Enter picks; Esc closes. In .multiple each pick becomes a tag, and
 // Backspace on an empty field removes the last tag. A hidden input[name] (optional) receives the value(s), comma-separated.
 // Select (no typing): add readonly to the input. The list opens on click, Enter or the arrows, and the field shows the choice.
+// Create: with data-create on .combobox, a typed text that matches no option adds a last option "Criar “texto”"
+// (the attribute value replaces "Criar"). Picking it fires grin:create with detail.text and selects nothing; the page creates the record.
 // Motion: the list scales in and fades out; tags spring in and shrink out. All of it is off with reduced motion.
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,7 +26,8 @@ function setup(box) {
   input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false');
   list.setAttribute('role', 'listbox'); if (multiple) list.setAttribute('aria-multiselectable', 'true');
   let active = -1;
-  const visible = () => options.filter((o) => !o.hidden);
+  const createLabel = box.dataset.create === '' ? 'Criar' : box.dataset.create; let createEl = null;
+  const visible = () => [...options.filter((o) => !o.hidden), ...(createEl ? [createEl] : [])];
   const chosen = () => options.filter((o) => o.getAttribute('aria-selected') === 'true');
   const sync = () => {
     if (hidden) hidden.value = chosen().map((o) => o.dataset.value).join(',');
@@ -69,6 +72,11 @@ function setup(box) {
       o.querySelector('.combobox-label').innerHTML = q && i >= 0 ? `${esc(label.slice(0, i))}<mark>${esc(label.slice(i, i + q.length))}</mark>${esc(label.slice(i + q.length))}` : esc(label);
     });
     list.querySelectorAll('.combobox-group').forEach((g) => { let n = g.nextElementSibling, any = false; while (n && !n.classList.contains('combobox-group')) { any ||= !n.hidden; n = n.nextElementSibling; } g.hidden = !any; });
+    const typed = input.value.trim();
+    if (createLabel != null && typed && !options.some((o) => fold(o.dataset.label) === fold(typed))) {
+      if (!createEl) { createEl = document.createElement('li'); createEl.className = 'combobox-option combobox-create'; createEl.id = `${list.id}-create`; createEl.setAttribute('role', 'option'); list.append(createEl); }
+      createEl.textContent = `${createLabel} “${typed}”`; createEl.dataset.text = typed;
+    } else { createEl?.remove(); createEl = null; }
     let empty = list.querySelector('.combobox-empty');
     if (!visible().length) { if (!empty) list.insertAdjacentHTML('beforeend', '<li class="combobox-empty">Nenhuma opção encontrada.</li>'); } else empty?.remove();
     move(visible().length ? 0 : -1, true);
@@ -76,10 +84,11 @@ function setup(box) {
   const move = (i, absolute) => {
     const v = visible(); if (!v.length) return;
     active = absolute ? i : Math.max(0, Math.min(v.length - 1, active + i));
-    options.forEach((o) => o.classList.toggle('active', o === v[active]));
+    [...options, ...(createEl ? [createEl] : [])].forEach((o) => o.classList.toggle('active', o === v[active]));
     if (v[active]) { input.setAttribute('aria-activedescendant', v[active].id); v[active].scrollIntoView({ block: 'nearest' }); }
   };
   const pick = (o) => {
+    if (o === createEl) { const text = o.dataset.text; open(false); box.dispatchEvent(new CustomEvent('grin:create', { bubbles: true, detail: { text } })); return; }
     if (multiple) o.setAttribute('aria-selected', String(o.getAttribute('aria-selected') !== 'true'));
     else { options.forEach((x) => x.setAttribute('aria-selected', String(x === o))); input.value = o.dataset.label; open(false); }
     if (multiple) { input.value = ''; filter(); }

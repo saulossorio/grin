@@ -1,0 +1,10 @@
+<!-- Grin date field. The input takes dd/mm/aaaa; the button opens the calendar. data-min and data-max (aaaa-mm-dd) limit the dates. -->
+<div class="field">
+  <label class="field-label" for="inicio">Início</label>
+  <div class="date-field">
+    <input class="input" id="inicio" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" aria-describedby="inicio-hint">
+    <button type="button" class="btn ghost icon sm" aria-label="Abrir calendário de Início"><i data-icon="calendar"></i></button>
+  </div>
+  <div class="field-hint" id="inicio-hint">Formato dd/mm/aaaa.</div>
+</div>
+<script type="module" src="datefield.js"></script>

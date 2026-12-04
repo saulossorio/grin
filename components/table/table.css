@@ -149,3 +149,10 @@
 .popover[data-draggable] .popover-title { cursor: grab; user-select: none; touch-action: none; }
 .popover[data-draggable].dragging, .popover[data-draggable].dragging .popover-title { cursor: grabbing; }
 .popover[data-draggable].dragging { box-shadow: var(--shadow-lg); }
+/* Sort by more than one column (Shift+click): the position of each key next to its arrow */
+.sort-order { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 2px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--muted); color: var(--foreground); font-size: var(--text-xs); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.col-resize:focus-visible { outline: none; border-right-color: var(--ring); }
+/* Loading rows: tr.skeleton keeps the row height while data loads; each cell shows a bar (.skeleton) in place of the text */
+.skeleton { display: block; width: 70%; max-width: 240px; height: 0.75em; border-radius: var(--radius-sm); background: var(--muted); }
+.table tr.skeleton td { pointer-events: none; }
+/* Search match inside a cell: <mark> (global style) */

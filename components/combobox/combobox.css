@@ -37,3 +37,6 @@
 .combobox-option.active, .combobox-option:hover { background: var(--accent); }
 .combobox-option mark { padding: 0; }
 .combobox-empty { padding: 12px 10px; color: var(--muted-foreground); font-size: var(--text-sm); }
+/* Create option: the last option when the typed text matches nothing (data-create); it adds a new record */
+.combobox-create { color: var(--link); font-weight: var(--weight-semibold); }
+.combobox-option + .combobox-create { margin-top: 4px; border-top: 1px solid var(--border-soft); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }

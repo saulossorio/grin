@@ -1,5 +1,11 @@
 # Mudanças
 
+## 3.12 · 04/12/2026
+- Combobox: com `data-create`, o texto digitado que não corresponde a nenhuma opção aparece como última opção, "Criar “texto”" (`.combobox-create`). Escolher essa opção dispara `grin:create` com `detail.text` e não seleciona nada; a página cria o registro.
+- Novo componente Campo de data (`.date-field`, `components/datefield/`). O campo recebe dd/mm/aaaa, marca com `aria-invalid` a data que não existe ou fica fora de `data-min` e `data-max`, e abre um calendário (`.calendar`) com navegação pelo teclado.
+- Tabela: `components/table/table.js`. Em `table.table[data-sortable]`, o clique ordena pela coluna e Shift+clique acrescenta a coluna como critério seguinte, com a posição em `.sort-order`; o evento é `grin:sort`, e `data-sort="local"` ordena as linhas no próprio script. A alça `.col-resize` muda a largura pelo mouse ou pelas setas e dispara `grin:resize`. `tr.skeleton` com `.skeleton` mantém a altura das linhas durante o carregamento.
+- Ícone `calendar`.
+
 ## 3.11 · 02/12/2026
 - O botão de tema (`data-theme-toggle`) passa a ser opcional. O tema se escolhe no painel Aparência, que continua obrigatório; o botão fica para a ferramenta que quiser a troca a um clique, logo acima de Aparência. Sem ele, a barra lateral ganha espaço.
 

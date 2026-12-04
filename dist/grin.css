@@ -1,4 +1,4 @@
-/* Grin 3.11 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
+/* Grin 3.12 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -1295,6 +1295,13 @@ a.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
 .popover[data-draggable] .popover-title { cursor: grab; user-select: none; touch-action: none; }
 .popover[data-draggable].dragging, .popover[data-draggable].dragging .popover-title { cursor: grabbing; }
 .popover[data-draggable].dragging { box-shadow: var(--shadow-lg); }
+/* Sort by more than one column (Shift+click): the position of each key next to its arrow */
+.sort-order { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 2px; padding: 0 4px; border-radius: var(--radius-pill); background: var(--muted); color: var(--foreground); font-size: var(--text-xs); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.col-resize:focus-visible { outline: none; border-right-color: var(--ring); }
+/* Loading rows: tr.skeleton keeps the row height while data loads; each cell shows a bar (.skeleton) in place of the text */
+.skeleton { display: block; width: 70%; max-width: 240px; height: 0.75em; border-radius: var(--radius-sm); background: var(--muted); }
+.table tr.skeleton td { pointer-events: none; }
+/* Search match inside a cell: <mark> (global style) */
 
 /* ---------- components/tabs/tabs.css ---------- */
 /* Grin tabs: switch between views of the same object. A white piece slides to the chosen tab on a soft track
@@ -1687,6 +1694,9 @@ body.tour-open .menu, body.tour-open .popover { z-index: 125; }
 .combobox-option.active, .combobox-option:hover { background: var(--accent); }
 .combobox-option mark { padding: 0; }
 .combobox-empty { padding: 12px 10px; color: var(--muted-foreground); font-size: var(--text-sm); }
+/* Create option: the last option when the typed text matches nothing (data-create); it adds a new record */
+.combobox-create { color: var(--link); font-weight: var(--weight-semibold); }
+.combobox-option + .combobox-create { margin-top: 4px; border-top: 1px solid var(--border-soft); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
 
 /* ---------- components/dropzone/dropzone.css ---------- */
 /* Grin dropzone (also: file upload, drag and drop, arrastar arquivo). An area that accepts a dropped file and also opens
@@ -1957,3 +1967,22 @@ body.tour-open .menu, body.tour-open .popover { z-index: 125; }
 .start-actions .action-card b { font-size: var(--text-lg); }
 .start-actions .action-card span { font-size: var(--text-sm); }
 .page-header .page-description, .start-screen-body .lead { max-width: var(--size-prose); }
+
+/* ---------- components/datefield/datefield.css ---------- */
+/* Grin date field: typed as dd/mm/aaaa, with a calendar under the field. Uses datefield.js. */
+.date-field { position: relative; display: flex; align-items: center; width: 100%; max-width: calc(10ch + 72px); }
+.date-field .input { padding-right: calc(var(--size-control-sm) + 12px); font-variant-numeric: tabular-nums; }
+.date-field > .btn { position: absolute; right: 4px; }
+.calendar { position: absolute; z-index: 80; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; gap: 8px; width: 288px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-lg); animation: grin-scale-in var(--dur) var(--ease); transform-origin: top left; }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.calendar-head b { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.calendar-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.calendar-grid th { height: 28px; font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--muted-foreground); text-align: center; }
+.calendar-grid td { padding: 1px; text-align: center; }
+.calendar-day { width: 100%; height: 34px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--foreground); font-size: var(--text-sm); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--dur-fast); }
+.calendar-day:hover { background: var(--accent); }
+.calendar-day:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.calendar-day.outside { color: var(--muted-foreground); }
+.calendar-day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--border-strong); font-weight: var(--weight-semibold); }
+.calendar-day[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); font-weight: var(--weight-semibold); }
+.calendar-day:disabled { color: var(--muted-foreground); opacity: 0.45; cursor: not-allowed; }
