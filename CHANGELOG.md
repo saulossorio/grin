@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.14 · 04/12/2026
+- Tabela: o script de `components/table/table.js` só atua nas tabelas que pedem, com `data-sortable` (ordenação) ou `data-resizable` (largura das colunas). Tabelas com `.col-resize` controlada pela própria página continuam só com o comportamento da página.
+
 ## 3.13 · 04/12/2026
 - Novo componente Campo com máscara (`components/mask/`). `.phone-field` junta o país e o número, escreve o número no formato do país e troca o país ao colar um número com código internacional. `input[data-mask]` e `input[data-mask-from]` aplicam a máscara de CNPJ (com letras), NIT, RUT, CUIT, RFC e EIN e conferem o dígito verificador. Ao sair do campo, o resultado vai em `aria-invalid` e no evento `grin:validate`. As funções `formatIdent`, `validateIdent`, `parsePhone`, `formatPhone` e `validatePhone` ficam disponíveis para páginas que desenham os próprios campos.
 - Novo componente Filtro por campo (`.field-filter`, `components/filter/`). O painel escolhe o campo e depois o operador e o valor conforme o tipo (texto, lista, data, número); cada filtro vira um chip. O evento é `grin:filter`; `matchFilter`, `filterSummary` e `FILTER_OPS` ficam disponíveis para páginas que filtram as próprias linhas.

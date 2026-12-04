@@ -1,8 +1,8 @@
-/* Grin 3.13 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.14 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.13';
+Grin.version = '3.14';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1160,7 +1160,8 @@ Object.assign(Grin, { startTour });
 
 // ---------- components/table/table.js ----------
 {
-// Grin table: sorting and column width. Markup: table.table[data-sortable] > thead th[data-key] > button (sort) and span.col-resize (width).
+// Grin table: sorting and column width, only in tables that ask for it. Markup: table.table[data-sortable] and/or [data-resizable]
+// > thead th[data-key] > button (sort) and span.col-resize (width). Tables without these attributes are left to the page.
 // Sort: a click sorts by that column and toggles the direction; Shift+click adds the column as the next sort key, toggles it,
 // or removes it on the third click. Each sorted th gets aria-sort; with two or more keys, span.sort-order shows the position.
 // The table fires grin:sort with detail = [{ key, dir }] in order; the page sorts the rows. With data-sort="local" on the
@@ -1222,9 +1223,8 @@ function setupResize(table) {
   });
 }
 
-// Only tables that ask for it (data-sortable or a .col-resize handle) get the script, so tables sorted by the page keep working.
 // setupTables() also prepares tables added later by the page
-function setupTables(root = document) { root.querySelectorAll('table.table').forEach((t) => { if (t.dataset.grinTable || !(t.hasAttribute('data-sortable') || t.querySelector('.col-resize'))) return; t.dataset.grinTable = '1'; if (t.hasAttribute('data-sortable')) setupSort(t); setupResize(t); }); }
+function setupTables(root = document) { root.querySelectorAll('table.table[data-sortable], table.table[data-resizable]').forEach((t) => { if (t.dataset.grinTable) return; t.dataset.grinTable = '1'; if (t.hasAttribute('data-sortable')) setupSort(t); if (t.hasAttribute('data-resizable')) setupResize(t); }); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setupTables(), { once: true }); else setupTables();
 Object.assign(Grin, { setupTables });
 }
