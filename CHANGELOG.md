@@ -1,5 +1,11 @@
 # Mudanças
 
+## 3.15 · 05/12/2026
+- Tabela: o botão Colunas mostra só o ícone, com `aria-label` e `data-tooltip`, como as outras ações à direita da barra. O botão Filtros vem logo depois da busca, com o ícone `filter`; `plus` é para criar.
+- Busca e filtros: a barra não tem escopo fixo ("Status: Ativo", "Incluir inativos"). A lista mostra todas as linhas, e o status se filtra pelo botão Filtros como qualquer campo.
+- Alerta e cores de estado: bloqueio, proibição e "não fazer" (ícone `ban`) usam sempre o tom `crit`; `info` é só para informação.
+- Escrita: códigos internos de registro (PES-000123) não aparecem na interface.
+
 ## 3.14 · 04/12/2026
 - Tabela: o script de `components/table/table.js` só atua nas tabelas que pedem, com `data-sortable` (ordenação) ou `data-resizable` (largura das colunas). Tabelas com `.col-resize` controlada pela própria página continuam só com o comportamento da página.
 
