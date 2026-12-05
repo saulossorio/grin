@@ -369,6 +369,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
   <div class="drawer-footer"><button type="button" class="btn" data-close>Cancelar</button><button type="button" class="btn primary" data-close>Salvar</button></div>
 </dialog>
         </div></div>
+        <p>Abrir e fechar têm movimento. O diálogo aparece crescendo e, ao fechar, encolhe e some; a gaveta entra deslizando da direita e sai do mesmo jeito; o fundo escurecido acompanha. Fechar por <code>[data-close]</code>, Esc ou clique fora passa por <code>closeDialog()</code>, que põe <code>.closing</code> por 180 ms antes de fechar. Página que desenha as próprias camadas (React, por exemplo) usa a mesma classe <code>.closing</code> antes de tirar a camada da tela, e o mesmo vale para menus e popovers. Com "reduzir movimento", tudo fecha na hora.</p>
         <p class="class-list"><code>dialog.dialog</code> (<code>.wide</code> até 880 px) · <code>.dialog-header</code> · <code>.dialog-icon</code> + tom · <code>.dialog-body</code> · <code>.dialog-footer</code> · <code>dialog.drawer</code> · <code>.drawer-header</code> · <code>.drawer-heading</code> · <code>.drawer-body</code> · <code>.facts</code> · <code>.drawer-footer</code> · <code>[data-open]</code> · <code>[data-close]</code> · <code>.dialog-veil</code></p>
         <ul class="docs-list">
           <li>O cabeçalho tem o título, que repete a ação e a quantidade ("Excluir 3 pessoas?"), e o botão Fechar com o ícone <code>x</code>.</li>

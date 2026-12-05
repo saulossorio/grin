@@ -19,3 +19,8 @@
 .dialog-veil { position: fixed; inset: 0; z-index: 70; background: var(--overlay); backdrop-filter: blur(2px); animation: grin-fade var(--dur) ease-out; }
 .dialog[open]:not(:modal), .drawer[open]:not(:modal) { z-index: 70; }
 .dialog[open]:not(:modal) { position: fixed; inset: 0; height: fit-content; margin: auto; }
+
+/* Saída: o diálogo encolhe e some; a gaveta volta deslizando para a direita; o fundo escurecido some junto */
+.dialog.closing { animation: grin-scale-out var(--dur) var(--ease) forwards; pointer-events: none; }
+.drawer.closing { animation: grin-slide-in var(--dur) var(--ease) reverse forwards; pointer-events: none; }
+.dialog.closing::backdrop, .drawer.closing::backdrop { animation: grin-fade var(--dur) ease-out reverse forwards; }

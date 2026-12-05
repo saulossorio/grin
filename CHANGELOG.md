@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.18 · 05/12/2026
+- Diálogo e gaveta: fechar também tem movimento. `.dialog.closing` encolhe e some, `.drawer.closing` volta deslizando para a direita, e o fundo escurecido some junto. `closeDialog()` (em `components/dialog/dialog.js`) põe `.closing` por 180 ms antes de fechar; Esc, `[data-close]` e clique fora passam por ela. Página que desenha as próprias camadas usa a mesma classe antes de tirá-las da tela.
+
 ## 3.17 · 05/12/2026
 - Indicador de saúde e `.severity`: o terceiro nível se chama Observação, por extenso, no lugar de Obs.
 
