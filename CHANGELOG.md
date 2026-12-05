@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.17 · 05/12/2026
+- Indicador de saúde e `.severity`: o terceiro nível se chama Observação, por extenso, no lugar de Obs.
+
 ## 3.16 · 05/12/2026
 - Indicador de saúde e `.severity`: o terceiro nível passa a se chamar Obs, no lugar de Informação. Obs não é erro: é um dado que vale observar.
 - Tabela: indicadores do registro na linha (inativo, não contatar) ficam à esquerda do nome, só com o ícone, com o nome em `aria-label` e `title`. Inativo usa `circle-pause` em cinza; não contatar usa `ban` em `crit`.
