@@ -49,7 +49,7 @@ document.addEventListener('click', (e) => {
     <header class="topbar" data-docs-top data-title="Componentes"></header>
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Componentes</h1>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#new">Novo componente</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#new">Novo componente</a></nav>
       </section>
 
       <section class="docs-section" id="button" aria-labelledby="t-button">
@@ -756,6 +756,16 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 </div>
         </div></div>
         <p class="class-list"><code>.action-cards</code> · <code>.action-cards.start-actions</code> (cards maiores, na tela inicial) · <code>.action-card</code> (<code>.primary</code>, <code>:disabled</code>). É um botão; para escolher uma opção num formulário, use <code>.choice</code>.</p>
+      </section>
+
+      <section class="docs-section" id="option-screen" aria-labelledby="t-option-screen">
+        <header><h2 id="t-option-screen">Tela de opções</h2><p class="aka">Também chamado: escolha de caminho, home com opções, hub, menu de início</p></header>
+        <div class="demo" data-code><div class="demo-stage column">
+<section class="option-screen" style="min-height:0;padding:32px 0"><h1>Dados financeiros</h1><p class="page-description">Estimativa de receita e de investimento em TI.</p>
+  <div class="option-cards"><a class="option-card" href="#option-screen"><i data-icon="building"></i><b>Empresa</b><span>Análise completa, com o mapa</span></a><a class="option-card" href="#option-screen"><i data-icon="table"></i><b>Lista</b><span>Planilha com várias empresas</span></a></div></section>
+        </div></div>
+        <p>Para uma tela cujo único trabalho é escolher um caminho. Título, descrição e cards ficam no centro da área principal, cabendo na altura da janela. Cada card é inteiro clicável, com ícone, nome e uma linha curta, sem parágrafos. Nenhum card vem destacado. O número de colunas sai de <code>--option-cols</code> (2 por padrão).</p>
+        <p class="class-list"><code>.option-screen</code> · <code>.option-cards</code> · <code>.option-card</code> (<code>[aria-disabled="true"]</code>) · <code>--option-cols</code></p>
       </section>
 
       <section class="docs-section" id="meter" aria-labelledby="t-meter">

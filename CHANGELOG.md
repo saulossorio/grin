@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.23 · 06/12/2026
+- Tela de opções (`.option-screen`, `.option-cards`, `.option-card`): para a tela cujo único trabalho é escolher um caminho, como o início do Webb e Dados financeiros no Vezen. Fica no centro da área principal, na vertical e na horizontal; cards inteiros clicáveis, com ícone grande, nome e uma linha; nenhum vem destacado.
+
 ## 3.22 · 06/12/2026
 - Limpar cache: antes de recarregar, `clearCache()` dispara o evento `grin:clear-cache` no `document`. A ferramenta que tem dados de exemplo ouve esse evento e apaga o que foi feito com eles, e o exemplo volta ao estado inicial. Os dados próprios da pessoa ficam.
 
