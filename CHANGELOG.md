@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.20 · 05/12/2026
+- Barras de rolagem finas, em cinza de baixo contraste e sem trilho, em toda a página. Chrome, Edge e Safari usam 4 px (`::-webkit-scrollbar`), com a barra mais escura ao passar o mouse. Firefox usa `scrollbar-width: thin` com a mesma cor. No Mac com barras só ao rolar, o sistema desenha as barras flutuantes dele.
+
 ## 3.19 · 05/12/2026
 - Ajuda: item Limpar cache, obrigatório no menu Ajuda de toda ferramenta. `.menu-item[data-clear-cache]` chama `clearCache()` (`scripts/cache.js`): apaga Cache Storage e service workers e recarrega com `?r=`; os dados salvos (localStorage e IndexedDB) ficam. Depois de recarregar, o `?r=` sai do endereço e um toast diz "Cache limpo.".
 - Ícone `brush-cleaning`.

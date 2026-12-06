@@ -78,6 +78,19 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* ---------- Scrollbars: as fina quanto o navegador permite, cinza de baixo contraste, sem trilho ----------
+   Chrome, Edge e Safari: 4 px pelo ::-webkit-scrollbar (o scrollbar-width não afina abaixo de thin), mais escura ao
+   passar o mouse. Firefox: scrollbar-width thin com a mesma cor. O scrollbar-color fica só onde o ::-webkit-scrollbar
+   não existe, porque o Chrome ignora o ::-webkit-scrollbar quando há scrollbar-color. No Mac com barras só ao rolar,
+   o sistema desenha as barras flutuantes dele. */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted-foreground) 45%, transparent); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent; }
+}
+
 /* ---------- Print: only the content, without navigation, toolbars and floating layers ---------- */
 @media print {
   :root { color-scheme: light; }
