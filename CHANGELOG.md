@@ -1,5 +1,9 @@
 # Mudanças
 
+## 3.19 · 05/12/2026
+- Ajuda: item Limpar cache, obrigatório no menu Ajuda de toda ferramenta. `.menu-item[data-clear-cache]` chama `clearCache()` (`scripts/cache.js`): apaga Cache Storage e service workers e recarrega com `?r=`; os dados salvos (localStorage e IndexedDB) ficam. Depois de recarregar, o `?r=` sai do endereço e um toast diz "Cache limpo.".
+- Ícone `brush-cleaning`.
+
 ## 3.18 · 05/12/2026
 - Diálogo e gaveta: fechar também tem movimento. `.dialog.closing` encolhe e some, `.drawer.closing` volta deslizando para a direita, e o fundo escurecido some junto. `closeDialog()` (em `components/dialog/dialog.js`) põe `.closing` por 180 ms antes de fechar; Esc, `[data-close]` e clique fora passam por ela. Página que desenha as próprias camadas usa a mesma classe antes de tirá-las da tela.
 
