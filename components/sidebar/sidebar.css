@@ -8,6 +8,10 @@
 
 /* Logo: the drawing fits a 24 × 24 px square, keeps its proportion and is centered in it (width and height of 24 px on the svg, with the drawing's viewBox) */
 .app-logo { display: flex; align-items: center; gap: 0.45em; margin-bottom: 16px; padding: 6px 10px; color: var(--foreground); font-size: var(--text-xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); line-height: 1; text-decoration: none; }
+/* O logo leva à página inicial da ferramenta: parece clicável, com o mesmo fundo do item de navegação ao passar o mouse */
+a.app-logo, .app-logo[role="button"] { cursor: pointer; border-radius: var(--radius-md); transition: background-color var(--dur) var(--ease); }
+a.app-logo:hover, .app-logo[role="button"]:hover { background: var(--hover); }
+a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .app-logo .tag { align-self: center; margin-left: 2px; letter-spacing: 0; }
 .app-logo-mark { width: 24px; height: 24px; flex-shrink: 0; fill: var(--primary); }
 

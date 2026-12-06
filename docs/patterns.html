@@ -25,7 +25,7 @@
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Padrões</h1>
         <p class="lead">Como combinar os componentes numa tela e como escrever os textos dela.</p>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#screen">Estrutura da tela</a><a href="#filters">Busca e filtros</a><a href="#forms">Formulários</a><a href="#messages">Mensagens de erro</a><a href="#confirm">Confirmar ou desfazer</a><a href="#import">Importar arquivo</a><a href="#summary">Resumo</a><a href="#states">Estados da tela</a><a href="#numbers">Números e datas</a><a href="#charts">Gráficos</a><a href="#writing">Escrita</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#screen">Estrutura da tela</a><a href="#filters">Busca e filtros</a><a href="#forms">Formulários</a><a href="#messages">Mensagens de erro</a><a href="#confirm">Confirmar ou desfazer</a><a href="#import">Importar arquivo</a><a href="#summary">Resumo</a><a href="#home">Página inicial</a><a href="#motion-screens">Movimento na troca de tela</a><a href="#states">Estados da tela</a><a href="#numbers">Números e datas</a><a href="#charts">Gráficos</a><a href="#writing">Escrita</a></nav>
       </section>
 
       <section class="docs-section" id="screen" aria-labelledby="t-screen">
@@ -185,6 +185,26 @@
           <li>Os números que valem para vários grupos, como as tabelas de um arquivo, ficam num <code>.stat-grid</code> ou numa tabela com uma coluna por grupo. Cartões estreitos lado a lado, cada um com o mesmo conteúdo repetido, não são usados.</li>
           <li>Uma tabela que lista itens diferentes em cada grupo usa uma linha de cabeçalho por grupo, na largura da tabela, com a ação daquele grupo à direita.</li>
           <li>O resumo não tem parágrafo explicando o que mostra. Os títulos das seções e das colunas dizem isso.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="home" aria-labelledby="t-home">
+        <header><h2 id="t-home">Página inicial</h2><p>Toda ferramenta tem uma página inicial, aberta pelo logo da barra lateral. O logo é um link e reage ao mouse como os itens de navegação.</p></header>
+        <ul class="docs-list">
+          <li>O conteúdo depende do que a ferramenta faz. Numa base de dados, a página inicial é uma busca no centro da tela, com o foco já no campo, e os atalhos para cada módulo logo abaixo. Numa ferramenta de opções, é uma visão geral com um card clicável (<code>.action-card</code>) por opção da barra lateral, na mesma ordem; opção ainda indisponível fica com <code>aria-disabled="true"</code>. Numa ferramenta que trabalha sobre um arquivo, sem arquivo a página inicial é a importação; com arquivo, é a visão geral dele, com a saúde dos dados e as últimas alterações.</li>
+          <li>A página inicial cabe na altura da janela do computador. Lista longa rola dentro do próprio painel.</li>
+          <li>Não é página de apresentação: sem título de efeito, sem etiqueta acima do título, sem faixa colorida. O título é o nome da ferramenta ou do arquivo, e o texto diz o que há na tela.</li>
+          <li>Números e atalhos não usam o mesmo desenho: o número vem como dado (gráfico, contagem), o atalho como botão ou card clicável.</li>
+        </ul>
+      </section>
+
+      <section class="docs-section" id="motion-screens" aria-labelledby="t-motion-screens">
+        <header><h2 id="t-motion-screens">Movimento na troca de tela</h2><p>Toda troca de tela, painel, menu ou lista de resultados tem movimento de entrada e de saída.</p></header>
+        <ul class="docs-list">
+          <li>Tela nova entra com <code>grin-fade</code> (ou <code>grin-rise</code> na página inicial), uma vez só por troca. Ferramenta que redesenha a tela a cada clique aplica a classe de entrada só quando a tela muda, senão a animação se repete.</li>
+          <li>Menus, popovers, diálogos e gavetas entram e saem com o movimento do componente (<code>.closing</code> na saída).</li>
+          <li>Resultados de uma busca aparecem com o painel abrindo e as linhas entrando em sequência, sem surgir de uma vez.</li>
+          <li>Com "reduzir movimento", tudo aparece na hora.</li>
         </ul>
       </section>
 
