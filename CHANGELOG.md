@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.22 · 06/12/2026
+- Limpar cache: antes de recarregar, `clearCache()` dispara o evento `grin:clear-cache` no `document`. A ferramenta que tem dados de exemplo ouve esse evento e apaga o que foi feito com eles, e o exemplo volta ao estado inicial. Os dados próprios da pessoa ficam.
+
 ## 3.21 · 06/12/2026
 - Card de ação (`.action-card`): ao passar o mouse, só a borda e a sombra mudam; o card não sobe mais 2 px, o que o fazia tremer com o mouse na borda de baixo. `.action-card[aria-disabled="true"]` fica como o desabilitado.
 - Logo da barra lateral: como leva à página inicial, `a.app-logo` e `.app-logo[role="button"]` mostram o cursor de clique, o fundo do item de navegação ao passar o mouse e o contorno de foco.
