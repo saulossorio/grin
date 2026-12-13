@@ -1,5 +1,9 @@
 # Mudanças
 
+## 3.24 · 13/12/2026
+- Limpar cache apaga também os dados da ferramenta, inclusive os salvos. A ferramenta declara o que é dela em `<meta name="grin-storage" content="…">` (chaves exatas, prefixos com `*` e bancos IndexedDB com `idb:`), porque ferramentas no mesmo endereço de origem dividem o localStorage. As preferências do Grin ficam.
+- Confirmação antes de apagar dados salvos. O evento `grin:clear-cache-check` recebe da ferramenta, em `e.detail.saved`, um texto por tipo de dado salvo. Com algum texto, um diálogo do Grin pede confirmação, com o foco em Cancelar. O evento `grin:clear-cache` continua depois da limpeza.
+
 ## 3.23 · 06/12/2026
 - Tela de opções (`.option-screen`, `.option-cards`, `.option-card`): para a tela cujo único trabalho é escolher um caminho, como o início do Webb e Dados financeiros no Vezen. Fica no centro da área principal, na vertical e na horizontal; cards inteiros clicáveis, com ícone grande, nome e uma linha; nenhum vem destacado.
 
