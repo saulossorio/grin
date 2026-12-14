@@ -148,6 +148,7 @@ git clone https://github.com/saulossorio/grin.git
             <tr><td><code>components/combobox/combobox.js</code></td><td>Filtra opções, teclado e tags do combobox.</td><td>Automático em <code>.combobox</code>; evento <code>grin:change</code>.</td></tr>
             <tr><td><code>components/dropzone/dropzone.js</code></td><td>Estado ao arrastar e leitura dos arquivos.</td><td>Automático em <code>.dropzone</code>; evento <code>grin:files</code>.</td></tr>
             <tr><td><code>components/tour/tour.js</code></td><td>Tour guiado.</td><td><code>startTour([{ target, title, text }])</code></td></tr>
+            <tr><td><code>scripts/view.js</code></td><td>Movimento na troca de tela ou de etapa, com a API View Transitions. Sem a API ou com "reduzir movimento", só redesenha.</td><td><code>swapView(update, { direction: 'forward' | 'back' | 'none' })</code> e a classe <code>.view-swap</code> no elemento que muda.</td></tr>
           </tbody></table></div>
       </section>
 
@@ -206,15 +207,17 @@ node tools/check-markup.mjs     # toda classe e ícone usados existem</code></pr
         <p class="text-secondary">Toda ferramenta feita com o Grin tem estas partes, iguais às dos <a href="../examples/dashboard.html">exemplos</a>. Não substitua nenhuma por uma versão própria.</p>
         <ul class="docs-list">
           <li>Barra lateral do Grin com <code>sidebar.js</code>. O botão redondo na borda recolhe e expande a barra, e no celular ela vira um drawer. Não crie outro botão de recolher. A ferramenta que redesenha a barra por script continua usando o <code>sidebar.js</code> e não aplica <code>.collapsed</code> por conta própria.</li>
-          <li>Sem barra superior. O cabeçalho da tela (<code>.page-header</code>) é o primeiro elemento de <code>.app-main</code> e começa a 32 px do topo. Ver <a href="patterns.html#screen">Estrutura da tela</a>.</li>
+          <li>Sem barra superior. O cabeçalho da tela (<code>.page-header</code>) é o primeiro elemento de <code>.app-main</code>, e o título começa a 48 px do topo, com ou sem trilha de navegação. Ver <a href="patterns.html#screen">Estrutura da tela</a>.</li>
           <li>Logo com o nome e a versão da ferramenta numa <code>.tag</code> ao lado, como "Vezen 4.0.1".</li>
           <li>O desenho do logo cabe num quadrado de 24 × 24 px. Um desenho mais largo ou mais alto que o quadrado é reduzido até caber, mantém a proporção e fica centralizado. Use a classe <code>.app-logo-mark</code> no SVG, que fixa o quadrado de 24 × 24 px, com o <code>viewBox</code> do desenho.</li>
           <li>Painel Aparência (<code>data-appearance</code>) com tema, alto contraste, densidade e tamanho da fonte. É ali que se escolhe o tema. O botão fica na barra superior ou no rodapé da barra lateral.</li>
           <li>Botão de tema com <code>data-theme-toggle</code>: opcional, no rodapé da barra lateral, logo acima de Aparência, para trocar o tema com um clique. Sem ele, o tema fica só no painel Aparência e a barra lateral ganha espaço. O <code>theme.js</code> mostra o sol com "Tema claro" no tema escuro e a lua com "Tema escuro" no tema claro.</li>
-          <li>Tela inicial com o padrão <a href="patterns.html#start">Tela inicial</a> (<code>.start-screen</code>). Ela usa o cabeçalho e as margens das outras telas, sem coluna centralizada, para que o título não mude de lugar entre as telas.</li>
+          <li>Tela inicial com o padrão <a href="patterns.html#start">Tela inicial</a> (<code>.start-screen</code>). Ela usa o cabeçalho e as margens das outras telas, sem coluna centralizada e sem centralizar na vertical, para que o título não mude de lugar entre as telas.</li>
           <li>Botão Ajuda (ícone <code>help-circle</code>) no rodapé da barra lateral, acima do botão de tema. Ele abre o painel Ajuda (<code>.popover.help-menu</code>) com os itens de ajuda da ferramenta (<code>.menu-item</code>: tour guiado, documentação) e, no fim, o bloco Sobre (<code>.help-about</code>) com o nome e a versão da ferramenta, o autor e a versão do Grin usada. A assinatura da ferramenta fica só nesse bloco, nunca no fim das telas. Ver <a href="components.html#appearance">Ajuda, aparência e tema</a>.</li>
           <li>Ícones do Grin para tudo o que é interface (navegação, ações, estados). Ícones próprios só para conceitos da ferramenta que o Grin não tem.</li>
           <li>Fontes Geist e Geist Mono, só tokens semânticos de cor e os quatro temas funcionando.</li>
+          <li>Verificador de tom: uma cópia de <code>dist/check-tone.cjs</code> da mesma versão do Grin em <code>tools/</code>, rodada antes de cada commit (<code>node tools/check-tone.cjs</code>, que confere o <code>index.html</code>, ou com os arquivos como argumentos).</li>
+          <li>Troca de tela e de etapa com <code>Grin.swapView</code> e <code>.view-swap</code>, sem transição própria.</li>
         </ul>
         <h3>Copiar ou ligar</h3>
         <div class="table-wrap"><table class="table docs-table">
@@ -232,6 +235,7 @@ node tools/check-markup.mjs     # toda classe e ícone usados existem</code></pr
             <tr><td><code>dist/grin.inline.css</code></td><td>O mesmo CSS com as fontes dentro do arquivo. Para ferramentas que são um único HTML e funcionam sem internet.</td></tr>
             <tr><td><code>dist/grin.js</code></td><td>Todos os comportamentos num script comum, sem <code>import</code>. As funções ficam em <code>window.Grin</code>. Inclua com <code>defer</code>.</td></tr>
             <tr><td><code>dist/fonts/</code></td><td>Geist, Geist Mono e a licença OFL, que deve acompanhar as fontes.</td></tr>
+            <tr><td><code>dist/check-tone.cjs</code></td><td>Verificador de tom dos textos de interface. Cada ferramenta guarda uma cópia em <code>tools/</code> e a roda antes de cada commit.</td></tr>
           </tbody></table></div>
         <h3>Ferramenta em uma pasta</h3>
 <pre class="code-block"><code>&lt;!-- Grin 2.19: pasta grin/ copiada de dist/ da versão v2.19 --&gt;
@@ -245,7 +249,8 @@ node tools/check-markup.mjs     # toda classe e ícone usados existem</code></pr
 Grin.toast('3 pessoas arquivadas.', { action: 'Desfazer', onAction: desfazer });
 Grin.setTheme('dark');
 Grin.startTour([{ target: '#importar', title: 'Importação de planilha', text: 'CSV ou XLSX.' }]);
-Grin.paintIcons(novoTrecho);   // depois de inserir HTML com &lt;i data-icon&gt;</code></pre>
+Grin.paintIcons(novoTrecho);   // depois de inserir HTML com &lt;i data-icon&gt;
+Grin.swapView(() =&gt; mostrarEtapa(2), { direction: 'forward' });   // troca de tela ou de etapa, com .view-swap</code></pre>
         <h3>Passos da migração</h3>
         <ol class="steps">
           <li class="step"><span class="step-title">Copie uma versão e anote qual</span><div class="step-body"><p>Deixe um comentário com o número da versão e o link da release, como nos exemplos acima.</p></div></li>
@@ -294,7 +299,7 @@ dist/                   grin.css, grin.inline.css, grin.js e fonts/ (gerados por
         </ul>
       </section>
 
-      <footer class="docs-footer"><span>Grin 2.17</span><a href="https://github.com/saulossorio/grin/blob/main/CHANGELOG.md">Mudanças</a><a href="https://github.com/saulossorio/grin">Repositório</a></footer>
+      <footer class="docs-footer"><span>Grin 3.25</span><a href="https://github.com/saulossorio/grin/blob/main/CHANGELOG.md">Mudanças</a><a href="https://github.com/saulossorio/grin">Repositório</a></footer>
     </main>
   </div>
 </div>

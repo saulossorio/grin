@@ -10,3 +10,9 @@
 .segmented input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 1px; }
 .segmented input:disabled + span { opacity: 0.45; cursor: not-allowed; }
 .segmented input:disabled { cursor: not-allowed; }
+/* Small: 4 px lower than the default (28 px in the compact density, 40 px in the comfortable one), for a choice inside
+   a form or a card. */
+.segmented.sm { gap: 2px; padding: 3px; border-radius: var(--radius-sm); }
+.segmented.sm span { height: calc(var(--control-h) - 12px); padding: 0 10px; gap: 6px; border-radius: calc(var(--radius-sm) - 3px); font-size: var(--text-sm); }
+.segmented.sm span svg { width: 16px; height: 16px; }
+.segmented.sm input[type="radio"] { border-radius: calc(var(--radius-sm) - 3px); }

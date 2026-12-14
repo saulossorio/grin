@@ -65,8 +65,22 @@ document.addEventListener('click', (e) => {
 <div class="btn-group" role="group" aria-label="Formato"><button type="button" class="btn">CSV</button><button type="button" class="btn">Excel</button></div>
 <button type="button" class="btn" aria-busy="true" disabled><span class="spinner" aria-hidden="true"></span>Importando</button>
 <button type="button" class="link">Ver detalhes</button>
+<a class="link" href="https://www.gov.br/receitafederal/" target="_blank" rel="noopener">Abrir na fonte<i data-icon="external-link"></i></a>
+<a class="link" href="#button"><i data-icon="download"></i>Baixar modelo</a>
         </div></div>
-        <p class="class-list"><code>.btn</code> + <code>primary</code> · <code>.btn-text</code> (texto que some no celular nas linhas de filtros) · <code>aria-pressed="true"</code> (botão de alternar) · <code>sm</code> (40 px) · <code>danger</code> · <code>ghost</code> · <code>dashed</code> · <code>xs</code> · <code>lg</code> · <code>icon</code> · <code>.btn-group</code> · <code>.link</code> · <code>.spinner</code></p>
+        <p class="class-list"><code>.btn</code> + <code>primary</code> · <code>.btn-text</code> (texto que some no celular nas linhas de filtros) · <code>aria-pressed="true"</code> (botão de alternar) · <code>sm</code> (40 px) · <code>danger</code> · <code>ghost</code> · <code>dashed</code> · <code>xs</code> (32 px) · <code>lg</code> · <code>icon</code> · <code>.btn-group</code> · <code>.link</code> (com ícone: o ícone tem o tamanho do texto e a cor do link; depois do texto em link externo, antes do texto nos outros casos) · <code>.spinner</code></p>
+        <h3 id="sizes">Tamanhos dos controles</h3>
+        <p>O tamanho padrão segue a densidade. Os tamanhos <code>.xs</code> e <code>.sm</code> têm altura fixa e não mudam com a densidade. Os nomes ficam como estão, porque as ferramentas já os usam; a altura de cada um está na tabela.</p>
+        <div class="table-wrap"><table class="table docs-table">
+          <thead><tr><th scope="col">Classe</th><th scope="col">Compacta (padrão)</th><th scope="col">Confortável</th><th scope="col">Onde vale</th></tr></thead>
+          <tbody>
+            <tr><td>Ação dentro do campo (<code>.input-group &gt; .btn</code>)</td><td>24 px</td><td>36 px</td><td>Botão dentro de <code>.input-group</code>. Altura do campo menos 8 px.</td></tr>
+            <tr><td><code>.segmented.sm</code></td><td>28 px</td><td>40 px</td><td>Controle segmentado dentro de um formulário ou card. Altura padrão menos 4 px.</td></tr>
+            <tr><td><code>.xs</code></td><td>32 px</td><td>32 px</td><td><code>.btn</code>. É a altura padrão da densidade compacta e o controle menor que o padrão na confortável.</td></tr>
+            <tr><td>padrão</td><td>32 px</td><td>44 px</td><td><code>.btn</code>, <code>.input</code>, <code>.select</code>, <code>.input-group</code>, <code>.segmented</code>.</td></tr>
+            <tr><td><code>.sm</code></td><td>40 px</td><td>40 px</td><td><code>.btn</code>, <code>.input</code>, <code>.select</code>, <code>.search</code>, <code>.input-group</code>.</td></tr>
+            <tr><td><code>.lg</code></td><td>36 px</td><td>48 px</td><td><code>.btn</code>. Altura padrão mais 4 px.</td></tr>
+          </tbody></table></div>
       </section>
 
       <section class="docs-section" id="field" aria-labelledby="t-field">
@@ -141,7 +155,32 @@ document.addEventListener('click', (e) => {
 <span class="avatar warn">CS</span>
 <span class="avatar brand">DM</span>
         </div></div>
-        <p class="class-list"><code>.badge</code> + tom · <code>.tag</code> · <code>.count</code> · <code>.status</code> · <code>.dot</code> + tom · <code>.delta</code> + tom · <code>.avatar</code> + tom (<code>.sm</code>, <code>.lg</code>)</p>
+        <p class="class-list"><code>.badge</code> + tom · <code>button.badge</code> e <code>a.badge</code> (badge clicável) · <code>.tag</code> · <code>.count</code> · <code>.status</code> · <code>.dot</code> + tom · <code>.delta</code> + tom · <code>.avatar</code> + tom (<code>.sm</code>, <code>.lg</code>)</p>
+        <h3 id="source-seal">Selo de fonte</h3>
+        <div class="demo" data-code><div class="demo-stage column" style="align-items:flex-start">
+<div class="row" style="gap:8px"><span class="field-label">Dados da empresa</span><button type="button" class="badge source-seal" data-popover="ex-source" aria-expanded="false" aria-haspopup="dialog"><i data-icon="landmark"></i>via Receita Federal</button></div>
+<div class="popover source-popover" id="ex-source" role="dialog" aria-label="Receita Federal">
+  <span class="popover-title"><span>Receita Federal<small>Cadastro Nacional da Pessoa Jurídica</small></span></span>
+  <p>Cadastro oficial das empresas brasileiras, mantido pela Receita Federal.</p>
+  <dl class="source-facts"><dt>Campos</dt><dd>Nome, natureza jurídica e estado</dd><dt>Consulta</dt><dd>12/12/2026</dd></dl>
+  <div class="popover-footer"><a class="link" href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp" target="_blank" rel="noopener">Abrir o registro oficial<i data-icon="external-link"></i></a></div>
+</div>
+<div class="row" style="gap:8px"><span class="field-label">Receita líquida</span><button type="button" class="badge source-seal ok" data-popover="ex-source-2" aria-expanded="false" aria-haspopup="dialog"><i data-icon="file-text"></i>DRE 2025 · CVM</button></div>
+<div class="popover source-popover" id="ex-source-2" role="dialog" aria-label="CVM">
+  <span class="popover-title"><span>CVM<small>Demonstrações Financeiras Padronizadas</small></span></span>
+  <p>Demonstrações anuais que as companhias abertas entregam à Comissão de Valores Mobiliários.</p>
+  <dl class="source-facts"><dt>Campos</dt><dd>Receita líquida</dd><dt>Documento</dt><dd>Exercício de 2025</dd></dl>
+  <div class="popover-footer"><a class="link" href="https://www.rad.cvm.gov.br/ENET/frmConsultaExternaCVM.aspx" target="_blank" rel="noopener">Abrir o documento<i data-icon="external-link"></i></a></div>
+</div>
+        </div></div>
+        <ul class="docs-list">
+          <li>O selo de fonte diz de onde veio um dado preenchido por uma consulta. É um botão: abre com clique, Enter ou espaço e fecha com Esc ou clique fora, com o foco de volta no selo.</li>
+          <li>O popover tem, nesta ordem, o nome da fonte no título (<code>.popover-title</code>, com o nome do cadastro ou documento em <code>small</code>), uma linha que diz o que é a fonte, a lista <code>dl.source-facts</code> com os campos preenchidos e a data (da consulta ou do documento) e, no rodapé, o link para o registro oficial, com <code>target="_blank"</code> e <code>rel="noopener"</code>.</li>
+          <li>Um selo por fonte em cada bloco da tela, ao lado do título do bloco. Os campos preenchidos vão na lista do popover, não num selo por campo.</li>
+          <li>Quando a pessoa edita um campo, o campo sai da lista. Sem campos na lista, o selo sai.</li>
+          <li>O selo não substitui a frase sobre o dado: não escreva "Preenchido pela Receita Federal" ao lado do campo.</li>
+        </ul>
+        <p class="class-list"><code>button.badge.source-seal</code> com <code>data-popover</code>, <code>aria-expanded</code> e <code>aria-haspopup="dialog"</code> · <code>.popover.source-popover</code> · <code>dl.source-facts</code> · tom opcional (<code>.ok</code> para documento oficial) · <code>components/popover/popover.js</code></p>
       </section>
 
       <section class="docs-section" id="chip" aria-labelledby="t-chip">
@@ -164,8 +203,13 @@ document.addEventListener('click', (e) => {
   <label><input type="radio" name="ex-period"><span>2025</span></label>
   <label><input type="radio" name="ex-period"><span>Últimos 3 anos</span></label>
 </div>
+<div class="segmented sm" role="radiogroup" aria-label="O que estimar">
+  <label><input type="radio" name="ex-scope" checked><span>CAPEX e OPEX</span></label>
+  <label><input type="radio" name="ex-scope"><span>CAPEX</span></label>
+  <label><input type="radio" name="ex-scope"><span>OPEX</span></label>
+</div>
         </div></div>
-        <p class="class-list"><code>.segmented</code> com rádios dentro de <code>label</code></p>
+        <p class="class-list"><code>.segmented</code> com rádios dentro de <code>label</code> · <code>.segmented.sm</code> (4 px mais baixo que o padrão, para uma escolha dentro de um formulário ou card)</p>
       </section>
 
       <section class="docs-section" id="slider" aria-labelledby="t-slider">
@@ -343,7 +387,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
   <button type="button" class="menu-item" role="menuitemradio" aria-checked="false"><span class="menu-icon crit"><i data-icon="dice"></i></span><span class="menu-label">Palpite<small>Estimativa própria ou de um colega, sem fonte.</small></span></button>
 </div>
         </div></div>
-        <p class="class-list"><code>.menu</code> · <code>.menu-header</code> · <code>.menu-item</code> (<code>.danger</code>; <code>small</code> para a segunda linha; <code>aria-checked</code> em itens de escolha) · <code>.menu-label</code> · <code>.menu-separator</code> · <code>.closing</code> para a saída animada, ou <code>closeMenu(el)</code> de <code>scripts/animations.js</code> (<code>Grin.closeMenu</code> em <code>dist/grin.js</code>)</p>
+        <p class="class-list"><code>.menu</code> · <code>.menu-header</code> · <code>.menu-item</code> (<code>.danger</code>; <code>small</code> para a segunda linha; <code>aria-checked</code> em itens de escolha; o Grin desenha a marca de escolhido, e a página não acrescenta um ícone de check) · <code>.menu-label</code> · <code>.menu-separator</code> · <code>.closing</code> para a saída animada, ou <code>closeMenu(el)</code> de <code>scripts/animations.js</code> (<code>Grin.closeMenu</code> em <code>dist/grin.js</code>)</p>
       </section>
 
       <section class="docs-section" id="dialog" aria-labelledby="t-dialog">
@@ -438,11 +482,11 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 <div class="popover appearance" id="ex-appearance" data-appearance></div>
 <div class="popover help-menu" id="ex-help" role="dialog" aria-label="Ajuda">
   <button type="button" class="menu-item"><i data-icon="map"></i><span class="menu-label">Tour guiado</span></button>
-  <button type="button" class="menu-item" data-clear-cache><i data-icon="brush-cleaning"></i><span class="menu-label">Limpar cache<small>Apaga a cópia da página e os dados desta ferramenta guardados no navegador, inclusive os salvos, e recarrega</small></span></button>
+  <button type="button" class="menu-item" data-clear-cache><i data-icon="brush-cleaning"></i><span class="menu-label">Limpar cache</span></button>
   <div class="help-about"><b>Agenda 1.2</b><span>por Saúl Ossorio</span><span>Feito com <a href="../index.html">Grin 3.3</a></span></div>
 </div>
         </div></div>
-        <p>O menu Ajuda de toda ferramenta tem o item <b>Limpar cache</b>, com o ícone <code>brush-cleaning</code>, logo antes da assinatura. Ele apaga tudo o que a ferramenta guardou no navegador, inclusive os dados salvos, e recarrega com um endereço novo. Saem a cópia da página (Cache Storage e service workers) e os dados que a ferramenta declara em <code>&lt;meta name="grin-storage" content="…"&gt;</code>. O conteúdo da declaração lista chaves exatas, prefixos terminados em <code>*</code> (localStorage e sessionStorage) e bancos IndexedDB com <code>idb:</code>. A declaração é necessária porque várias ferramentas publicadas no mesmo endereço de origem dividem o mesmo localStorage, e cada uma apaga só o que é dela. As preferências do Grin (tema, contraste, densidade, fonte e barra lateral) valem para todas as ferramentas da origem e ficam.</p>
+        <p>O menu Ajuda de toda ferramenta tem o item <b>Limpar cache</b>, com o ícone <code>brush-cleaning</code>, logo antes da assinatura, sem segunda linha (<code>small</code>): o diálogo de confirmação já lista o que é apagado. Ele apaga tudo o que a ferramenta guardou no navegador, inclusive os dados salvos, e recarrega com um endereço novo. Saem a cópia da página (Cache Storage e service workers) e os dados que a ferramenta declara em <code>&lt;meta name="grin-storage" content="…"&gt;</code>. O conteúdo da declaração lista chaves exatas, prefixos terminados em <code>*</code> (localStorage e sessionStorage) e bancos IndexedDB com <code>idb:</code>. A declaração é necessária porque várias ferramentas publicadas no mesmo endereço de origem dividem o mesmo localStorage, e cada uma apaga só o que é dela. As preferências do Grin (tema, contraste, densidade, fonte e barra lateral) valem para todas as ferramentas da origem e ficam.</p>
         <p>Antes de apagar, a página dispara o evento <code>grin:clear-cache-check</code>. A ferramenta acrescenta em <code>e.detail.saved</code> um texto para cada tipo de dado salvo, com a quantidade (por exemplo, <code>'3 empresas'</code>). Com algum texto, um diálogo pede confirmação, com o foco em Cancelar e o botão <b>Apagar tudo</b>. Sem dados salvos, a limpeza acontece direto. Depois de apagar, o evento <code>grin:clear-cache</code> avisa a ferramenta, que apaga ali o que a declaração não cobre. Depois de recarregar, um toast diz "Cache limpo.".</p>
         <p class="class-list"><code>[data-popover="help"]</code> com <code>.popover.help-menu</code> · <code>.menu-item</code> · <code>.help-about</code> · <code>.menu-item[data-clear-cache]</code> (função <code>clearCache()</code>, <code>scripts/cache.js</code>) · <code>[data-theme-toggle]</code> (opcional: sol ou lua, colocado pelo <code>theme.js</code>; o tema também se escolhe no painel Aparência) · <code>.popover.appearance[data-appearance]</code> com <code>components/appearance/appearance.js</code>. As três partes são obrigatórias em toda ferramenta e ficam no rodapé da barra lateral, em todas as telas, nesta ordem: Ajuda, tema, Aparência. O painel Ajuda tem os itens de ajuda da ferramenta (tour guiado, documentação) e, no fim, o bloco Sobre (<code>.help-about</code>) com o nome, a versão e o autor da ferramenta e a versão do Grin. A assinatura da ferramenta fica só ali. Escolher um item fecha o painel. A assinatura no fim da página (<code>.app-footer</code>) fica só em sites de documentação, como o do Grin. Veja <a href="installation.html#required">Instalação</a>.</p>
       </section>
@@ -589,7 +633,12 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 <div class="field-grid">
   <div class="field"><label class="field-label" for="ig-1">Receita anual</label><div class="input-group"><span class="input-addon">R$</span><input class="input" id="ig-1" value="5.200.000.000" inputmode="decimal"></div></div>
   <div class="field"><label class="field-label" for="ig-2">Parcela em TI</label><div class="input-group"><input class="input" id="ig-2" value="7,9" inputmode="decimal"><span class="input-addon">%</span></div></div>
-  <div class="field"><label class="field-label" for="ig-3">CNPJ</label><div class="input-group"><input class="input" id="ig-3" value="12.345.678/0001-90"><button type="button" class="btn xs">Buscar</button></div><span class="field-original">Antes <s>12345678000190</s></span></div>
+  <div class="field"><label class="field-label" for="ig-3">CNPJ</label><div class="input-group"><input class="input" id="ig-3" value="12.345.678/0001-90"><button type="button" class="btn primary icon" aria-label="Buscar CNPJ" data-tooltip="Buscar CNPJ"><i data-icon="search"></i></button></div><span class="field-original">Antes <s>12345678000190</s></span></div>
+</div>
+<div class="field-grid">
+  <div class="field"><label class="field-label" for="ig-4">CNPJ durante a busca</label><div class="input-group"><input class="input" id="ig-4" value="98.765.432/0001-10"><button type="button" class="btn primary icon" aria-label="Buscando CNPJ" aria-busy="true"><i data-icon="search"></i></button></div></div>
+  <div class="field"><label class="field-label" for="ig-5">Chave de acesso</label><div class="input-group"><input class="input" id="ig-5" value="norte-sul-2026" readonly><button type="button" class="btn"><i data-icon="copy"></i>Copiar</button></div></div>
+  <div class="field"><label class="field-label" for="ig-6">Natureza</label><select class="select" id="ig-6"><option>Sociedade anônima</option><option>Limitada</option></select></div>
 </div>
 <div class="repeater" style="--repeater-cols: 100px minmax(0, 1fr) minmax(0, 1fr) auto">
   <div class="repeater-head"><span>Ano</span><span>Receita</span><span>Origem</span><span></span></div>
@@ -599,7 +648,14 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 </div>
 <div class="form-footer"><span class="form-footer-status">Alterações não salvas</span><button type="button" class="btn">Cancelar</button><button type="button" class="btn primary">Salvar análise</button></div>
         </div></div>
-        <p class="class-list"><code>.input-group</code> · <code>.input-addon</code> · botão dentro do grupo · <code>.field-original</code> · <code>.repeater</code> (<code>--repeater-cols</code>) · <code>.repeater-head</code> · <code>.repeater-row</code> · <code>.repeater-add</code> · <code>.form-footer</code> · <code>.form-footer-status</code></p>
+        <ul class="docs-list">
+          <li>O grupo tem a mesma altura de <code>.input</code> e <code>.select</code> em todas as densidades, com a borda incluída. Campos com e sem prefixo ficam alinhados na mesma linha.</li>
+          <li>A ação dentro do campo (<code>.input-group &gt; .btn</code>) tem a altura do campo menos 8 px: 24 px na densidade compacta e 36 px na confortável. A folga é de 3 px em cima, embaixo e do lado da borda, e o raio acompanha o canto do campo. As classes de tamanho do botão (<code>.xs</code>, <code>.sm</code>) não mudam a ação dentro do campo.</li>
+          <li>Ação dentro do campo quando ela é a única ação do campo, como buscar, copiar ou limpar. Botão fora do campo, ao lado, quando ele é a ação principal do formulário.</li>
+          <li>Só ícone: <code>.btn.icon</code> com <code>aria-label</code> e <code>data-tooltip</code>. Com texto: <code>.btn</code> com ícone e verbo.</li>
+          <li>Durante a ação, <code>aria-busy="true"</code> no botão esconde o conteúdo e mostra um spinner no lugar, com o mesmo tamanho do botão. O <code>aria-label</code> passa a dizer o que está acontecendo ("Buscando CNPJ"). Ao terminar, a página tira o atributo.</li>
+        </ul>
+        <p class="class-list"><code>.input-group</code> (<code>.sm</code>) · <code>.input-addon</code> · <code>.input-group &gt; .btn</code> e <code>.input-group &gt; .btn.icon</code> (ação dentro do campo, com <code>aria-busy="true"</code> durante a ação) · <code>--inline-inset</code> · <code>.field-original</code> · <code>.repeater</code> (<code>--repeater-cols</code>) · <code>.repeater-head</code> · <code>.repeater-row</code> · <code>.repeater-add</code> · <code>.form-footer</code> · <code>.form-footer-status</code></p>
       </section>
 
       <section class="docs-section" id="combobox" aria-labelledby="t-combobox">
@@ -762,10 +818,10 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
       <section class="docs-section" id="option-screen" aria-labelledby="t-option-screen">
         <header><h2 id="t-option-screen">Tela de opções</h2><p class="aka">Também chamado: escolha de caminho, home com opções, hub, menu de início</p></header>
         <div class="demo" data-code><div class="demo-stage column">
-<section class="option-screen" style="min-height:0;padding:32px 0"><h1>Dados financeiros</h1><p class="page-description">Estimativa de receita e de investimento em TI.</p>
+<section class="option-screen" style="padding:0"><h1>Dados financeiros</h1><p class="page-description">Estimativa de receita e de investimento em TI.</p>
   <div class="option-cards"><a class="option-card" href="#option-screen"><i data-icon="building"></i><b>Empresa</b><span>Análise completa, com o mapa</span></a><a class="option-card" href="#option-screen"><i data-icon="table"></i><b>Lista</b><span>Planilha com várias empresas</span></a></div></section>
         </div></div>
-        <p>Para uma tela cujo único trabalho é escolher um caminho. Título, descrição e cards ficam no centro da área principal, cabendo na altura da janela. Cada card é inteiro clicável, com ícone, nome e uma linha curta, sem parágrafos. Nenhum card vem destacado. O número de colunas sai de <code>--option-cols</code> (2 por padrão).</p>
+        <p>Para uma tela cujo único trabalho é escolher um caminho. O título fica na posição do cabeçalho de todas as telas, a 48 px do topo e alinhado à esquerda, e os cards ficam logo abaixo da descrição. Nada é centralizado na vertical. Cada card é inteiro clicável, com ícone, nome e uma linha curta, sem parágrafos. Nenhum card vem destacado. O número de colunas sai de <code>--option-cols</code> (2 por padrão).</p>
         <p class="class-list"><code>.option-screen</code> · <code>.option-cards</code> · <code>.option-card</code> (<code>[aria-disabled="true"]</code>) · <code>--option-cols</code></p>
       </section>
 
@@ -843,7 +899,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 2.17</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.25</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>

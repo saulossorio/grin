@@ -13,6 +13,22 @@
 .ok.badge, .ok.severity      { color: var(--ok-fg); background: var(--ok-bg); border-color: var(--ok-border); }
 .brand.badge                 { color: var(--brand-fg); background: var(--brand-bg); border-color: var(--brand-border); }
 
+/* Interactive badge: a <button> or <a> with the badge look that opens a popover or a menu. Same size as .badge, with
+   the hover, focus and open states of the other buttons. */
+button.badge, a.badge { cursor: pointer; font-family: inherit; text-decoration: none; transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast); }
+button.badge:hover, a.badge:hover, button.badge[aria-expanded="true"] { border-color: var(--border-strong); background-image: linear-gradient(var(--hover), var(--hover)); }
+button.badge:focus-visible, a.badge:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* Source seal: says where a value came from ("via Receita Federal") and opens a popover (.source-popover) with the
+   source name, what the source is, the fields it filled, the date of the document or query and a link to the official
+   record. One seal per source in each block of the screen, not one per field. Neutral by default; a tone class may
+   follow the meaning of the data (for example .ok for an official document). */
+.source-seal { gap: 4px; height: 22px; padding: 0 8px; font-size: var(--text-xs); }
+.source-seal svg { width: 12px; height: 12px; }
+.source-popover { width: min(340px, calc(100vw - 24px)); }
+.source-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.source-facts dt { color: var(--muted-foreground); }
+.source-facts dd { margin: 0; color: var(--foreground); font-variant-numeric: tabular-nums; }
+
 /* Tag: small label next to a product or section name (Beta, Novo) */
 .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--brand-bg); color: var(--brand-fg); border: 1px solid var(--brand-border); font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: 0.01em; }
 

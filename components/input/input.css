@@ -9,7 +9,7 @@
 .input:hover, .select:hover, .textarea:hover { border-color: var(--muted-foreground); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 0; border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
 .input.sm, .select.sm { height: var(--size-control-sm); font-size: var(--text-sm); }
-.input-group.sm .input, .search.sm .input { height: calc(var(--size-control-sm) - 2px); font-size: var(--text-sm); }
+.input-group.sm .input, .search.sm .input { font-size: var(--text-sm); }
 .search.sm .input { height: var(--size-control-sm); }
 .textarea { height: auto; min-height: 112px; padding: 10px 14px; line-height: var(--leading-body); resize: vertical; }
 .select {
@@ -88,16 +88,42 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: 0.5; cu
 
 /* Input group: a field with a fixed prefix or suffix (R$, %, kg) and, optionally, an action inside it (search a CNPJ, copy).
    The addon is text, not part of the value. */
-.input-group { display: flex; align-items: stretch; width: 100%; min-width: 0; border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--field); box-shadow: var(--shadow-xs); transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+/* The group has the same outer height as .input and .select (--control-h, or --size-control-sm with .sm), border
+   included, so it lines up with the fields beside it. */
+.input-group {
+  --inline-inset: 3px; --inline-action: calc(var(--control-h) - 2px - 2 * var(--inline-inset));
+  display: flex; align-items: stretch; width: 100%; min-width: 0; height: var(--control-h);
+  border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--field); box-shadow: var(--shadow-xs); transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.input-group.sm { --inline-action: calc(var(--size-control-sm) - 2px - 2 * var(--inline-inset)); height: var(--size-control-sm); }
 .input-group:hover { border-color: var(--muted-foreground); }
 .input-group:focus-within { border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
 .input-group:has([aria-invalid="true"]) { border-color: var(--crit-fg); }
-.input-group .input { flex: 1 1 auto; min-width: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.input-group .input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .input-group .input:focus-visible { box-shadow: none; }
 .input-addon { display: inline-flex; align-items: center; flex-shrink: 0; padding: 0 12px; color: var(--muted-foreground); font-size: var(--control-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .input-addon:first-child { padding-right: 0; }
 .input-addon:last-child { padding-left: 0; }
-.input-group > .btn { align-self: center; margin-right: 4px; flex-shrink: 0; }
+/* Action inside the field (search a CNPJ, copy, clear): the same gap (--inline-inset) above, below and on the outer
+   side, and corners concentric with the field (field radius minus border minus gap). The size classes of .btn do not
+   apply here: the action always takes the field height minus the gaps. While the action runs, aria-busy="true" on the
+   button hides its content and shows a spinner in its place; the button keeps its size. */
+.input-group > .btn.btn {
+  position: relative; align-self: center; flex-shrink: 0; height: var(--inline-action); margin: 0 var(--inline-inset) 0 0; padding: 0 10px; gap: 6px;
+  border-radius: calc(var(--radius-md) - 1px - var(--inline-inset)); box-shadow: none; font-size: var(--text-sm);
+}
+.input-group > .btn.btn:first-child { margin: 0 0 0 var(--inline-inset); }
+.input-group > .btn.btn.icon { width: var(--inline-action); padding: 0; }
+.input-group > .btn.btn svg { width: 16px; height: 16px; }
+.input-group > .btn.btn:active { transform: scale(0.94); }
+.input-group > .btn[aria-busy="true"] { --spin-head: var(--foreground); color: transparent; cursor: progress; pointer-events: none; }
+.input-group > .btn.primary[aria-busy="true"] { --spin-head: var(--primary-foreground); }
+.input-group > .btn.danger[aria-busy="true"] { --spin-head: var(--crit-on); }
+.input-group > .btn[aria-busy="true"] > * { visibility: hidden; }
+.input-group > .btn[aria-busy="true"]::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: var(--radius-pill);
+  border: 2px solid color-mix(in srgb, var(--spin-head) 30%, transparent); border-top-color: var(--spin-head); animation: grin-spin 0.7s linear infinite;
+}
 
 /* Original value: what the field had before an edit, shown under it */
 .field-original { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted-foreground); }

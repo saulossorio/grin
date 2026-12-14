@@ -41,6 +41,9 @@
   color: var(--link); font-size: inherit; font-weight: var(--weight-semibold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
 .link:hover { text-decoration-thickness: 2px; }
+/* Icon in a link: sized to the text, centered on the line, in the link color. It goes after the text for a link that
+   leaves the page (external-link, with target="_blank" rel="noopener") and before it for the other cases. */
+.link svg { flex: none; width: 1.15em; height: 1.15em; color: currentColor; }
 .link.danger { color: var(--crit-fg); }
 
 /* Loading indicator, inside a button or next to a status message */

@@ -1,14 +1,19 @@
 #!/usr/bin/env node
-// Regra dura de tom: os textos da tela são impessoais. Falha se algum texto do index.html fala com a pessoa
-// ("você", "seu dado"), dá ordem ("Confira", "Informe", "Use", "Clique"...) ou usa tom de conversa ("dá para", "ainda").
-// Fica de fora: o bloco do Grin (tem o próprio teste), comentários, o texto enviado à IA (fala com a IA) e o quadro
-// de ação do tour (acao: diz o gesto do exercício). Uso: node tools/checar-tom.cjs [arquivo]
+// Grin: verificador de tom dos textos de interface (regra dura). Toda ferramenta feita com o Grin leva uma cópia
+// deste arquivo (vem em dist/check-tone.cjs de cada versão) e o roda antes de cada commit.
+// Falha quando um texto da tela fala com a pessoa ("você", "seu dado", "sua conta"), dá ordem ("Confira", "Informe",
+// "Use", "Clique"...), usa tom de conversa ("dá para", "ainda") ou explica o cálculo e o uso depois do dado
+// ("Os valores podem ser corrigidos", "à mão", "estimada pela ferramenta", "só para comparação", "entra na conta").
+// Fica de fora: o bloco do Grin embutido (linha "<style>" ou "<script>" seguida de "/* Grin "), comentários, o texto
+// enviado à IA (entre os marcadores tom-ia:inicio e tom-ia:fim) e o quadro de ação do tour (action:, acao:).
+// Uso: node check-tone.cjs [arquivo...]. Sem argumento, no repositório do Grin, confere os componentes (JS) e os
+// exemplos; em outro projeto, confere index.html.
 'use strict';
 const fs = require('fs');
 const path = require('path');
-// No Grin: confere os textos de interface dos componentes (JS) e dos exemplos. Sem argumento, todos eles.
 const raiz = path.join(__dirname, '..');
-const lista = process.argv.length > 2 ? process.argv.slice(2) : [
+const noGrin = fs.existsSync(path.join(raiz, 'components')) && fs.existsSync(path.join(raiz, 'examples'));
+const lista = process.argv.length > 2 ? process.argv.slice(2) : !noGrin ? [path.join(process.cwd(), 'index.html')] : [
   ...fs.readdirSync(path.join(raiz, 'components')).flatMap(d => fs.readdirSync(path.join(raiz, 'components', d)).filter(f => f.endsWith('.js')).map(f => path.join(raiz, 'components', d, f))),
   ...fs.readdirSync(path.join(raiz, 'examples')).filter(f => f.endsWith('.html')).map(f => path.join(raiz, 'examples', f)),
 ];
@@ -40,6 +45,11 @@ const REGRAS = [
   [/(?<![\wà-ú])[Aa]inda(?![\wà-ú])/, 'tom de conversa ("ainda")'],
   [/\b(se não achar|se não souber|se quiser|se precisar)\b/i, 'tom de conversa'],
   [/\b(Ops|Oba|Que bom)\b|!\s*['"`<]/, 'exclamação ou interjeição'],
+  [/(?<![\wà-ú])[Ss]uas? contas?(?![\wà-ú])/, 'fala com a pessoa ("sua conta")'],
+  [/\bpode(m)? ser (corrigid|preenchid|alterad|editad|ajustad|mudad)/i, 'explicação depois do dado ("podem ser corrigidos")'],
+  [/(?<![\wà-ú])à mão(?![\wà-ú])/i, 'explicação depois do dado ("à mão")'],
+  [/\bestimad[oa]s? pela ferramenta\b|\bcalculad[oa]s? pela ferramenta\b/i, 'explica o cálculo ("estimada pela ferramenta")'],
+  [/\bsó para (comparação|comparar|referência)\b|\bentra(m)? na conta\b|\bnão entra(m)? no cálculo\b/i, 'explica o cálculo'],
 ];
 // texto de interface: só o que está entre aspas, crases ou dentro de tags
 const textos = l => [...l.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`|>([^<>{}]+)</g)].map(m => m[1] ?? m[2] ?? m[3] ?? m[4]).filter(t => t && /[a-zà-ú]{3,}\s+[a-zà-ú]/i.test(t));

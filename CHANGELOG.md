@@ -1,5 +1,21 @@
 # Mudanças
 
+## 3.25 · 14/12/2026
+- Campo com prefixo e sufixo (`.input-group`): o grupo tem a mesma altura de `.input` e `.select` em todas as densidades, com a borda incluída (antes tinha 2 px a mais). A ação dentro do campo (`.input-group > .btn`, `.input-group > .btn.icon`) tem a altura do campo menos 8 px (24 px na compacta, 36 px na confortável), folga de 3 px em cima, embaixo e do lado da borda e raio concêntrico com o campo. As classes `.xs` e `.sm` do botão não mudam a ação dentro do campo. `aria-busy="true"` no botão mostra um spinner no lugar do conteúdo, com o mesmo tamanho. A documentação mostra a busca de CNPJ só com ícone, o estado de busca e uma ação com texto.
+- Selo de fonte (`button.badge.source-seal`): badge clicável que abre um popover (`.popover.source-popover`) com o nome da fonte, uma linha sobre o que ela é, a lista `dl.source-facts` com os campos preenchidos e a data, e o link para o registro oficial. `button.badge` e `a.badge` ganham hover, foco e estado aberto. Ícone `landmark`.
+- Controle segmentado pequeno (`.segmented.sm`): 4 px mais baixo que o padrão (28 px na compacta, 40 px na confortável).
+- Componentes › Botão: tabela com a altura de cada tamanho nas duas densidades. Os nomes `.xs` (32 px) e `.sm` (40 px) ficam como estão.
+- Menu: a marca dos itens de escolha (`aria-checked="true"`) entra já girada, sem pular para a posição final no fim da animação.
+- Link com ícone: o ícone dentro de `.link` tem o tamanho do texto, fica centralizado na linha e usa a cor do link.
+- Trilha de navegação: com `.breadcrumb` no `.page-header`, o título fica a 48 px do topo, na mesma posição das telas sem trilha. No celular o título desce.
+- Tela de opções (`.option-screen`): deixa de ser centralizada. O título fica na posição do cabeçalho de todas as telas e os cards logo abaixo da descrição. Padrões › Página inicial e Tela inicial dizem o mesmo: nada centralizado na vertical.
+- Padrões › Estrutura da tela: o título começa a 48 px do topo e a margem dos lados é de 56 px, como no CSS (o texto dizia 32 px). Fundamentos e Instalação corrigidos.
+- Troca de tela e de etapa: `swapView(update, { direction })` em `scripts/view.js` (`Grin.swapView` em `dist/grin.js`), com a API View Transitions e a classe `.view-swap`. O conteúdo antigo sai com `grin-fade-out` em `--dur-fast` e o novo entra com `grin-slide-in` em `--dur-slow`, pela direita (`forward`), pela esquerda (`back`) ou só com `grin-fade` (`none`). Sem a API ou com "reduzir movimento", só redesenha.
+- Padrões › Formulário em etapas: uma etapa por vez, Voltar e Continuar, Continuar pula as etapas completas, a ação final no pé da última etapa, sem cards empilhados e sem texto de etapas que faltam. Exemplo ao vivo.
+- Padrões › Escrita: os modelos da tabela não têm mais explicação no fim ("Os valores podem ser corrigidos", "Os campos podem ser preenchidos à mão"); dado preenchido por uma fonte usa o selo de fonte.
+- Verificador de tom: vai em `dist/check-tone.cjs` para cada ferramenta copiar. Sem argumento, fora do Grin, confere o `index.html`. Recusa também "sua conta" e frases que explicam o cálculo ou o uso do dado ("estimada pela ferramenta", "só para comparação", "entra na conta", "podem ser corrigidos", "à mão").
+- Ajuda: o item Limpar cache não tem segunda linha; o diálogo de confirmação lista o que é apagado. Os rodapés das páginas da documentação mostram a versão atual.
+
 ## 3.24 · 13/12/2026
 - Limpar cache apaga também os dados da ferramenta, inclusive os salvos. A ferramenta declara o que é dela em `<meta name="grin-storage" content="…">` (chaves exatas, prefixos com `*` e bancos IndexedDB com `idb:`), porque ferramentas no mesmo endereço de origem dividem o localStorage. As preferências do Grin ficam.
 - Confirmação antes de apagar dados salvos. O evento `grin:clear-cache-check` recebe da ferramenta, em `e.detail.saved`, um texto por tipo de dado salvo. Com algum texto, um diálogo do Grin pede confirmação, com o foco em Cancelar. O evento `grin:clear-cache` continua depois da limpeza.

@@ -16,6 +16,31 @@
 <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
 <script type="module" src="../scripts/docs-shell.js"></script>
 <script type="module" src="../components/tabs/tabs.js"></script>
+<script type="module">
+import { swapView } from '../scripts/view.js';
+// Step flow example: one step at a time; Continuar skips the steps already complete
+const steps = [
+  { title: 'Empresa', body: '<div class="field"><label class="field-label" for="sf-name">Nome</label><input class="input" id="sf-name" value="Norte Sul Comércio"></div>', done: true },
+  { title: 'Receita líquida', body: '<div class="field"><label class="field-label" for="sf-rev">Receita líquida de 2025</label><div class="input-group"><span class="input-addon">R$</span><input class="input" id="sf-rev" value="5,2 bi"></div></div>', done: true },
+  { title: 'Funcionários', body: '<div class="field"><label class="field-label" for="sf-emp">Funcionários</label><input class="input" id="sf-emp" inputmode="numeric"></div>', done: false },
+];
+let at = 0;
+const render = () => {
+  const box = document.getElementById('sf-demo'); if (!box) return;
+  const step = steps[at], last = at === steps.length - 1;
+  box.innerHTML = `<div class="card-header"><h3 class="card-title">${step.title}</h3><span class="text-secondary">Etapa ${at + 1} de ${steps.length}</span></div>
+    <div class="card-body">${step.body}</div>
+    <div class="card-footer" style="justify-content:space-between"><button type="button" class="btn" data-sf="back" ${at ? '' : 'disabled'}>Voltar</button><button type="button" class="btn primary" data-sf="next">${last ? 'Ver receita' : 'Continuar'}</button></div>`;
+};
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sf]'); if (!b) return;
+  if (b.dataset.sf === 'back') { if (at > 0) swapView(() => { at -= 1; render(); }, { direction: 'back' }); return; }
+  if (at === steps.length - 1) { swapView(() => { at = 0; render(); }, { direction: 'none' }); return; }
+  let next = at + 1; while (next < steps.length - 1 && steps[next].done) next += 1;
+  swapView(() => { at = next; render(); });
+});
+document.addEventListener('DOMContentLoaded', render); if (document.readyState !== 'loading') render();
+</script>
 </head>
 <body>
 <div class="app">
@@ -25,11 +50,11 @@
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Padrões</h1>
         <p class="lead">Como combinar os componentes numa tela e como escrever os textos dela.</p>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#screen">Estrutura da tela</a><a href="#filters">Busca e filtros</a><a href="#forms">Formulários</a><a href="#messages">Mensagens de erro</a><a href="#confirm">Confirmar ou desfazer</a><a href="#import">Importar arquivo</a><a href="#summary">Resumo</a><a href="#home">Página inicial</a><a href="#motion-screens">Movimento na troca de tela</a><a href="#states">Estados da tela</a><a href="#numbers">Números e datas</a><a href="#charts">Gráficos</a><a href="#writing">Escrita</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#screen">Estrutura da tela</a><a href="#filters">Busca e filtros</a><a href="#forms">Formulários</a><a href="#step-flow">Formulário em etapas</a><a href="#messages">Mensagens de erro</a><a href="#confirm">Confirmar ou desfazer</a><a href="#import">Importar arquivo</a><a href="#summary">Resumo</a><a href="#home">Página inicial</a><a href="#motion-screens">Movimento na troca de tela</a><a href="#states">Estados da tela</a><a href="#numbers">Números e datas</a><a href="#charts">Gráficos</a><a href="#writing">Escrita</a></nav>
       </section>
 
       <section class="docs-section" id="screen" aria-labelledby="t-screen">
-        <header><h2 id="t-screen">Estrutura da tela</h2><p>As telas do app têm duas partes. O cabeçalho tem sempre a mesma forma, e só o título é obrigatório. O corpo depende do tipo de tela. Telas fora do app, como login ou página de apresentação, têm estrutura própria.</p><p>As telas do app não têm barra superior. O cabeçalho é o primeiro elemento de <code>.app-main</code>, e começa sempre a 32 px do topo da janela, em todas as telas e em todas as ferramentas. A trilha de navegação, o nome do arquivo aberto e as ações da tela, como desfazer, ficam no cabeçalho. A barra superior (<code>.topbar</code>) é usada só em sites de documentação, para a busca global.</p><p>O cabeçalho e o corpo crescem até <code>--size-content</code> e depois ficam centralizados, com 32 px de margem. A única exceção é a tabela da Planilha, que vai de borda a borda.</p></header>
+        <header><h2 id="t-screen">Estrutura da tela</h2><p>As telas do app têm duas partes. O cabeçalho tem sempre a mesma forma, e só o título é obrigatório. O corpo depende do tipo de tela. Telas fora do app, como login ou página de apresentação, têm estrutura própria.</p><p>As telas do app não têm barra superior. O cabeçalho é o primeiro elemento de <code>.app-main</code>. O título começa sempre a 48 px do topo da janela (20 px no celular), em todas as telas e em todas as ferramentas. Com trilha de navegação, o título fica no mesmo lugar: a trilha tem uma linha fixa de 24 px e ocupa a margem de cima. No celular, a margem de cima é menor que a trilha, e o título desce. A trilha de navegação, o nome do arquivo aberto e as ações da tela, como desfazer, ficam no cabeçalho. A barra superior (<code>.topbar</code>) é usada só em sites de documentação, para a busca global.</p><p>O cabeçalho e o corpo crescem até <code>--size-content</code> e depois ficam centralizados, com 56 px de margem dos lados (16 px no celular). A única exceção é a tabela da Planilha, que vai de borda a borda.</p></header>
         <h3 class="screen-sub">Cabeçalho</h3>
         <div class="anatomy">
           <div class="wire" aria-hidden="true"><div class="wire-row"><span class="wire-block "><span class="wire-num">1</span>Seção › Página</span></div><div class="wire-row"><span class="wire-block title"><span class="wire-num">2</span>Título da página</span><span class="spacer"></span><span class="wire-block "><span class="wire-num">4</span>Ação secundária</span><span class="wire-block primary">Ação principal</span></div><div class="wire-row"><span class="wire-block "><span class="wire-num">3</span>Descrição</span></div><div class="wire-row"><span class="wire-block grow tall">Corpo da tela</span></div></div>
@@ -76,7 +101,7 @@
             </div>
           </div>
         <h3 class="screen-sub" id="start">Tela inicial</h3>
-        <p class="text-secondary">A primeira tela de uma ferramenta, antes de haver dados para trabalhar, segue a mesma estrutura das outras telas. O cabeçalho fica no mesmo lugar e com o mesmo tamanho, e o conteúdo usa a largura da página. Assim o título e o conteúdo não mudam de posição quando a pessoa passa para outra tela. Só o texto corrido fica limitado a <code>--size-prose</code> (cerca de 70 caracteres por linha), para a leitura. Não centralize a tela inicial numa coluna estreita. O espaço livre abaixo do conteúdo fica vazio: não estique cartões nem o dropzone e não acrescente conteúdo só para preenchê-lo. Use <code>.page-header</code> e, embaixo, <code>main.page-content.start-screen</code> com o conteúdo em <code>.start-screen-body</code>. A assinatura da ferramenta fica no painel Ajuda, não na tela.</p>
+        <p class="text-secondary">A primeira tela de uma ferramenta, antes de haver dados para trabalhar, segue a mesma estrutura das outras telas. O cabeçalho fica no mesmo lugar e com o mesmo tamanho, e o conteúdo usa a largura da página. Assim o título e o conteúdo não mudam de posição quando a pessoa passa para outra tela. Só o texto corrido fica limitado a <code>--size-prose</code> (cerca de 70 caracteres por linha), para a leitura. Não centralize a tela inicial numa coluna estreita nem na vertical. O espaço livre abaixo do conteúdo fica vazio: não estique cartões nem o dropzone e não acrescente conteúdo só para preenchê-lo. Use <code>.page-header</code> e, embaixo, <code>main.page-content.start-screen</code> com o conteúdo em <code>.start-screen-body</code>. A assinatura da ferramenta fica no painel Ajuda, não na tela.</p>
         <p class="text-secondary">Sem dados, a tela inicial mostra a descrição da ferramenta no cabeçalho e, logo abaixo, as formas de começar em <code>.action-cards.start-actions</code>: um card por ação, com ícone, título e uma linha, no lugar de um estado vazio com passos. As margens são as de todas as telas: 48 px em cima e 56 px dos lados.</p>
       </section>
 
@@ -129,6 +154,23 @@
           <div class="guide-card"><h3><span class="guide-icon"><i data-icon="eye"></i></span>Quando validar</h3><p>Ao sair do campo. No envio, um alerta no topo lista os erros e o foco vai para o primeiro.</p></div>
           <div class="guide-card"><h3><span class="guide-icon"><i data-icon="columns"></i></span>Rótulo ao lado</h3><p>Só dentro do drawer, com <code>.field-row</code>, onde a largura é pequena e os campos são muitos.</p></div>
         </div>
+      </section>
+
+      <section class="docs-section" id="step-flow" aria-labelledby="t-step-flow">
+        <header><h2 id="t-step-flow">Formulário em etapas</h2><p class="aka">Também chamado: assistente, wizard, passo a passo, etapas</p><p>Para um formulário longo dividido em etapas, mostradas uma de cada vez, para a tela caber na janela sem rolagem.</p></header>
+        <div class="demo"><div class="demo-stage column" style="align-items:stretch;max-width:560px">
+          <div class="card view-swap" id="sf-demo"></div>
+        </div></div>
+        <ul class="docs-list">
+          <li>Uma etapa visível por vez, num card com <code>.view-swap</code>. As etapas anteriores não ficam empilhadas acima da atual, nem como cards resumidos.</li>
+          <li>O pé da etapa tem Voltar (secundário) e Continuar (primário). Na primeira etapa, Voltar fica desabilitado ou não aparece.</li>
+          <li>Continuar leva à próxima etapa incompleta. Uma etapa já completa, por exemplo preenchida por uma consulta, é pulada e não pede clique. Voltar volta uma etapa por vez, inclusive pelas puladas.</li>
+          <li>A ação final ("Ver receita", "Salvar análise") fica no pé da última etapa, no lugar de Continuar. Quando todas as etapas obrigatórias a partir da atual estão completas, a ação final aparece já na etapa atual e Continuar sai.</li>
+          <li>A posição aparece como "Etapa 2 de 3", ou com <code>.steps.horizontal</code> acima do card. A contagem inclui só as etapas obrigatórias. Não escreva quantas etapas faltam ("faltam 2 etapas").</li>
+          <li>A troca de etapa usa <code>Grin.swapView</code>: avançar entra pela direita e voltar entra pela esquerda. Depois da troca, o foco vai para o primeiro campo da etapa nova.</li>
+          <li>O campo vazio não aparece como erro ao abrir a etapa. A validação acontece ao sair do campo ou no Continuar, como em <a href="#forms">Formulários</a>.</li>
+          <li>Recarregar a página volta à mesma etapa, com os valores digitados.</li>
+        </ul>
       </section>
 
       <section class="docs-section" id="messages" aria-labelledby="t-messages">
@@ -191,7 +233,9 @@
       <section class="docs-section" id="home" aria-labelledby="t-home">
         <header><h2 id="t-home">Página inicial</h2><p>Toda ferramenta tem uma página inicial, aberta pelo logo da barra lateral. O logo é um link e reage ao mouse como os itens de navegação.</p></header>
         <ul class="docs-list">
-          <li>O conteúdo depende do que a ferramenta faz. Numa base de dados, a página inicial é uma busca no centro da tela, com o foco já no campo, e os atalhos para cada módulo logo abaixo. Numa ferramenta de opções, é a tela de opções (<code>.option-screen</code>), no centro, com um card clicável por opção da barra lateral, na mesma ordem; opção ainda indisponível fica com <code>aria-disabled="true"</code>. Numa ferramenta que trabalha sobre um arquivo, sem arquivo a página inicial é a importação; com arquivo, é a visão geral dele, com a saúde dos dados e as últimas alterações.</li>
+          <li>O conteúdo depende do que a ferramenta faz. Numa base de dados, a página inicial é uma busca logo abaixo do cabeçalho, com o foco já no campo, e os atalhos para cada módulo embaixo dela. Numa ferramenta de opções, é a Tela inicial (<code>.page-header</code> e <code>main.page-content.start-screen</code>) com <code>.action-cards.start-actions</code>, um card por opção da barra lateral, na mesma ordem, e, embaixo, uma lista curta dos itens recentes, quando houver. Opção indisponível fica com <code>aria-disabled="true"</code>. A tela de opções (<code>.option-screen</code>) também serve e usa a mesma posição de cabeçalho. Numa ferramenta que trabalha sobre um arquivo, sem arquivo a página inicial é a importação; com arquivo, é a visão geral dele, com a saúde dos dados e as últimas alterações.</li>
+          <li>O cabeçalho fica na posição de todas as telas, com o título a 48 px do topo. Nada é centralizado na vertical, e o título não muda de lugar ao passar da página inicial para outra tela.</li>
+          <li>Ao abrir a ferramenta sem endereço, ou com um endereço que não existe, aparece a página inicial. Ao recarregar a página, a ferramenta volta à tela em que estava.</li>
           <li>A página inicial cabe na altura da janela do computador. Lista longa rola dentro do próprio painel.</li>
           <li>Não é página de apresentação: sem título de efeito, sem etiqueta acima do título, sem faixa colorida. O título é o nome da ferramenta ou do arquivo, e o texto diz o que há na tela.</li>
           <li>Números e atalhos não usam o mesmo desenho: o número vem como dado (gráfico, contagem), o atalho como botão ou card clicável.</li>
@@ -204,8 +248,14 @@
           <li>Tela nova entra com <code>grin-fade</code> (ou <code>grin-rise</code> na página inicial), uma vez só por troca. Ferramenta que redesenha a tela a cada clique aplica a classe de entrada só quando a tela muda, senão a animação se repete.</li>
           <li>Menus, popovers, diálogos e gavetas entram e saem com o movimento do componente (<code>.closing</code> na saída).</li>
           <li>Resultados de uma busca aparecem com o painel abrindo e as linhas entrando em sequência, sem surgir de uma vez.</li>
+          <li>Troca de tela ou de etapa dentro da mesma página: <code>swapView(update, { direction })</code>, de <code>scripts/view.js</code> (<code>Grin.swapView</code> em <code>dist/grin.js</code>). A função <code>update</code> redesenha a tela. O elemento com <code>.view-swap</code> (um só por página, o corpo da tela ou o card da etapa) sai com <code>grin-fade-out</code> em <code>--dur-fast</code> e o novo entra com <code>grin-slide-in</code> em <code>--dur-slow</code>. Com <code>direction: 'forward'</code> (padrão), entra pela direita; com <code>'back'</code>, pela esquerda; com <code>'none'</code>, só aparece com <code>grin-fade</code>. O cabeçalho não se move.</li>
+          <li>Sem a API View Transitions no navegador, ou com "reduzir movimento", <code>swapView</code> só chama <code>update</code>. A ferramenta não mantém uma cópia própria dessa transição.</li>
           <li>Com "reduzir movimento", tudo aparece na hora.</li>
         </ul>
+<pre class="code-block"><code>// Avançar uma etapa; o card da etapa tem class="card view-swap"
+Grin.swapView(() =&gt; mostrarEtapa(proxima));
+// Voltar
+Grin.swapView(() =&gt; mostrarEtapa(anterior), { direction: 'back' });</code></pre>
       </section>
 
       <section class="docs-section" id="states" aria-labelledby="t-states">
@@ -265,16 +315,16 @@
             <tr><td>Título de confirmação</td><td>Excluir 3 pessoas?</td><td>Tem certeza?</td></tr>
             <tr><td>Toast</td><td>3 pessoas arquivadas.</td><td>Operação realizada com sucesso!</td></tr>
             <tr><td>Título de seção</td><td>Dados da empresa</td><td>Dados Da Empresa</td></tr>
-            <tr><td>Estado vazio</td><td>Sem pessoas importadas. As pessoas de uma planilha importada aparecem aqui.</td><td>Nenhuma pessoa ainda. Importe uma planilha para começar.</td></tr>
+            <tr><td>Estado vazio</td><td>Sem pessoas importadas.</td><td>Nenhuma pessoa ainda. Importe uma planilha para começar.</td></tr>
             <tr><td>Campo que falta</td><td>Falta a receita líquida.</td><td>Informe a receita líquida.</td></tr>
-            <tr><td>Erro de consulta</td><td>A consulta não respondeu. Os campos podem ser preenchidos à mão.</td><td>Tente de novo ou preencha à mão.</td></tr>
-            <tr><td>Dado preenchido por uma fonte</td><td>Preenchido pela Receita Federal: nome e estado. Os valores podem ser corrigidos.</td><td>Confira e corrija se precisar.</td></tr>
+            <tr><td>Erro de consulta</td><td>A consulta não respondeu.</td><td>Tente de novo ou preencha à mão.</td></tr>
+            <tr><td>Dado preenchido por uma fonte</td><td>Selo de fonte "via Receita Federal", que abre a fonte, os campos e a data (<a href="components.html#source-seal">Selo de fonte</a>)</td><td>Preenchido pela Receita Federal: nome e estado. Os valores podem ser corrigidos.</td></tr>
             <tr><td>Identificação do registro</td><td>Ana Lima · Norte Sul</td><td>Ana Lima · PES-000123</td></tr>
           </tbody></table></div>
-        <ul class="docs-list"><li>Códigos internos de registro, como PES-000123, não aparecem na interface: nem no cabeçalho, nem em colunas, menus ou buscas. O registro se reconhece pelo nome. O código de erro do sistema continua na mensagem de erro, para o suporte.</li></ul>
+        <ul class="docs-list"><li>O texto diz o dado ou o fato e para aí. Não acrescente uma frase que explica o cálculo ("estimada pela ferramenta", "entra na conta", "só para comparação"), o que a pessoa pode fazer com o dado ("Os valores podem ser corrigidos", "à mão"), um aviso antes da ação, uma confirmação que repete o que a tela já mostra ou um lembrete de backup. O verificador de tom (<code>tools/check-tone.cjs</code>) recusa essas frases.</li><li>Códigos internos de registro, como PES-000123, não aparecem na interface: nem no cabeçalho, nem em colunas, menus ou buscas. O registro se reconhece pelo nome. O código de erro do sistema continua na mensagem de erro, para o suporte.</li></ul>
       </section>
 
-      <footer class="docs-footer"><span>Grin 2.17</span><a href="../index.html">Início</a></footer>
+      <footer class="docs-footer"><span>Grin 3.25</span><a href="../index.html">Início</a></footer>
     </main>
   </div>
 </div>

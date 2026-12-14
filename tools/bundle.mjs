@@ -3,6 +3,7 @@
 //   dist/grin.inline.css  o mesmo CSS com as fontes dentro do arquivo, para ferramentas de um único HTML
 //   dist/grin.js          todos os comportamentos num script comum (sem import), com as funções em window.Grin
 //   dist/fonts/           Geist, Geist Mono e a licença OFL
+//   dist/check-tone.cjs   o verificador de tom dos textos de interface, para cada ferramenta copiar
 // Os arquivos em dist/ são gerados; nunca edite à mão. Rode de novo depois de mudar CSS, JS ou tokens.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -30,7 +31,7 @@ writeFileSync(join(root, 'dist/grin.inline.css'), header('CSS com as fontes dent
 
 // ---------- JS: each module in its own block, imports read from window.Grin, exports written to it ----------
 const MODULES = [
-  'scripts/utils.js', 'scripts/theme.js', 'scripts/animations.js',
+  'scripts/utils.js', 'scripts/theme.js', 'scripts/animations.js', 'scripts/view.js',
   'components/popover/popover.js', 'components/slider/slider.js', 'components/sidebar/sidebar.js',
   'components/dialog/dialog.js', 'components/tabs/tabs.js', 'components/toast/toast.js', 'scripts/cache.js', 'components/accordion/accordion.js',
   'components/appearance/appearance.js', 'components/combobox/combobox.js', 'components/dropzone/dropzone.js', 'components/glossary/glossary.js',
@@ -51,4 +52,6 @@ const js = header('comportamentos em JavaScript; inclua com <script src="grin.js
   + "\n// Ícones: troca <i data-icon> pelos desenhos quando a página termina de carregar\n"
   + "if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Grin.paintIcons(), { once: true }); else Grin.paintIcons();\n";
 writeFileSync(join(root, 'dist/grin.js'), js);
-console.log(`dist/: grin.css, grin.inline.css, grin.js e fonts/ (Grin ${version}, ${MODULES.length} módulos)`);
+// The tone checker goes with each version: every tool built with Grin keeps a copy and runs it before each commit
+copyFileSync(join(root, 'tools/check-tone.cjs'), join(root, 'dist/check-tone.cjs'));
+console.log(`dist/: grin.css, grin.inline.css, grin.js, check-tone.cjs e fonts/ (Grin ${version}, ${MODULES.length} módulos)`);

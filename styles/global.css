@@ -74,8 +74,26 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @keyframes grin-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes grin-slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @keyframes grin-spin { to { transform: rotate(360deg); } }
+@keyframes grin-fade-out { to { opacity: 0; } }
+@keyframes grin-slide-in-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Screen and step change (swapView() in scripts/view.js, Grin.swapView in dist/grin.js) ----------
+   One element per page has .view-swap: the screen body, or the card of the current step. During the change the old
+   content fades out (--dur-fast) and the new one comes in with grin-slide-in (--dur-slow): from the right when going
+   forward, from the left when going back (data-view-swap="back"), only fading in with data-view-swap="none". The rest
+   of the page, page header included, keeps its place. */
+.view-swap { view-transition-name: grin-view; }
+:root[data-view-swap]::view-transition-old(root), :root[data-view-swap]::view-transition-new(root) { animation-duration: var(--dur-fast); }
+:root[data-view-swap]::view-transition-group(grin-view) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease); }
+:root[data-view-swap]::view-transition-old(grin-view) { animation: grin-fade-out var(--dur-fast) var(--ease) both; }
+:root[data-view-swap]::view-transition-new(grin-view) { animation: grin-slide-in var(--dur-slow) var(--ease) both; }
+:root[data-view-swap="back"]::view-transition-new(grin-view) { animation-name: grin-slide-in-back; }
+:root[data-view-swap="none"]::view-transition-new(grin-view) { animation: grin-fade var(--dur) var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
 /* ---------- Scrollbars: as fina quanto o navegador permite, cinza de baixo contraste, sem trilho ----------

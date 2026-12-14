@@ -78,6 +78,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 .breadcrumb [aria-current="page"] { color: var(--foreground); }
 /* Margens da página: 48 px em cima e 56 px dos lados, iguais em todas as telas, para o título não mudar de lugar */
 .page-header { display: flex; flex-direction: column; gap: 16px; padding: 48px 56px 0; }
+/* With a breadcrumb the title stays at 48 px: the breadcrumb has a fixed 24 px line and takes the top margin
+   (8 + 24 + 16 gap = 48). On phones the margin is 20 px, smaller than the breadcrumb, and the title moves down. */
+.page-header > .breadcrumb { min-height: 24px; line-height: 24px; }
+.page-header:has(> .breadcrumb:first-child) { padding-top: 8px; }
 /* Actions line up with the top of the title, so they stay in the same place whatever the description length */
 .page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .page-title-row > :first-child { flex: 1 1 320px; min-width: 0; }
@@ -121,7 +125,7 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
   .app:has(.sidebar-menu-button) .app-main { padding-top: 52px; }
   body.sidebar-open::after { content: ''; position: fixed; inset: 0; z-index: 55; background: var(--overlay); backdrop-filter: blur(2px); animation: grin-fade var(--dur) ease-out; }
   .topbar, .page-header, .page-content { padding-left: 16px; padding-right: 16px; }
-  .page-header { padding-top: 20px; }
+  .page-header, .page-header:has(> .breadcrumb:first-child) { padding-top: 20px; }
   .page-title h1 { font-size: var(--text-xl); }
   .page-description { font-size: var(--text-base); }
 }

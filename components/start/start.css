@@ -16,16 +16,16 @@
 .start-actions .action-card b { font-size: var(--text-lg); }
 .start-actions .action-card span { font-size: var(--text-sm); }
 .page-header .page-description, .start-screen-body .lead { max-width: var(--size-prose); }
-/* Tela de opções (3.23, escolha do dono do produto em 06/12/2026): uma tela cujo único trabalho é escolher um caminho
-   (o início do Webb, Dados financeiros no Vezen). É a exceção à regra acima: título, descrição e cards ficam no centro
-   da área principal, na vertical e na horizontal, cabendo na altura da janela. Cada card é inteiro clicável, com ícone
-   grande, nome e uma linha curta; nenhum vem destacado, só o que está sob o mouse ou com foco. Opção indisponível
-   leva aria-disabled="true".
+/* Option screen: a screen whose only job is to choose a path. Since 3.25 it follows the rule of every screen: the title
+   sits where the .page-header puts it (48 px from the top and 56 px from the sides; 20 px and 16 px on phones), aligned
+   left, and the cards come right below the description. Nothing is centered vertically. Each card is clickable as a
+   whole, with a large icon, a name and one short line; none is highlighted. An unavailable option has
+   aria-disabled="true".
    Markup: <section class="option-screen"><h1>…</h1><p class="page-description">…</p>
            <div class="option-cards"><a class="option-card" href="…">svg, b, span</a>…</div></section> */
-.option-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100dvh; padding: 24px; text-align: center; animation: grin-rise var(--dur-slow) var(--ease) both; }
+.option-screen { display: flex; flex-direction: column; align-items: flex-start; gap: 0; width: 100%; max-width: calc(var(--size-content) + 112px); margin-inline: auto; padding: 48px 56px 64px; text-align: left; animation: grin-fade var(--dur) var(--ease) both; }
 .option-screen h1 { font-size: var(--text-3xl); }
-.option-cards { display: grid; grid-template-columns: repeat(var(--option-cols, 2), minmax(0, 220px)); gap: 20px; margin-top: 28px; }
+.option-cards { display: grid; grid-template-columns: repeat(var(--option-cols, 2), minmax(0, 220px)); gap: 20px; margin-top: 32px; }
 .option-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 16px; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); color: var(--foreground); font: inherit; text-align: center; text-decoration: none; cursor: pointer; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
 .option-card > svg { box-sizing: content-box; width: 28px; height: 28px; padding: 16px; border-radius: 50%; background: var(--brand-bg); color: var(--brand-fg); transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .option-card b { font-size: var(--text-lg); }
@@ -35,5 +35,6 @@
 .option-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .option-card[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
 @media (max-width: 900px) { .option-cards { grid-template-columns: repeat(2, minmax(0, 220px)); } }
+@media (max-width: 760px) { .option-screen { padding: 20px 16px 48px; } .option-screen h1 { font-size: var(--text-xl); } }
 @media (max-width: 520px) { .option-cards { grid-template-columns: 1fr; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .option-screen { animation: none; } }

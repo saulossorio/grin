@@ -19,8 +19,11 @@
 .menu-item:has(small) { align-items: flex-start; padding-top: 8px; padding-bottom: 8px; }
 .menu-item small { display: block; margin-top: 2px; font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--muted-foreground); white-space: normal; }
 .menu-item[aria-checked="true"] { background: var(--row-selected); }
-.menu-item[aria-checked="true"]::after { animation: grin-scale-in var(--dur) var(--ease-spring); }
-.menu-item[aria-checked="true"]::after { content: ''; width: 5px; height: 10px; margin-left: auto; border: solid var(--brand-fg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+/* The check is drawn rotated from the first frame: its entrance keeps the 45° turn, so it grows in place and does not
+   jump to its final angle at the end. Pages do not add a check icon of their own. */
+@keyframes grin-check-in { from { opacity: 0; transform: rotate(45deg) scale(0.4); } to { opacity: 1; transform: rotate(45deg); } }
+.menu-item[aria-checked="true"]::after { content: ''; flex: none; width: 5px; height: 10px; margin: 0 4px 0 auto; border: solid var(--brand-fg); border-width: 0 2px 2px 0; transform: rotate(45deg); animation: grin-check-in var(--dur) var(--ease-spring); }
+.menu-item[aria-checked="true"]:has(small)::after { margin-top: 4px; }
 /* Multiple choice: <label class="menu-item"><input type="checkbox"><span class="menu-label">…</span></label> */
 .menu-item > input[type="checkbox"] { flex: none; }
 

@@ -1,8 +1,8 @@
-/* Grin 3.24 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.25 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.24';
+Grin.version = '3.25';
 
 // ---------- scripts/utils.js ----------
 {
@@ -104,6 +104,7 @@ const ICONS = {
   message: '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/>',
   list: '<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>',
   database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+  landmark: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/>',
   ban: '<circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/>',
   'brush-cleaning': '<path d="m16 22-1-4"/><path d="M19 13.99a1 1 0 0 0 1-1V12a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v.99a1 1 0 0 0 1 1"/><path d="M5 14h14l1.973 6.767A1 1 0 0 1 20 22H4a1 1 0 0 1-.973-1.233z"/><path d="m8 22 1-4"/>',
   'circle-pause': '<circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/>',
@@ -319,6 +320,29 @@ function closeMenu(el, { remove = false } = {}) {
   setTimeout(done, 140);
 }
 Object.assign(Grin, { reducedMotion, flash, enter, scrollToElement, closeMenu });
+}
+
+// ---------- scripts/view.js ----------
+{
+// Grin: screen and step change with the View Transitions API.
+// swapView(update, { direction }) runs update() (the function that redraws the screen or the step) inside a view
+// transition. The element with .view-swap (one per page) animates: the old content fades out and the new one comes in
+// from the right ('forward', the default), from the left ('back') or only fades in ('none'). The rest of the page,
+// page header included, stays in place. Durations come from the motion tokens (--dur-fast out, --dur-slow in).
+// Without the API, or with "reduce motion" on, update() runs directly and nothing moves.
+// Returns a Promise that resolves when the movement ends (at once when there is no movement).
+function swapView(update, { direction = 'forward' } = {}) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof document.startViewTransition !== 'function') {
+    return Promise.resolve().then(update).then(() => undefined);
+  }
+  const root = document.documentElement;
+  root.dataset.viewSwap = ['back', 'none'].includes(direction) ? direction : 'forward';
+  const t = document.startViewTransition(update);
+  t.ready.catch(() => {});
+  return t.finished.catch(() => {}).finally(() => { if (!document.activeViewTransition || document.activeViewTransition === t) delete root.dataset.viewSwap; });
+}
+Object.assign(Grin, { swapView });
 }
 
 // ---------- components/popover/popover.js ----------
