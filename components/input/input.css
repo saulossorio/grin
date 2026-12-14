@@ -8,9 +8,9 @@
 }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--muted-foreground); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 0; border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
-.input.sm, .select.sm { height: var(--size-control-sm); font-size: var(--text-sm); }
+.input.sm, .select.sm { height: min(var(--size-control-sm), var(--control-h)); font-size: var(--text-sm); }
 .input-group.sm .input, .search.sm .input { font-size: var(--text-sm); }
-.search.sm .input { height: var(--size-control-sm); }
+.search.sm .input { height: min(var(--size-control-sm), var(--control-h)); }
 .textarea { height: auto; min-height: 112px; padding: 10px 14px; line-height: var(--leading-body); resize: vertical; }
 .select {
   appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; text-overflow: ellipsis;
@@ -88,16 +88,21 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: 0.5; cu
 
 /* Input group: a field with a fixed prefix or suffix (R$, %, kg) and, optionally, an action inside it (search a CNPJ, copy).
    The addon is text, not part of the value. */
-/* The group has the same outer height as .input and .select (--control-h, or --size-control-sm with .sm), border
+/* The group has the same outer height as .input and .select (--control-h, or with .sm the smaller of --size-control-sm and --control-h), border
    included, so it lines up with the fields beside it. */
 .input-group {
   --inline-inset: 3px; --inline-action: calc(var(--control-h) - 2px - 2 * var(--inline-inset));
   display: flex; align-items: stretch; width: 100%; min-width: 0; height: var(--control-h);
   border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--field); box-shadow: var(--shadow-xs); transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
-.input-group.sm { --inline-action: calc(var(--size-control-sm) - 2px - 2 * var(--inline-inset)); height: var(--size-control-sm); }
+.input-group.sm { --inline-action: calc(min(var(--size-control-sm), var(--control-h)) - 2px - 2 * var(--inline-inset)); height: min(var(--size-control-sm), var(--control-h)); }
 .input-group:hover { border-color: var(--muted-foreground); }
 .input-group:focus-within { border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
+/* Focus on the action inside the field: only the button shows the focus outline, 1 px away from it, inside the 3 px gap
+   (the gap keeps the outline visible on a primary button); the group keeps its normal border, so the two rings do not stack. */
+.input-group:has(> .btn:focus-visible) { box-shadow: var(--shadow-xs); }
+.input-group:has(> .btn:focus-visible):not(:has([aria-invalid="true"])) { border-color: var(--input); }
+.input-group > .btn.btn:focus-visible { outline-offset: 1px; }
 .input-group:has([aria-invalid="true"]) { border-color: var(--crit-fg); }
 .input-group .input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .input-group .input:focus-visible { box-shadow: none; }

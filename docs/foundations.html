@@ -161,6 +161,15 @@
           <tr><td><code>--ease-spring</code></td><td>passa um pouco e volta</td><td>Aba, interruptor, casinha de marcar, toast.</td></tr>
         </tbody></table></div>
         <div class="demo"><div class="demo-stage"><button type="button" class="btn" id="motion-demo">Salvar linha</button><span id="motion-row" style="padding:6px 10px;border-radius:var(--radius-sm)">Ana Lima · ana.lima@nortesul.com.br</span></div></div>
+        <h3 id="motion-values">Valor que muda</h3>
+        <p>Um número recalculado, uma contagem ou um campo preenchido por uma busca muda com movimento. O texto novo aparece com opacidade em <code>--dur</code> e o fundo fica marcado com <code>--highlight</code>, que some em <code>--dur-slow</code>. Um badge ou selo que surge numa tela já aberta entra com <code>.appear</code>. Com "reduzir movimento", o valor muda na hora.</p>
+        <ul class="docs-list">
+          <li><code>updateValue(el, texto)</code> escreve o texto e anima só quando ele é diferente do que está na tela. Devolve <code>true</code> quando o texto mudou.</li>
+          <li><code>markChanged(el)</code> anima um elemento que a página já redesenhou com o valor novo. Chame só quando o valor mudou, senão o movimento se repete a cada redesenho.</li>
+          <li><code>appear(el)</code> anima a entrada de um elemento que acabou de aparecer. A classe <code>.appear</code> no HTML faz o mesmo quando o elemento é inserido.</li>
+          <li>As funções ficam em <code>scripts/animations.js</code> e em <code>Grin.updateValue</code>, <code>Grin.markChanged</code> e <code>Grin.appear</code> no <code>dist/grin.js</code>.</li>
+        </ul>
+        <div class="demo"><div class="demo-stage"><button type="button" class="btn" id="value-demo">Recalcular</button><span>Receita estimada <b class="tabular" id="value-out" style="padding:2px 4px">R$ 59,46 mi</b></span><span id="value-seal"></span></div></div>
       </section>
 
       <section class="docs-section" id="icons" aria-labelledby="t-icons">
@@ -186,13 +195,13 @@
           </tbody></table></div>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.25</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.26</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>
 <script type="module">
 import { icon, ICONS, contrast, toHex, token, paintIcons } from '../scripts/utils.js';
-import { flash } from '../scripts/animations.js';
+import { flash, updateValue, appear } from '../scripts/animations.js';
 
 const GROUPS = [
   ['Superfícies', [['background', 'Fundo do conteúdo'], ['surface', 'Cartões e painéis'], ['popover', 'Camadas flutuantes'], ['sidebar', 'Barra lateral'], ['muted', 'Fundo discreto e hover']]],
@@ -237,6 +246,14 @@ document.getElementById('space-scale').innerHTML = SPACE.map((s) => `<div class=
 document.getElementById('radius-scale').innerHTML = ['xs', 'sm', 'md', 'lg', 'xl'].map((r) => `<div class="stack" style="gap:8px;align-items:center"><div class="radius-box" style="border-radius:var(--radius-${r})"></div><code>--radius-${r} · ${token('radius-' + r)}</code></div>`).join('');
 document.getElementById('icon-grid').innerHTML = Object.keys(ICONS).map((n) => `<div class="icon-cell">${icon(n, 20)}${n}</div>`).join('');
 document.getElementById('motion-demo').addEventListener('click', () => flash(document.getElementById('motion-row')));
+const VALUES = ['R$ 59,46 mi', 'R$ 61,02 mi', 'R$ 57,88 mi'];
+let valueAt = 0;
+document.getElementById('value-demo').addEventListener('click', () => {
+  valueAt = (valueAt + 1) % VALUES.length;
+  updateValue(document.getElementById('value-out'), VALUES[valueAt]);
+  const seal = document.getElementById('value-seal');
+  if (!seal.firstChild) { seal.innerHTML = '<span class="badge info">via CVM</span>'; appear(seal.firstChild); }
+});
 
 drawSwatches();
 drawScales();

@@ -11,6 +11,32 @@ export function flash(el) {
   el.animate([{ backgroundColor: cssVar('--highlight') }, { backgroundColor: 'transparent' }], { duration: 900, easing: 'ease-out' });
 }
 
+// Value that changes. updateValue(el, text) writes the text and, when it differs from the one on the screen, plays
+// .value-changed (the new text fades in and the background marks the change). Returns true when the text changed.
+// markChanged(el) plays the same movement on an element the page has already redrawn with the new value.
+// With "reduce motion" on, the text changes at once.
+export function markChanged(el) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('value-changed'); void el.offsetWidth; el.classList.add('value-changed');
+  const done = (e) => { if (e.target !== el || e.animationName !== 'grin-value-mark') return; el.classList.remove('value-changed'); el.removeEventListener('animationend', done); };
+  el.addEventListener('animationend', done);
+}
+export function updateValue(el, text) {
+  if (!el) return false;
+  const next = String(text ?? '');
+  if (el.textContent === next) return false;
+  el.textContent = next;
+  markChanged(el);
+  return true;
+}
+// Element that appears on a screen already shown (a badge, a source seal): plays .appear once.
+export function appear(el) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('appear'); void el.offsetWidth; el.classList.add('appear');
+  const done = (e) => { if (e.target !== el) return; el.classList.remove('appear'); el.removeEventListener('animationend', done); };
+  el.addEventListener('animationend', done);
+}
+
 // Entrance of a new element (toast, item added to a list).
 export function enter(el, { y = 6 } = {}) {
   if (reducedMotion() || !el) return;

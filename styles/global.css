@@ -76,6 +76,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @keyframes grin-spin { to { transform: rotate(360deg); } }
 @keyframes grin-fade-out { to { opacity: 0; } }
 @keyframes grin-slide-in-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+/* Value that changes (a recalculated total, a count, a field filled by a search): .value-changed fades the new text in
+   (--dur) and marks its background with --highlight, which fades out (--dur-slow). updateValue() and markChanged() in
+   scripts/animations.js put and remove the class. Element that appears (a badge, a source seal): .appear scales and
+   fades in (--dur); appear() replays it on an element already on the page. */
+@keyframes grin-value-in { from { opacity: 0.2; } to { opacity: 1; } }
+@keyframes grin-value-mark { from { background-color: var(--highlight); } to { background-color: transparent; } }
+.value-changed { border-radius: var(--radius-xs); animation: grin-value-in var(--dur) var(--ease), grin-value-mark var(--dur-slow) var(--ease-in-out); }
+.appear { animation: grin-scale-in var(--dur) var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

@@ -250,6 +250,7 @@ document.addEventListener('DOMContentLoaded', render); if (document.readyState !
           <li>Resultados de uma busca aparecem com o painel abrindo e as linhas entrando em sequência, sem surgir de uma vez.</li>
           <li>Troca de tela ou de etapa dentro da mesma página: <code>swapView(update, { direction })</code>, de <code>scripts/view.js</code> (<code>Grin.swapView</code> em <code>dist/grin.js</code>). A função <code>update</code> redesenha a tela. O elemento com <code>.view-swap</code> (um só por página, o corpo da tela ou o card da etapa) sai com <code>grin-fade-out</code> em <code>--dur-fast</code> e o novo entra com <code>grin-slide-in</code> em <code>--dur-slow</code>. Com <code>direction: 'forward'</code> (padrão), entra pela direita; com <code>'back'</code>, pela esquerda; com <code>'none'</code>, só aparece com <code>grin-fade</code>. O cabeçalho não se move.</li>
           <li>Sem a API View Transitions no navegador, ou com "reduzir movimento", <code>swapView</code> só chama <code>update</code>. A ferramenta não mantém uma cópia própria dessa transição.</li>
+          <li>Valor que muda na tela (total recalculado, campo preenchido por uma busca) usa <code>Grin.updateValue</code> ou <code>Grin.markChanged</code>, e o badge que surge usa <code>Grin.appear</code>. Detalhes em Fundamentos › Movimento.</li>
           <li>Com "reduzir movimento", tudo aparece na hora.</li>
         </ul>
 <pre class="code-block"><code>// Avançar uma etapa; o card da etapa tem class="card view-swap"
@@ -324,7 +325,7 @@ Grin.swapView(() =&gt; mostrarEtapa(anterior), { direction: 'back' });</code></p
         <ul class="docs-list"><li>O texto diz o dado ou o fato e para aí. Não acrescente uma frase que explica o cálculo ("estimada pela ferramenta", "entra na conta", "só para comparação"), o que a pessoa pode fazer com o dado ("Os valores podem ser corrigidos", "à mão"), um aviso antes da ação, uma confirmação que repete o que a tela já mostra ou um lembrete de backup. O verificador de tom (<code>tools/check-tone.cjs</code>) recusa essas frases.</li><li>Códigos internos de registro, como PES-000123, não aparecem na interface: nem no cabeçalho, nem em colunas, menus ou buscas. O registro se reconhece pelo nome. O código de erro do sistema continua na mensagem de erro, para o suporte.</li></ul>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.25</span><a href="../index.html">Início</a></footer>
+      <footer class="docs-footer"><span>Grin 3.26</span><a href="../index.html">Início</a></footer>
     </main>
   </div>
 </div>

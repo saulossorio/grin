@@ -1,5 +1,15 @@
 # Mudanças
 
+## 3.26 · 14/12/2026
+- Tabela: `.table-wrap` tem `position: relative`. Conteúdo absoluto dentro das células (`.sr-only`, marcas) fica cortado pela área de rolagem e não cria mais rolagem lateral na página.
+- Barra lateral no celular: a gaveta fechada não tem sombra e fica com `visibility: hidden` depois do movimento de fechar. A faixa cinza na borda esquerda some, e a gaveta fechada sai da ordem do Tab.
+- Barra lateral ao expandir: os nomes, as contagens, os títulos de grupo e o nome do logo ficam ocultos enquanto a largura cresce e aparecem depois dela, sem reticências durante o movimento. `sidebar.js` põe `.expanding` na barra por `--dur-slow` mais `--dur`.
+- Tour: o passo sem alvo (a boas-vindas, card no centro) tem um véu na página inteira, barra lateral incluída, com a cor e o desfoque do fundo do diálogo (`.tour.centered`).
+- Tamanho `.sm`: nunca passa da altura padrão da densidade. Tem 32 px na compacta, igual ao padrão, e 40 px na confortável. Vale para `.btn.sm`, `.btn.icon.sm`, `.input.sm`, `.select.sm`, `.search.sm` e `.input-group.sm`. Os nomes das classes não mudam. Componentes › Botão atualizado.
+- Título da página (`.page-title h1`): até 1000 px usa `--text-2xl` e no celular `--text-xl`. Um título longo quebra em mais linhas e uma palavra longa é dividida; o título nunca é cortado com reticências.
+- Campo com ação (`.input-group > .btn`): com o foco no botão, só o botão mostra o contorno de foco, a 1 px dele e dentro da folga de 3 px. O grupo fica com a borda normal, sem o segundo anel.
+- Valor que muda: `updateValue(el, texto)`, `markChanged(el)` e `appear(el)` em `scripts/animations.js` (`Grin.updateValue`, `Grin.markChanged`, `Grin.appear`), com as classes `.value-changed` e `.appear`. O valor novo aparece com opacidade e o fundo marcado com `--highlight`, que some em `--dur-slow`; o badge que surge entra com `grin-scale-in`. Com "reduzir movimento", nada se move. Fundamentos › Movimento tem o exemplo.
+
 ## 3.25 · 14/12/2026
 - Campo com prefixo e sufixo (`.input-group`): o grupo tem a mesma altura de `.input` e `.select` em todas as densidades, com a borda incluída (antes tinha 2 px a mais). A ação dentro do campo (`.input-group > .btn`, `.input-group > .btn.icon`) tem a altura do campo menos 8 px (24 px na compacta, 36 px na confortável), folga de 3 px em cima, embaixo e do lado da borda e raio concêntrico com o campo. As classes `.xs` e `.sm` do botão não mudam a ação dentro do campo. `aria-busy="true"` no botão mostra um spinner no lugar do conteúdo, com o mesmo tamanho. A documentação mostra a busca de CNPJ só com ícone, o estado de busca e uma ação com texto.
 - Selo de fonte (`button.badge.source-seal`): badge clicável que abre um popover (`.popover.source-popover`) com o nome da fonte, uma linha sobre o que ela é, a lista `dl.source-facts` com os campos preenchidos e a data, e o link para o registro oficial. `button.badge` e `a.badge` ganham hover, foco e estado aberto. Ícone `landmark`.

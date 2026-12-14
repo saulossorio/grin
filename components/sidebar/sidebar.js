@@ -21,6 +21,14 @@ let menuOpen = false;
 function apply() {
   const sidebar = bar(); if (!sidebar) return;
   const collapsed = wanted() && !phone();
+  // collapsed → expanded: names stay hidden while the width grows (.expanding in sidebar.css)
+  if (!collapsed && sidebar.classList.contains('collapsed') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ms = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)) || 0;
+    sidebar.classList.add('expanding');
+    clearTimeout(sidebar._grinExpand);
+    sidebar._grinExpand = setTimeout(() => sidebar.classList.remove('expanding'), ms('--dur-slow') + ms('--dur') + 40);
+  }
+  if (collapsed) sidebar.classList.remove('expanding');
   sidebar.classList.toggle('collapsed', collapsed);
   sidebar.classList.toggle('open', menuOpen);
   sidebar.closest('.app')?.classList.toggle('sidebar-collapsed', collapsed);

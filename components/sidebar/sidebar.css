@@ -53,7 +53,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 .sidebar.collapsed { width: var(--size-sidebar-collapsed); padding: 20px 12px; }
 .sidebar.collapsed .label, .sidebar.collapsed .nav-count, .sidebar.collapsed .app-logo > :not(.app-logo-mark), .sidebar.collapsed .account > div, .sidebar.collapsed .search, .sidebar.collapsed .sidebar-search-label { display: none; }
 .sidebar.collapsed .nav-heading { height: 1px; margin: 12px 8px; padding: 0; overflow: hidden; background: var(--border); color: transparent; }
+/* Expanding: the width grows for --dur-slow. Names and counts stay hidden while it grows and fade in once it settles
+   (.expanding, set by sidebar.js), so no name shows cut with an ellipsis during the movement. */
 .sidebar .label, .sidebar .nav-count { animation: grin-fade var(--dur-slow) var(--ease); }
+.sidebar.expanding .label, .sidebar.expanding .nav-count, .sidebar.expanding .nav-heading, .sidebar.expanding .app-logo > :not(.app-logo-mark), .sidebar.expanding .account > div { text-overflow: clip; animation: grin-fade var(--dur) var(--ease) var(--dur-slow) both; }
 .sidebar-search-icon { display: none; }
 .sidebar.collapsed .sidebar-search-icon { display: flex; }
 /* Toggle: a small round button on the sidebar edge */
@@ -86,7 +89,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 .page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .page-title-row > :first-child { flex: 1 1 320px; min-width: 0; }
 .page-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.page-title h1 { font-size: var(--text-3xl); }
+/* A long title wraps onto more lines, never cut with an ellipsis; a long word breaks. Up to 1000 px the size steps
+   down to --text-2xl, and on phones to --text-xl. */
+.page-title h1 { font-size: var(--text-3xl); overflow-wrap: break-word; text-wrap: balance; min-width: 0; max-width: 100%; }
+@media (max-width: 1000px) { .page-title h1 { font-size: var(--text-2xl); } }
 .page-description { margin-top: 6px; color: var(--muted-foreground); font-size: var(--text-lg); }
 /* Page meta: one line of facts under the title (file name, row count, problems, save state), separated by a middle dot.
    It has a fixed height, so the title and the actions do not move when the facts change. */
@@ -119,7 +125,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
   .sidebar-toggle, [data-sidebar-toggle] { display: none !important; }
   .app { flex-direction: column; }
   .app > .sidebar:not([data-docs-nav]) { position: fixed; inset: 0 auto 0 0; z-index: 60; width: min(300px, 86vw); height: 100vh; padding: 20px 16px; border-right: 1px solid var(--border); box-shadow: var(--shadow-lg); transform: translateX(-102%); transition: transform var(--dur-slow) var(--ease); }
-  .app > .sidebar.open { transform: none; }
+  /* Closed, the drawer has no shadow and is hidden: no grey band at the left edge and out of the Tab order.
+     visibility waits for the end of the closing movement. */
+  .app > .sidebar:not([data-docs-nav]):not(.open) { box-shadow: none; visibility: hidden; transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow), box-shadow 0s linear var(--dur-slow); }
+  .app > .sidebar.open { transform: none; visibility: visible; }
   .sidebar-menu-button { position: fixed; top: 12px; left: 12px; z-index: 50; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--foreground); box-shadow: var(--shadow-sm); }
   .sidebar-menu-button svg { width: 20px; height: 20px; }
   .app:has(.sidebar-menu-button) .app-main { padding-top: 52px; }

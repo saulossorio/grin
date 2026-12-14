@@ -2,7 +2,8 @@
    cell states, pagination and a floating bulk-action bar. Rows can lead with a person or company (.cell-main).
    The table is the main content of the screen: the bar above it holds one line of controls, and the filters open in a
    floating panel (.filter-panel) over the table, so the table keeps its height and width. */
-.table-wrap { max-width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-sm); }
+/* position: relative keeps absolute content inside the cells (.sr-only, markers) clipped by the scroll box, so it never widens the page */
+.table-wrap { position: relative; max-width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-sm); }
 .table-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--border); }
 /* Table bar: one line of controls (search, filters, active filter chips; display options on the right).
    Outside the card it sits right above the table, without a border; inside the card it is the first row. */

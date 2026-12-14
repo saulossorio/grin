@@ -1,8 +1,8 @@
-/* Grin 3.25 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.26 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.25';
+Grin.version = '3.26';
 
 // ---------- scripts/utils.js ----------
 {
@@ -299,6 +299,32 @@ function flash(el) {
   el.animate([{ backgroundColor: cssVar('--highlight') }, { backgroundColor: 'transparent' }], { duration: 900, easing: 'ease-out' });
 }
 
+// Value that changes. updateValue(el, text) writes the text and, when it differs from the one on the screen, plays
+// .value-changed (the new text fades in and the background marks the change). Returns true when the text changed.
+// markChanged(el) plays the same movement on an element the page has already redrawn with the new value.
+// With "reduce motion" on, the text changes at once.
+function markChanged(el) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('value-changed'); void el.offsetWidth; el.classList.add('value-changed');
+  const done = (e) => { if (e.target !== el || e.animationName !== 'grin-value-mark') return; el.classList.remove('value-changed'); el.removeEventListener('animationend', done); };
+  el.addEventListener('animationend', done);
+}
+function updateValue(el, text) {
+  if (!el) return false;
+  const next = String(text ?? '');
+  if (el.textContent === next) return false;
+  el.textContent = next;
+  markChanged(el);
+  return true;
+}
+// Element that appears on a screen already shown (a badge, a source seal): plays .appear once.
+function appear(el) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('appear'); void el.offsetWidth; el.classList.add('appear');
+  const done = (e) => { if (e.target !== el) return; el.classList.remove('appear'); el.removeEventListener('animationend', done); };
+  el.addEventListener('animationend', done);
+}
+
 // Entrance of a new element (toast, item added to a list).
 function enter(el, { y = 6 } = {}) {
   if (reducedMotion() || !el) return;
@@ -319,7 +345,7 @@ function closeMenu(el, { remove = false } = {}) {
   el.classList.add('closing');
   setTimeout(done, 140);
 }
-Object.assign(Grin, { reducedMotion, flash, enter, scrollToElement, closeMenu });
+Object.assign(Grin, { reducedMotion, flash, markChanged, updateValue, appear, enter, scrollToElement, closeMenu });
 }
 
 // ---------- scripts/view.js ----------
@@ -524,6 +550,14 @@ let menuOpen = false;
 function apply() {
   const sidebar = bar(); if (!sidebar) return;
   const collapsed = wanted() && !phone();
+  // collapsed → expanded: names stay hidden while the width grows (.expanding in sidebar.css)
+  if (!collapsed && sidebar.classList.contains('collapsed') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ms = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)) || 0;
+    sidebar.classList.add('expanding');
+    clearTimeout(sidebar._grinExpand);
+    sidebar._grinExpand = setTimeout(() => sidebar.classList.remove('expanding'), ms('--dur-slow') + ms('--dur') + 40);
+  }
+  if (collapsed) sidebar.classList.remove('expanding');
   sidebar.classList.toggle('collapsed', collapsed);
   sidebar.classList.toggle('open', menuOpen);
   sidebar.closest('.app')?.classList.toggle('sidebar-collapsed', collapsed);
@@ -1140,7 +1174,7 @@ function startTour(steps, { onEnd } = {}) {
     if (r && covered(T.el, r)) r = null;
     const f = r ? { x: r.left - pad, y: r.top - pad, w: r.width + 2 * pad, h: r.height + 2 * pad } : { x: vw / 2, y: vh / 2, w: 0, h: 0 };
     if (r) { const x2 = Math.min(vw - 4, f.x + f.w), y2 = Math.min(vh - 4, f.y + f.h); f.x = Math.max(4, f.x); f.y = Math.max(4, f.y); f.w = Math.max(0, x2 - f.x); f.h = Math.max(0, y2 - f.y); }
-    spot.classList.toggle('none', !r);
+    spot.classList.toggle('none', !r); root.classList.toggle('centered', !r);
     Object.assign(spot.style, { left: `${f.x}px`, top: `${f.y}px`, width: `${f.w}px`, height: `${f.h}px` });
     // four strips around the cut-out hold the clicks; the cut-out itself lets clicks through only while the step waits for an action
     const px = (k, x, y, w, h) => Object.assign($(`[data-side="${k}"]`).style, { left: `${x}px`, top: `${y}px`, width: `${Math.max(0, w)}px`, height: `${Math.max(0, h)}px` });

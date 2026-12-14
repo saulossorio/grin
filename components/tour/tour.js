@@ -83,7 +83,7 @@ export function startTour(steps, { onEnd } = {}) {
     if (r && covered(T.el, r)) r = null;
     const f = r ? { x: r.left - pad, y: r.top - pad, w: r.width + 2 * pad, h: r.height + 2 * pad } : { x: vw / 2, y: vh / 2, w: 0, h: 0 };
     if (r) { const x2 = Math.min(vw - 4, f.x + f.w), y2 = Math.min(vh - 4, f.y + f.h); f.x = Math.max(4, f.x); f.y = Math.max(4, f.y); f.w = Math.max(0, x2 - f.x); f.h = Math.max(0, y2 - f.y); }
-    spot.classList.toggle('none', !r);
+    spot.classList.toggle('none', !r); root.classList.toggle('centered', !r);
     Object.assign(spot.style, { left: `${f.x}px`, top: `${f.y}px`, width: `${f.w}px`, height: `${f.h}px` });
     // four strips around the cut-out hold the clicks; the cut-out itself lets clicks through only while the step waits for an action
     const px = (k, x, y, w, h) => Object.assign($(`[data-side="${k}"]`).style, { left: `${x}px`, top: `${y}px`, width: `${Math.max(0, w)}px`, height: `${Math.max(0, h)}px` });

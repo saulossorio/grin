@@ -1,4 +1,4 @@
-/* Grin 3.25 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
+/* Grin 3.26 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -763,6 +763,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @keyframes grin-spin { to { transform: rotate(360deg); } }
 @keyframes grin-fade-out { to { opacity: 0; } }
 @keyframes grin-slide-in-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+/* Value that changes (a recalculated total, a count, a field filled by a search): .value-changed fades the new text in
+   (--dur) and marks its background with --highlight, which fades out (--dur-slow). updateValue() and markChanged() in
+   scripts/animations.js put and remove the class. Element that appears (a badge, a source seal): .appear scales and
+   fades in (--dur); appear() replays it on an element already on the page. */
+@keyframes grin-value-in { from { opacity: 0.2; } to { opacity: 1; } }
+@keyframes grin-value-mark { from { background-color: var(--highlight); } to { background-color: transparent; } }
+.value-changed { border-radius: var(--radius-xs); animation: grin-value-in var(--dur) var(--ease), grin-value-mark var(--dur-slow) var(--ease-in-out); }
+.appear { animation: grin-scale-in var(--dur) var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -830,8 +838,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .btn.dashed { border-style: dashed; box-shadow: none; }
 .btn.xs { height: var(--size-control-xs); padding: 0 10px; gap: 6px; border-radius: var(--radius-sm); font-size: var(--text-sm); }
 .btn.xs svg { width: 16px; height: 16px; }
-.btn.sm { height: var(--size-control-sm); padding: 0 14px; font-size: var(--text-sm); }
-.btn.icon.sm { width: var(--size-control-sm); padding: 0; }
+/* .sm is never taller than the default of the density: 40 px in the comfortable density and 32 px (the default) in the
+   compact one. The name stays because tools already use it. */
+.btn.sm { height: min(var(--size-control-sm), var(--control-h)); padding: 0 14px; font-size: var(--text-sm); }
+.btn.icon.sm { width: min(var(--size-control-sm), var(--control-h)); padding: 0; }
 .btn.lg { height: calc(var(--control-h) + 4px); padding: 0 20px; font-size: var(--text-base); }
 .btn.icon { width: var(--control-h); padding: 0; }
 .btn.icon.xs { width: var(--size-control-xs); }
@@ -879,9 +889,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--muted-foreground); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 0; border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
-.input.sm, .select.sm { height: var(--size-control-sm); font-size: var(--text-sm); }
+.input.sm, .select.sm { height: min(var(--size-control-sm), var(--control-h)); font-size: var(--text-sm); }
 .input-group.sm .input, .search.sm .input { font-size: var(--text-sm); }
-.search.sm .input { height: var(--size-control-sm); }
+.search.sm .input { height: min(var(--size-control-sm), var(--control-h)); }
 .textarea { height: auto; min-height: 112px; padding: 10px 14px; line-height: var(--leading-body); resize: vertical; }
 .select {
   appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; text-overflow: ellipsis;
@@ -959,16 +969,21 @@ input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: 0.5; cu
 
 /* Input group: a field with a fixed prefix or suffix (R$, %, kg) and, optionally, an action inside it (search a CNPJ, copy).
    The addon is text, not part of the value. */
-/* The group has the same outer height as .input and .select (--control-h, or --size-control-sm with .sm), border
+/* The group has the same outer height as .input and .select (--control-h, or with .sm the smaller of --size-control-sm and --control-h), border
    included, so it lines up with the fields beside it. */
 .input-group {
   --inline-inset: 3px; --inline-action: calc(var(--control-h) - 2px - 2 * var(--inline-inset));
   display: flex; align-items: stretch; width: 100%; min-width: 0; height: var(--control-h);
   border: 1px solid var(--input); border-radius: var(--radius-md); background: var(--field); box-shadow: var(--shadow-xs); transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
-.input-group.sm { --inline-action: calc(var(--size-control-sm) - 2px - 2 * var(--inline-inset)); height: var(--size-control-sm); }
+.input-group.sm { --inline-action: calc(min(var(--size-control-sm), var(--control-h)) - 2px - 2 * var(--inline-inset)); height: min(var(--size-control-sm), var(--control-h)); }
 .input-group:hover { border-color: var(--muted-foreground); }
 .input-group:focus-within { border-color: var(--ring); box-shadow: 0 0 0 4px var(--highlight); }
+/* Focus on the action inside the field: only the button shows the focus outline, 1 px away from it, inside the 3 px gap
+   (the gap keeps the outline visible on a primary button); the group keeps its normal border, so the two rings do not stack. */
+.input-group:has(> .btn:focus-visible) { box-shadow: var(--shadow-xs); }
+.input-group:has(> .btn:focus-visible):not(:has([aria-invalid="true"])) { border-color: var(--input); }
+.input-group > .btn.btn:focus-visible { outline-offset: 1px; }
 .input-group:has([aria-invalid="true"]) { border-color: var(--crit-fg); }
 .input-group .input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .input-group .input:focus-visible { box-shadow: none; }
@@ -1230,7 +1245,8 @@ a.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
    cell states, pagination and a floating bulk-action bar. Rows can lead with a person or company (.cell-main).
    The table is the main content of the screen: the bar above it holds one line of controls, and the filters open in a
    floating panel (.filter-panel) over the table, so the table keeps its height and width. */
-.table-wrap { max-width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-sm); }
+/* position: relative keeps absolute content inside the cells (.sr-only, markers) clipped by the scroll box, so it never widens the page */
+.table-wrap { position: relative; max-width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-sm); }
 .table-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--border); }
 /* Table bar: one line of controls (search, filters, active filter chips; display options on the right).
    Outside the card it sits right above the table, without a border; inside the card it is the first row. */
@@ -1698,7 +1714,11 @@ a.tab { text-decoration: none; }
 /* strips around the cut-out hold the clicks; the cut-out lets them through while the step waits for an action */
 .tour-block { position: fixed; pointer-events: auto; }
 .tour-spot { position: fixed; pointer-events: none; border-radius: var(--radius-md); box-shadow: 0 0 0 3px var(--primary), 0 0 0 200vmax var(--overlay); transition: top var(--dur-slow) var(--ease), left var(--dur-slow) var(--ease), width var(--dur-slow) var(--ease), height var(--dur-slow) var(--ease); }
-.tour-spot.none { box-shadow: 0 0 0 200vmax var(--overlay); }
+/* Step without a target (the welcome, a card in the center): a full veil, the same as behind a dialog, over the whole
+   page, sidebar included. */
+.tour::before { content: ''; position: fixed; inset: 0; background: var(--overlay); backdrop-filter: blur(2px); opacity: 0; transition: opacity var(--dur) var(--ease); }
+.tour.centered::before { opacity: 1; }
+.tour-spot.none { box-shadow: none; }
 .tour-spot.pulse { animation: tour-pulse 1.6s var(--ease-in-out) infinite; }
 @keyframes tour-pulse { 0%, 100% { box-shadow: 0 0 0 3px var(--primary), 0 0 0 200vmax var(--overlay); } 50% { box-shadow: 0 0 0 7px var(--highlight), 0 0 0 200vmax var(--overlay); } }
 .tour-card { position: fixed; display: flex; flex-direction: column; gap: 10px; width: min(360px, calc(100vw - 32px)); padding: 18px 20px 16px; border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-lg); pointer-events: auto; transition: top var(--dur-slow) var(--ease), left var(--dur-slow) var(--ease), opacity var(--dur-fast), transform var(--dur-fast) var(--ease); }
@@ -1940,7 +1960,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 .sidebar.collapsed { width: var(--size-sidebar-collapsed); padding: 20px 12px; }
 .sidebar.collapsed .label, .sidebar.collapsed .nav-count, .sidebar.collapsed .app-logo > :not(.app-logo-mark), .sidebar.collapsed .account > div, .sidebar.collapsed .search, .sidebar.collapsed .sidebar-search-label { display: none; }
 .sidebar.collapsed .nav-heading { height: 1px; margin: 12px 8px; padding: 0; overflow: hidden; background: var(--border); color: transparent; }
+/* Expanding: the width grows for --dur-slow. Names and counts stay hidden while it grows and fade in once it settles
+   (.expanding, set by sidebar.js), so no name shows cut with an ellipsis during the movement. */
 .sidebar .label, .sidebar .nav-count { animation: grin-fade var(--dur-slow) var(--ease); }
+.sidebar.expanding .label, .sidebar.expanding .nav-count, .sidebar.expanding .nav-heading, .sidebar.expanding .app-logo > :not(.app-logo-mark), .sidebar.expanding .account > div { text-overflow: clip; animation: grin-fade var(--dur) var(--ease) var(--dur-slow) both; }
 .sidebar-search-icon { display: none; }
 .sidebar.collapsed .sidebar-search-icon { display: flex; }
 /* Toggle: a small round button on the sidebar edge */
@@ -1973,7 +1996,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 .page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .page-title-row > :first-child { flex: 1 1 320px; min-width: 0; }
 .page-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.page-title h1 { font-size: var(--text-3xl); }
+/* A long title wraps onto more lines, never cut with an ellipsis; a long word breaks. Up to 1000 px the size steps
+   down to --text-2xl, and on phones to --text-xl. */
+.page-title h1 { font-size: var(--text-3xl); overflow-wrap: break-word; text-wrap: balance; min-width: 0; max-width: 100%; }
+@media (max-width: 1000px) { .page-title h1 { font-size: var(--text-2xl); } }
 .page-description { margin-top: 6px; color: var(--muted-foreground); font-size: var(--text-lg); }
 /* Page meta: one line of facts under the title (file name, row count, problems, save state), separated by a middle dot.
    It has a fixed height, so the title and the actions do not move when the facts change. */
@@ -2006,7 +2032,10 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
   .sidebar-toggle, [data-sidebar-toggle] { display: none !important; }
   .app { flex-direction: column; }
   .app > .sidebar:not([data-docs-nav]) { position: fixed; inset: 0 auto 0 0; z-index: 60; width: min(300px, 86vw); height: 100vh; padding: 20px 16px; border-right: 1px solid var(--border); box-shadow: var(--shadow-lg); transform: translateX(-102%); transition: transform var(--dur-slow) var(--ease); }
-  .app > .sidebar.open { transform: none; }
+  /* Closed, the drawer has no shadow and is hidden: no grey band at the left edge and out of the Tab order.
+     visibility waits for the end of the closing movement. */
+  .app > .sidebar:not([data-docs-nav]):not(.open) { box-shadow: none; visibility: hidden; transition: transform var(--dur-slow) var(--ease), visibility 0s linear var(--dur-slow), box-shadow 0s linear var(--dur-slow); }
+  .app > .sidebar.open { transform: none; visibility: visible; }
   .sidebar-menu-button { position: fixed; top: 12px; left: 12px; z-index: 50; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--foreground); box-shadow: var(--shadow-sm); }
   .sidebar-menu-button svg { width: 20px; height: 20px; }
   .app:has(.sidebar-menu-button) .app-main { padding-top: 52px; }
@@ -2091,7 +2120,7 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 /* ---------- components/datefield/datefield.css ---------- */
 /* Grin date field: typed as dd/mm/aaaa, with a calendar under the field. Uses datefield.js. */
 .date-field { position: relative; display: flex; align-items: center; width: 100%; max-width: calc(10ch + 72px); }
-.date-field .input { padding-right: calc(var(--size-control-sm) + 12px); font-variant-numeric: tabular-nums; }
+.date-field .input { padding-right: calc(min(var(--size-control-sm), var(--control-h)) + 12px); font-variant-numeric: tabular-nums; }
 .date-field > .btn { position: absolute; right: 4px; }
 .calendar { position: absolute; z-index: 80; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; gap: 8px; width: 288px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--popover); color: var(--foreground); box-shadow: var(--shadow-lg); animation: grin-scale-in var(--dur) var(--ease); transform-origin: top left; }
 .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

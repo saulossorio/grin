@@ -68,9 +68,9 @@ document.addEventListener('click', (e) => {
 <a class="link" href="https://www.gov.br/receitafederal/" target="_blank" rel="noopener">Abrir na fonte<i data-icon="external-link"></i></a>
 <a class="link" href="#button"><i data-icon="download"></i>Baixar modelo</a>
         </div></div>
-        <p class="class-list"><code>.btn</code> + <code>primary</code> · <code>.btn-text</code> (texto que some no celular nas linhas de filtros) · <code>aria-pressed="true"</code> (botão de alternar) · <code>sm</code> (40 px) · <code>danger</code> · <code>ghost</code> · <code>dashed</code> · <code>xs</code> (32 px) · <code>lg</code> · <code>icon</code> · <code>.btn-group</code> · <code>.link</code> (com ícone: o ícone tem o tamanho do texto e a cor do link; depois do texto em link externo, antes do texto nos outros casos) · <code>.spinner</code></p>
+        <p class="class-list"><code>.btn</code> + <code>primary</code> · <code>.btn-text</code> (texto que some no celular nas linhas de filtros) · <code>aria-pressed="true"</code> (botão de alternar) · <code>sm</code> (32 px na compacta, 40 px na confortável) · <code>danger</code> · <code>ghost</code> · <code>dashed</code> · <code>xs</code> (32 px) · <code>lg</code> · <code>icon</code> · <code>.btn-group</code> · <code>.link</code> (com ícone: o ícone tem o tamanho do texto e a cor do link; depois do texto em link externo, antes do texto nos outros casos) · <code>.spinner</code></p>
         <h3 id="sizes">Tamanhos dos controles</h3>
-        <p>O tamanho padrão segue a densidade. Os tamanhos <code>.xs</code> e <code>.sm</code> têm altura fixa e não mudam com a densidade. Os nomes ficam como estão, porque as ferramentas já os usam; a altura de cada um está na tabela.</p>
+        <p>O tamanho padrão segue a densidade. <code>.xs</code> tem altura fixa. <code>.sm</code> nunca passa da altura padrão da densidade, por isso tem 32 px na compacta, igual ao padrão, e 40 px na confortável. Os nomes ficam como estão, porque as ferramentas já os usam; a altura de cada um está na tabela.</p>
         <div class="table-wrap"><table class="table docs-table">
           <thead><tr><th scope="col">Classe</th><th scope="col">Compacta (padrão)</th><th scope="col">Confortável</th><th scope="col">Onde vale</th></tr></thead>
           <tbody>
@@ -78,7 +78,7 @@ document.addEventListener('click', (e) => {
             <tr><td><code>.segmented.sm</code></td><td>28 px</td><td>40 px</td><td>Controle segmentado dentro de um formulário ou card. Altura padrão menos 4 px.</td></tr>
             <tr><td><code>.xs</code></td><td>32 px</td><td>32 px</td><td><code>.btn</code>. É a altura padrão da densidade compacta e o controle menor que o padrão na confortável.</td></tr>
             <tr><td>padrão</td><td>32 px</td><td>44 px</td><td><code>.btn</code>, <code>.input</code>, <code>.select</code>, <code>.input-group</code>, <code>.segmented</code>.</td></tr>
-            <tr><td><code>.sm</code></td><td>40 px</td><td>40 px</td><td><code>.btn</code>, <code>.input</code>, <code>.select</code>, <code>.search</code>, <code>.input-group</code>.</td></tr>
+            <tr><td><code>.sm</code></td><td>32 px</td><td>40 px</td><td><code>.btn</code>, <code>.input</code>, <code>.select</code>, <code>.search</code>, <code>.input-group</code>. A menor entre 40 px e a altura padrão.</td></tr>
             <tr><td><code>.lg</code></td><td>36 px</td><td>48 px</td><td><code>.btn</code>. Altura padrão mais 4 px.</td></tr>
           </tbody></table></div>
       </section>
@@ -110,10 +110,10 @@ document.addEventListener('click', (e) => {
 <div class="field-row"><label class="field-label" for="ex-row">Telefone</label><input class="input" id="ex-row" value="(11) 98765-4321"></div>
 <div class="field-grid">
   <div class="field"><label class="field-label" for="ex-missing">Número de funcionários</label><input class="input" id="ex-missing" data-state="missing" placeholder="Sem dado"><span class="field-message warn"><i data-icon="alert-triangle"></i>Dado que falta. O cálculo usa a média do setor até ele ser preenchido.</span></div>
-  <div class="field"><label class="field-label" for="ex-sm">Campo e botão de 40 px</label><div class="row"><input class="input sm" id="ex-sm" value="Norte Sul" style="flex:1"><button type="button" class="btn sm">Buscar</button></div></div>
+  <div class="field"><label class="field-label" for="ex-sm">Campo e botão pequenos</label><div class="row"><input class="input sm" id="ex-sm" value="Norte Sul" style="flex:1"><button type="button" class="btn sm">Buscar</button></div></div>
 </div>
         </div></div>
-        <p class="class-list"><code>.field</code> · <code>data-state="missing"</code> (dado que falta, diferente de erro) · <code>.input.sm</code>, <code>.select.sm</code>, <code>.search.sm</code> (40 px) · <code>.field-label</code> · <code>.required</code> · <code>.field-hint</code> · <code>.field-message</code> (<code>.warn</code>, <code>.info</code>) · <code>.field-grid</code> · <code>.field-row</code> · <code>.input</code> · <code>.select</code> · <code>.textarea</code> · <code>.search</code></p>
+        <p class="class-list"><code>.field</code> · <code>data-state="missing"</code> (dado que falta, diferente de erro) · <code>.input.sm</code>, <code>.select.sm</code>, <code>.search.sm</code> (32 px na compacta, 40 px na confortável) · <code>.field-label</code> · <code>.required</code> · <code>.field-hint</code> · <code>.field-message</code> (<code>.warn</code>, <code>.info</code>) · <code>.field-grid</code> · <code>.field-row</code> · <code>.input</code> · <code>.select</code> · <code>.textarea</code> · <code>.search</code></p>
       </section>
 
       <section class="docs-section" id="choice" aria-labelledby="t-choice">
@@ -899,7 +899,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.25</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.26</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>
