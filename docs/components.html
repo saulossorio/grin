@@ -24,6 +24,7 @@
 <script type="module" src="../components/combobox/combobox.js"></script>
 <script type="module" src="../components/dropzone/dropzone.js"></script>
 <script type="module" src="../components/table/table.js"></script>
+<script type="module" src="../components/table/cells.js"></script>
 <script type="module" src="../components/datefield/datefield.js"></script>
 <script type="module" src="../components/mask/mask.js"></script>
 <script type="module" src="../components/filter/filter.js"></script>
@@ -357,6 +358,30 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </div></div>
         <p>Um clique no cabeçalho ordena pela coluna e alterna a direção. Shift+clique acrescenta a coluna como critério seguinte, alterna a direção e, no terceiro clique, tira a coluna da ordenação. Com dois critérios ou mais, cada cabeçalho mostra a posição do critério. A alça <code>.col-resize</code> muda a largura ao arrastar ou, com foco, pelas setas ← e →; o clique duplo volta à largura inicial. Enquanto os dados carregam, <code>tr.skeleton</code> mantém a altura das linhas. O trecho buscado aparece em <code>&lt;mark&gt;</code>.</p>
         <p class="class-list"><code>table.table[data-sortable]</code> (<code>data-sort="local"</code>: o script ordena as linhas pelo texto das células) · <code>table.table[data-resizable]</code> (o script cuida das alças <code>.col-resize</code>; sem o atributo, a página cuida delas) · <code>th[data-key]</code> com <code>button</code> · <code>.sort-order</code> · <code>.col-resize</code> · <code>tr.skeleton</code> com <code>.skeleton</code> · <code>mark</code> · eventos <code>grin:sort</code> (<code>detail</code> com a lista de <code>{ key, dir }</code>) e <code>grin:resize</code> (<code>{ key, width }</code>) · <code>setupTables()</code> para tabelas criadas depois · <code>components/table/table.js</code></p>
+        <h3>Células marcadas</h3>
+        <div class="demo" data-code><div class="demo-stage column">
+<section class="table-wrap" aria-label="Pedidos por cliente">
+  <table class="table" data-cells="docs-pedidos" data-sortable data-sort="local">
+    <thead><tr><th scope="col" data-key="cliente"><span class="th-label">Cliente</span><button type="button" class="th-sort" aria-label="Ordenar por Cliente"><i data-icon="arrow-up-down"></i></button></th><th scope="col" data-key="cidade"><span class="th-label">Cidade</span><button type="button" class="th-sort" aria-label="Ordenar por Cidade"><i data-icon="arrow-up-down"></i></button></th><th scope="col" data-key="pedidos" class="numeric"><span class="th-label">Pedidos</span><button type="button" class="th-sort" aria-label="Ordenar por Pedidos"><i data-icon="arrow-up-down"></i></button></th><th scope="col" data-key="valor" class="numeric"><span class="th-label">Valor</span><button type="button" class="th-sort" aria-label="Ordenar por Valor"><i data-icon="arrow-up-down"></i></button></th></tr></thead>
+    <tbody>
+      <tr><td>Agenda</td><td>Campinas</td><td class="numeric">12</td><td class="numeric" data-value="48200">R$ 48,2 mil</td></tr>
+      <tr><td>Norte Sul</td><td>Recife</td><td class="numeric">4</td><td class="numeric" data-value="9800">R$ 9,8 mil</td></tr>
+      <tr><td>Prumo</td><td>Campinas</td><td class="numeric">9</td><td class="numeric" data-value="31500">R$ 31,5 mil</td></tr>
+    </tbody>
+  </table>
+  <div class="pagination"><span>3 pedidos</span><span class="table-status" data-cells-status></span></div>
+</section>
+        </div></div>
+        <p>Com <code>data-cells</code>, as células da tabela se marcam como numa planilha. Um clique marca uma célula. Arrastar ou Shift+clique marca um retângulo. O clique no nome da coluna, fora dos botões, marca a coluna inteira. Com uma célula marcada e o foco fora de um campo, as setas movem a marca, Shift e as setas aumentam o retângulo, Shift+Espaço marca as linhas, Ctrl+Espaço marca as colunas, Ctrl+A marca tudo e Esc limpa. Ctrl+C (⌘C no Mac) copia o retângulo como texto separado por tabulação, que o Excel e o Google Planilhas colam célula por célula. Com colunas inteiras marcadas, a cópia leva a linha dos títulos. Depois da cópia, a borda fica tracejada e um aviso diz quantas células foram copiadas.</p>
+        <p>As células marcadas têm o fundo na cor de destaque e uma linha de 2 px em volta do retângulo. O elemento <code>[data-cells-status]</code> no pé da tabela mostra o número de células e o tamanho do retângulo, ou, com uma coluna numérica marcada, a quantidade de valores, a soma e a média.</p>
+        <p class="class-list"><code>table.table[data-cells="nome"]</code> (o nome mantém a seleção quando a página redesenha a tabela) · <code>th[data-key]</code> (só as colunas com <code>data-key</code> entram na seleção) · <code>.th-label</code> e <code>button.th-sort</code> (nome e botão de ordenar separados, para que o clique no nome marque a coluna) · <code>td[data-value]</code> (valor copiado no lugar do texto) · <code>tr[data-row]</code> e <code>table[data-rows]</code> (posição da linha e total de linhas, em tabelas com páginas) · <code>[data-cells-status]</code> com <code>.table-status</code> · <code>.cell-selected</code> · <code>.cell-copied</code> · eventos <code>grin:cellselect</code>, <code>grin:cellcopy</code> (<code>detail.text</code> pode ser trocado pela página) e <code>grin:cellrow</code> · <code>selectCells()</code>, <code>clearCells()</code> e <code>setupCells()</code> · <code>components/table/cells.js</code></p>
+        <ul class="docs-list">
+          <li>Use <code>data-cells</code> em tabelas de dados que as pessoas copiam para uma planilha. Não use em listas de navegação, em que o clique na linha abre o registro. Nessas tabelas, o registro abre pelo nome (um link ou botão na célula), pelo clique duplo ou por Enter.</li>
+          <li>Em tabelas com páginas, a seleção de uma coluna cobre todas as linhas filtradas. Ponha a posição de cada linha em <code>tr[data-row]</code> e o total em <code>table[data-rows]</code>. No evento <code>grin:cellcopy</code>, a página troca <code>detail.text</code> pelo texto de todas as linhas do retângulo. No evento <code>grin:cellrow</code>, a página mostra a página da linha pedida.</li>
+          <li>O valor copiado é o número sem formato. Ponha o número em <code>td[data-value]</code> quando a célula mostra moeda, unidade ou abreviação. Campos dentro da célula copiam o valor do campo.</li>
+          <li>Para mostrar o pé com valores da página (moeda, linhas fora da página), chame <code>preventDefault()</code> em <code>grin:cellselect</code> e escreva o texto. <code>detail</code> traz o retângulo (<code>r0</code>, <code>r1</code>, <code>c0</code>, <code>c1</code>), as chaves das colunas, <code>column</code> e o número de células.</li>
+          <li>Depois de redesenhar a tabela, chame <code>setupTables()</code> e <code>setupCells()</code>.</li>
+        </ul>
         <ul class="docs-list">
           <li>A tabela é o conteúdo principal da tela. Acima dela fica uma barra de uma linha (<code>.table-toolbar</code>) com a busca, o botão Filtros e os filtros ativos como chips; as ações da tabela (correção automática, colunas) ficam à direita, depois de <code>.spacer</code>. A densidade e a altura da linha não entram na barra: ficam só no painel Aparência. O botão Filtros vem logo depois da busca, com o ícone <code>filter</code>; o ícone <code>plus</code> é para criar, não para filtrar. As ações à direita mostram só o ícone, com <code>aria-label</code> e <code>data-tooltip</code>. A barra não tem chips fixos de escopo, como "Status: Ativo", nem atalhos como "Incluir inativos": a lista mostra todas as linhas, e o status se filtra pelo botão Filtros como qualquer outro campo. Fora do cartão, a barra não tem borda; dentro de <code>.table-wrap</code>, é a primeira linha do cartão.</li>
           <li>O botão Filtros abre o painel <code>.popover.filter-panel</code> por cima da tabela, sem diminuir a largura nem a altura dela. Cada grupo é um <code>fieldset.filter-group</code> com <code>legend</code>, e cada opção é um <code>label.filter-option</code> com a casinha, o nome e o número de linhas (<code>.filter-count</code>). Os filtros marcados aparecem também como chips na barra. O painel fecha com Esc ou com um clique fora. Com <code>data-draggable</code>, o painel se move pelo título (<code>.popover-title</code>), para mostrar o que está embaixo sem fechar; depois de movido, dispara o evento <code>grin:moved</code> com a posição. A altura máxima do painel cabe na janela, e o conteúdo rola dentro dele. Um grupo de nível de problema leva o ícone e o tom do nível na <code>legend</code> (<code>legend.crit</code>, <code>legend.warn</code>, <code>legend.info</code>).</li>
@@ -894,7 +919,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.28</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.29</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>

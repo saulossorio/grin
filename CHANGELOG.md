@@ -1,5 +1,9 @@
 # Mudanças
 
+## 3.29 · 18/12/2026
+- Tabela: células marcadas como numa planilha (`table.table[data-cells]`, `components/table/cells.js`). Um clique marca uma célula, arrastar ou Shift+clique marca um retângulo e o clique no nome da coluna marca a coluna inteira. Teclado com setas, Shift e setas, Shift+Espaço, Ctrl+Espaço, Ctrl+A e Esc. Ctrl+C copia o retângulo como texto separado por tabulação, com os números de `td[data-value]`, e mostra um aviso. As células marcadas usam `.cell-selected` e, depois da cópia, `.cell-copied`. O pé da tabela (`[data-cells-status]`, `.table-status`) mostra o número de células ou, numa coluna numérica, a soma e a média. Eventos `grin:cellselect`, `grin:cellcopy` e `grin:cellrow` e funções `selectCells()`, `clearCells()` e `setupCells()` para tabelas com páginas e tabelas redesenhadas pela página.
+- Cabeçalho com nome e botão de ordenar separados (`.th-label` e `button.th-sort`, só o ícone), para tabelas em que o clique no nome marca a coluna.
+
 ## 3.28 · 18/12/2026
 - Índice à esquerda (`.with-toc.toc-start`): até 1000 px volta a ser uma coluna só, com o índice como linha de links no topo. Na 3.27, no celular, o índice ocupava uma coluna e espremia o texto.
 

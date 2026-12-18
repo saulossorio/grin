@@ -35,7 +35,7 @@ const MODULES = [
   'components/popover/popover.js', 'components/slider/slider.js', 'components/sidebar/sidebar.js',
   'components/dialog/dialog.js', 'components/tabs/tabs.js', 'components/toast/toast.js', 'scripts/cache.js', 'components/accordion/accordion.js',
   'components/appearance/appearance.js', 'components/combobox/combobox.js', 'components/dropzone/dropzone.js', 'components/glossary/glossary.js',
-  'components/toc/toc.js', 'components/tour/tour.js', 'components/table/table.js', 'components/datefield/datefield.js', 'components/mask/mask.js', 'components/filter/filter.js',
+  'components/toc/toc.js', 'components/tour/tour.js', 'components/table/table.js', 'components/table/cells.js', 'components/datefield/datefield.js', 'components/mask/mask.js', 'components/filter/filter.js',
 ];
 const blocks = MODULES.map((p) => {
   const exported = [];
