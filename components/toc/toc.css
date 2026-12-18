@@ -2,7 +2,7 @@
    while the page scrolls and marks the section being read (toc.js). Below 1000 px it becomes a row of links on top. */
 .with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; align-items: start; }
 /* Índice à esquerda (.toc-start), como na página de Ajuda: o .toc vem antes do texto no HTML */
-.with-toc.toc-start { grid-template-columns: 220px minmax(0, 1fr); }
+@media (min-width: 1001px) { .with-toc.toc-start { grid-template-columns: 220px minmax(0, 1fr); } } /* abaixo disso, o índice vira a linha de links no topo */
 .toc { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 48px); overflow: auto; font-size: var(--text-sm); }
 .toc-title { margin-bottom: 6px; padding-left: 14px; font-weight: var(--weight-semibold); color: var(--foreground); }
 .toc a { display: block; padding: 6px 12px; border-left: 2px solid var(--border); color: var(--muted-foreground); text-decoration: none; transition: color var(--dur-fast), border-color var(--dur) var(--ease); }

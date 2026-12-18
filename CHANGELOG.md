@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.28 · 18/12/2026
+- Índice à esquerda (`.with-toc.toc-start`): até 1000 px volta a ser uma coluna só, com o índice como linha de links no topo. Na 3.27, no celular, o índice ocupava uma coluna e espremia o texto.
+
 ## 3.27 · 18/12/2026
 - Ajuda: deixa de ser um painel (`.popover.help-menu`) e vira uma página da ferramenta. O item Ajuda (`a.nav-item.small`, ícone `help-circle`) é o último do rodapé da barra lateral, depois de Aparência, com `aria-current="page"` quando a página está aberta. A página usa o tipo de tela Conteúdo e ajuda, com texto de documentação técnica e, no fim, a seção Sobre: nome, versão e autor da ferramenta, versão do Grin, Código e documentação e Limpar cache (`[data-clear-cache]`). As classes `.help-menu` e `.help-about` ficam no CSS só para as ferramentas em versões anteriores.
 - Índice à esquerda: `.with-toc.toc-start`, com o `.toc` antes do texto no HTML. Abaixo de 1000 px continua como uma linha de links no topo.
