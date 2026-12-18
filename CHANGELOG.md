@@ -1,5 +1,10 @@
 # Mudanças
 
+## 3.27 · 18/12/2026
+- Ajuda: deixa de ser um painel (`.popover.help-menu`) e vira uma página da ferramenta. O item Ajuda (`a.nav-item.small`, ícone `help-circle`) é o último do rodapé da barra lateral, depois de Aparência, com `aria-current="page"` quando a página está aberta. A página usa o tipo de tela Conteúdo e ajuda, com texto de documentação técnica e, no fim, a seção Sobre: nome, versão e autor da ferramenta, versão do Grin, Código e documentação e Limpar cache (`[data-clear-cache]`). As classes `.help-menu` e `.help-about` ficam no CSS só para as ferramentas em versões anteriores.
+- Índice à esquerda: `.with-toc.toc-start`, com o `.toc` antes do texto no HTML. Abaixo de 1000 px continua como uma linha de links no topo.
+- Exemplos: Ajuda no fim do rodapé leva ao tutorial, que passa a ter o índice à esquerda e a seção Sobre.
+
 ## 3.26 · 14/12/2026
 - Tabela: `.table-wrap` tem `position: relative`. Conteúdo absoluto dentro das células (`.sr-only`, marcas) fica cortado pela área de rolagem e não cria mais rolagem lateral na página.
 - Barra lateral no celular: a gaveta fechada não tem sombra e fica com `visibility: hidden` depois do movimento de fechar. A faixa cinza na borda esquerda some, e a gaveta fechada sai da ordem do Tab.

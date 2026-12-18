@@ -1,8 +1,8 @@
-/* Grin 3.26 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.27 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.26';
+Grin.version = '3.27';
 
 // ---------- scripts/utils.js ----------
 {
@@ -750,7 +750,7 @@ Object.assign(Grin, { toast });
 // Antes de apagar, o evento 'grin:clear-cache-check' pede à ferramenta o que há de salvo: ela acrescenta textos em
 // e.detail.saved (por exemplo, '3 empresas'). Com algum texto, um diálogo pede confirmação. Depois, o evento
 // 'grin:clear-cache' avisa a ferramenta, que pode apagar o que a declaração não cobre.
-// Markup: um .menu-item com [data-clear-cache] dentro do .help-menu. Depois de recarregar, o ?r= sai do endereço e um toast confirma.
+// Markup: um botão com [data-clear-cache], na seção Sobre da página de Ajuda. Depois de recarregar, o ?r= sai do endereço e um toast confirma.
 const { toast } = Grin;
 const { closeDialog } = Grin;
 const { paintIcons } = Grin;

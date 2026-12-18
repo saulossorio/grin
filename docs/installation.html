@@ -213,7 +213,7 @@ node tools/check-markup.mjs     # toda classe e ícone usados existem</code></pr
           <li>Painel Aparência (<code>data-appearance</code>) com tema, alto contraste, densidade e tamanho da fonte. É ali que se escolhe o tema. O botão fica na barra superior ou no rodapé da barra lateral.</li>
           <li>Botão de tema com <code>data-theme-toggle</code>: opcional, no rodapé da barra lateral, logo acima de Aparência, para trocar o tema com um clique. Sem ele, o tema fica só no painel Aparência e a barra lateral ganha espaço. O <code>theme.js</code> mostra o sol com "Tema claro" no tema escuro e a lua com "Tema escuro" no tema claro.</li>
           <li>Tela inicial com o padrão <a href="patterns.html#start">Tela inicial</a> (<code>.start-screen</code>). Ela usa o cabeçalho e as margens das outras telas, sem coluna centralizada e sem centralizar na vertical, para que o título não mude de lugar entre as telas.</li>
-          <li>Botão Ajuda (ícone <code>help-circle</code>) no rodapé da barra lateral, acima do botão de tema. Ele abre o painel Ajuda (<code>.popover.help-menu</code>) com os itens de ajuda da ferramenta (<code>.menu-item</code>: tour guiado, documentação) e, no fim, o bloco Sobre (<code>.help-about</code>) com o nome e a versão da ferramenta, o autor e a versão do Grin usada. A assinatura da ferramenta fica só nesse bloco, nunca no fim das telas. Ver <a href="components.html#appearance">Ajuda, aparência e tema</a>.</li>
+          <li>Ajuda como último item do rodapé da barra lateral, depois de Aparência: um link (ícone <code>help-circle</code>) para a página de Ajuda da ferramenta, no tipo de tela <a href="patterns.html#screen">Conteúdo e ajuda</a> com o índice à esquerda (<code>.with-toc.toc-start</code>). A seção Sobre, no fim da página, tem o nome, a versão e o autor da ferramenta, a versão do Grin, Código e documentação e Limpar cache (<code>[data-clear-cache]</code>). A assinatura da ferramenta fica só ali. Sem painel <code>.popover.help-menu</code>.</li>
           <li>Ícones do Grin para tudo o que é interface (navegação, ações, estados). Ícones próprios só para conceitos da ferramenta que o Grin não tem.</li>
           <li>Fontes Geist e Geist Mono, só tokens semânticos de cor e os quatro temas funcionando.</li>
           <li>Verificador de tom: uma cópia de <code>dist/check-tone.cjs</code> da mesma versão do Grin em <code>tools/</code>, rodada antes de cada commit (<code>node tools/check-tone.cjs</code>, que confere o <code>index.html</code>, ou com os arquivos como argumentos).</li>
@@ -299,7 +299,7 @@ dist/                   grin.css, grin.inline.css, grin.js e fonts/ (gerados por
         </ul>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.26</span><a href="https://github.com/saulossorio/grin/blob/main/CHANGELOG.md">Mudanças</a><a href="https://github.com/saulossorio/grin">Repositório</a></footer>
+      <footer class="docs-footer"><span>Grin 3.27</span><a href="https://github.com/saulossorio/grin/blob/main/CHANGELOG.md">Mudanças</a><a href="https://github.com/saulossorio/grin">Repositório</a></footer>
     </main>
   </div>
 </div>

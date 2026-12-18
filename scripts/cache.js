@@ -9,7 +9,7 @@
 // Antes de apagar, o evento 'grin:clear-cache-check' pede à ferramenta o que há de salvo: ela acrescenta textos em
 // e.detail.saved (por exemplo, '3 empresas'). Com algum texto, um diálogo pede confirmação. Depois, o evento
 // 'grin:clear-cache' avisa a ferramenta, que pode apagar o que a declaração não cobre.
-// Markup: um .menu-item com [data-clear-cache] dentro do .help-menu. Depois de recarregar, o ?r= sai do endereço e um toast confirma.
+// Markup: um botão com [data-clear-cache], na seção Sobre da página de Ajuda. Depois de recarregar, o ?r= sai do endereço e um toast confirma.
 import { toast } from '../components/toast/toast.js';
 import { closeDialog } from '../components/dialog/dialog.js';
 import { paintIcons } from './utils.js';

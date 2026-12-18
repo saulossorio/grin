@@ -10,6 +10,7 @@
 /* Help panel: the Ajuda button in the sidebar footer opens a popover with the help items (.menu-item: tour, documentation)
    and, at the end, the "Sobre" block with the name, version and author of the tool and the Grin version it uses.
    A tool shows its signature only here. Choosing an item closes the panel (popover.js). */
+/* .help-menu e .help-about: painel Ajuda antigo, trocado pela página de Ajuda na 3.27; ficam para ferramentas em versões anteriores */
 .help-menu { min-width: 248px; gap: 2px; padding: 6px; }
 .help-menu .menu-item { width: 100%; }
 .help-about { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding: 10px 10px 6px; border-top: 1px solid var(--border-soft); color: var(--muted-foreground); font-size: var(--text-sm); }
