@@ -2,6 +2,8 @@
    The button opens a popover (popover.js) with the list of problems; each problem has its action. No problem: nothing is shown. */
 .health { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; margin-left: -8px; border: 0; border-radius: var(--radius-sm); background: transparent; font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: background-color var(--dur-fast); }
 .health:hover, .health[aria-expanded="true"] { background: var(--hover); }
+/* In a table with marked cells (data-cells) the level is text of the cell (span.health), so a click marks the cell */
+span.health, span.health:hover { background: transparent; cursor: inherit; }
 .health svg { width: 16px; height: 16px; flex-shrink: 0; }
 .health.crit { color: var(--crit-fg); } .health.warn { color: var(--warn-fg); } .health.info { color: var(--info-fg); }
 .health-list { width: min(360px, calc(100vw - 24px)); padding: 8px; gap: 0; }

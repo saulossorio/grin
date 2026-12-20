@@ -1,5 +1,10 @@
 # Mudanças
 
+## 3.34 · 20/12/2026
+- Tabela, células marcadas: menu do botão direito, com as ações da linha (evento `grin:cellmenu`, em que a página preenche `detail.items`) e a cópia das células marcadas. A linha do clique fica com um fundo leve enquanto o menu está aberto (`.row-menu`). Ctrl+clique no Mac e a tecla de menu também o abrem. Em toda tabela com `data-cells`, o menu tem pelo menos Copiar; `preventDefault()` em `grin:cellmenu` mantém o menu do navegador.
+- Tabela, células marcadas: no Mac, Ctrl+clique não desfaz mais a marca.
+- Indicador de saúde: `span.health`, para o nível dentro de uma tabela com células marcadas, em que o clique só marca a célula.
+
 ## 3.33 · 20/12/2026
 - Tabela, células marcadas: depois da cópia, os traços da borda correm em volta do retângulo, como no Excel, e continuam de uma célula para a outra. Antes, a borda só ficava tracejada, parada. Com “reduzir movimento”, ficam parados.
 - Função `markCopied()`, para a página que copia as células por um menu próprio mostrar a mesma borda.

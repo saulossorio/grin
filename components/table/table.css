@@ -165,6 +165,9 @@
 .table[data-cells] td:not(.sticky-col) { position: relative; }
 .table[data-cells] thead th[data-key] { cursor: default; user-select: none; -webkit-user-select: none; }
 .table[data-cells] tbody td.cell-selected, .table[data-cells] tbody tr:hover td.cell-selected, .table[data-cells] th.cell-selected { background: color-mix(in oklch, var(--primary) 16%, var(--surface)); }
+/* The row of the right-click menu, lightly marked while it is open; the menu opens at once, like those of the system */
+.table[data-cells] tbody tr.row-menu td:not(.cell-selected) { background: color-mix(in oklch, var(--primary) 9%, var(--surface)); }
+.cells-menu { position: fixed; animation: none; outline: none; }
 .table[data-cells] th.cell-selected { color: var(--foreground); }
 .table[data-cells] td.cell-selected .input { background: transparent; }
 .table[data-cells] .cell-selected::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 0 solid var(--primary); }

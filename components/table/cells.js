@@ -11,11 +11,16 @@
 // grin:cellcopy (detail = { ...range, text }) before writing the clipboard, with text that the page may replace;
 // grin:cellrow (detail = { row }) when the keyboard reaches a row that is not on the page;
 // grin:cellopen (detail = { row, key }) on a double click or Enter on a cell, for the page to open the record.
+// Right click (or Ctrl+click on a Mac, or the menu key) on a cell: a menu with the actions of the row and the copy of the
+// marked cells. Inside the marked rectangle the marking stays; outside it, that cell is marked first. grin:cellmenu
+// (detail = { row, key, items }) comes before the menu opens: the page adds { label, icon, onSelect } to items, only
+// things such as open and edit, never archiving or deleting. preventDefault() keeps the browser's own menu.
 // The keys and the copy work with the focus on the page or in the table; a field or another control keeps its own keys.
 // The status goes to [data-cells-status] inside the same .table-wrap (or the element named by data-cells-status on the
 // table): number of cells and size, or count, sum and average for one numeric column. preventDefault() on
 // grin:cellselect leaves the status to the page. The selection survives a redraw with the same data-cells name.
 import { toast } from '../toast/toast.js';
+import { icon } from '../../scripts/utils.js';
 
 const state = new Map(); // data-cells name -> { a: [row, col], b: [row, col], column, copied }
 let active = null, drag = null;
@@ -131,8 +136,8 @@ const isField = (el) => el && el.matches && el.matches('input, select, textarea,
 
 document.addEventListener('pointerdown', (e) => {
   const t = tableOf(e.target);
-  if (!t) { if (active && !e.target.closest('[data-cells-status], .toasts')) clearCells(active); return; }
-  if (e.button !== 0 || e.target.closest('input, select, textarea, label, .col-resize, thead button')) return;
+  if (!t) { if (active && !e.target.closest('[data-cells-status], .toasts, .cells-menu')) clearCells(active); return; }
+  if (e.button !== 0 || (e.ctrlKey && isMac()) || e.target.closest('input, select, textarea, label, .col-resize, thead button')) return;
   const th = e.target.closest('thead th[data-key]'), td = e.target.closest('tbody td'), s = state.get(nameOf(t));
   if (th) { const c = heads(t).indexOf(th); selectCells(t, e.shiftKey && s && s.column ? [0, s.a[1]] : [0, c], [lastRow(t), c], { column: true }); drag = { t, column: true }; return; }
   if (!td) return;
@@ -171,17 +176,87 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' && e.shiftKey && !mod) { e.preventDefault(); selectCells(t, [s.a[0], 0], [s.b[0], nc]); return; }
   if (e.key === ' ' && mod) { e.preventDefault(); selectCells(t, [0, s.a[1]], [nr, s.b[1]], { column: true }); }
 });
+// the text to copy, after the page had the chance to replace it in grin:cellcopy
+function textOf(t) {
+  const s = state.get(nameOf(t)), R = range(s), detail = { ...R, keys: heads(t).slice(R.c0, R.c1 + 1).map((h) => h.dataset.key), column: !!s.column, text: copyText(t) };
+  t.dispatchEvent(new CustomEvent('grin:cellcopy', { bubbles: true, detail }));
+  return detail.text;
+}
+const count = (t) => { const R = range(state.get(nameOf(t))); return (R.r1 - R.r0 + 1) * (R.c1 - R.c0 + 1); };
+const copied = (t) => { markCopied(t); toast(plural(count(t), 'célula copiada', 'células copiadas')); };
 document.addEventListener('copy', (e) => {
   const t = active && document.contains(active) ? active : null, s = t && state.get(nameOf(t));
   if (!s || !hasKeys(t)) return;
   const sel = getSelection(); if (sel && String(sel).trim()) return; // text marked with the mouse copies as text
-  const R = range(s), detail = { ...R, keys: heads(t).slice(R.c0, R.c1 + 1).map((h) => h.dataset.key), column: !!s.column, text: copyText(t) };
-  t.dispatchEvent(new CustomEvent('grin:cellcopy', { bubbles: true, detail }));
-  if (!detail.text) return;
-  e.preventDefault(); e.clipboardData.setData('text/plain', detail.text);
-  s.copied = true; paint(t);
-  const n = (R.r1 - R.r0 + 1) * (R.c1 - R.c0 + 1); toast(`${plural(n, 'célula copiada', 'células copiadas')}`);
+  const text = textOf(t); if (!text) return;
+  e.preventDefault(); e.clipboardData.setData('text/plain', text); copied(t);
 });
+
+// ---------- right-click menu ----------
+async function writeClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* no permission, or a page without https */ }
+  const ta = Object.assign(document.createElement('textarea'), { value: text }); ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* stays false */ } ta.remove(); return ok;
+}
+async function copyFromMenu(t) {
+  const text = textOf(t); if (!text) return;
+  if (await writeClipboard(text)) copied(document.contains(t) ? t : active || t); else toast('Não foi possível copiar.', { type: 'crit' });
+}
+let menu = null; // { el, tr, focus }
+function closeCellsMenu(returnFocus) {
+  if (!menu) return;
+  const { el, tr, focus } = menu; menu = null; el.remove(); tr.classList.remove('row-menu');
+  if (returnFocus && focus && focus !== document.body && document.contains(focus)) focus.focus({ preventScroll: true });
+}
+function openCellsMenu(t, tr, items, x, y) {
+  closeCellsMenu();
+  const el = Object.assign(document.createElement('div'), { className: 'menu cells-menu', tabIndex: -1 });
+  el.setAttribute('role', 'menu'); el.setAttribute('aria-label', 'Ações da linha');
+  for (const it of items) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'menu-item' }), label = Object.assign(document.createElement('span'), { className: 'menu-label', textContent: it.label });
+    b.setAttribute('role', 'menuitem'); b.innerHTML = it.icon ? icon(it.icon) : ''; b.append(label);
+    if (it.kbd) b.append(Object.assign(document.createElement('kbd'), { textContent: it.kbd }));
+    b.addEventListener('click', () => { closeCellsMenu(true); it.onSelect(); }); el.append(b);
+  }
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.body.append(el);
+  const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  el.style.left = `${Math.max(8, Math.min(x, vw - r.width - 8))}px`;
+  el.style.top = `${y + r.height + 8 <= vh ? y : Math.max(8, y - r.height)}px`;
+  tr.classList.add('row-menu'); menu = { el, tr, focus: document.activeElement }; el.focus({ preventScroll: true });
+}
+document.addEventListener('contextmenu', (e) => {
+  let t = tableOf(e.target), td = t && e.target.closest('tbody td'), x = e.clientX, y = e.clientY;
+  if (!t && active && e.button !== 2 && !e.ctrlKey && document.contains(active) && state.has(nameOf(active)) && hasKeys(active)) { // the menu key, with a cell marked
+    const s = state.get(nameOf(active)), cols = cellsByRow(active).map.get(s.b[0]); td = cols && cols[s.b[1]]; if (!td) return;
+    t = active; const r = td.getBoundingClientRect(); x = r.left + 12; y = r.bottom;
+  }
+  closeCellsMenu();
+  if (!td || isField(e.target) || e.target.closest('label')) return; // a field keeps the browser's menu, with paste and spelling
+  const c = colOf(t, td), tr = td.parentElement, row = rowOf(t, tr), items = []; if (c < 0) return;
+  if (!t.dispatchEvent(new CustomEvent('grin:cellmenu', { bubbles: true, cancelable: true, detail: { row, key: heads(t)[c].dataset.key, items } }))) return;
+  e.preventDefault();
+  if (!td.classList.contains('cell-selected')) selectCells(t, [row, c], [row, c]); else active = t;
+  const n = count(t), now = document.contains(t) ? t : active, line = document.contains(tr) ? tr : bodyRows(now).find((l) => rowOf(now, l) === row);
+  openCellsMenu(now, line, [...items, { label: n === 1 ? 'Copiar célula' : `Copiar ${fmt(n)} células`, icon: 'copy', kbd: isMac() ? '⌘C' : 'Ctrl+C', onSelect: () => copyFromMenu(now) }], x, y);
+});
+// while the menu is open, a click outside only closes it and the marking stays, as in the menus of the system
+document.addEventListener('pointerdown', (e) => {
+  if (!menu || menu.el.contains(e.target)) return;
+  closeCellsMenu(); if (e.button !== 0 || (e.ctrlKey && isMac())) return;
+  e.stopImmediatePropagation();
+  const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true });
+  document.addEventListener('pointerup', () => setTimeout(() => document.removeEventListener('click', stop, true), 0), { capture: true, once: true });
+}, true);
+document.addEventListener('keydown', (e) => {
+  if (!menu) return;
+  const els = [...menu.el.querySelectorAll('.menu-item')], i = els.indexOf(document.activeElement), n = els.length;
+  const to = { ArrowDown: (i + 1) % n, ArrowUp: i < 1 ? n - 1 : i - 1, Home: 0, End: n - 1 }[e.key];
+  if (to != null) els[to].focus(); else if (e.key === 'Escape' || e.key === 'Tab') closeCellsMenu(true); else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+addEventListener('scroll', (e) => { if (menu && !menu.el.contains(e.target)) closeCellsMenu(); }, true);
+for (const ev of ['resize', 'blur', 'hashchange']) addEventListener(ev, () => closeCellsMenu());
 
 // setupCells() repaints the selection after the page redraws a table with the same data-cells name
 export function setupCells(root = document) { root.querySelectorAll('table.table[data-cells]').forEach((t) => { if (state.has(nameOf(t))) { if (active && !document.contains(active) && nameOf(active) === nameOf(t)) active = t; paint(t); announce(t); const s = state.get(nameOf(t)); if (s.scroll) { s.scroll = false; reveal(t); } } }); }
