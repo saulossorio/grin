@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.31 · 19/12/2026
+- Tabela, células marcadas: as teclas e a cópia funcionam com o foco num elemento que contém a tabela, como `main[tabindex="-1"]`. Na 3.30, nesse caso, a tabela não respondia.
+
 ## 3.30 · 19/12/2026
 - Tabela, células marcadas: o clique numa célula tira o foco do campo em uso. Na 3.29, depois de uma busca, o foco continuava no campo e as setas e Ctrl+C não funcionavam na tabela. O clique também volta a disparar `mousedown`, que fecha os menus das ferramentas.
 - Evento `grin:cellopen` (`detail.row`, `detail.key`) no clique duplo e com Enter numa célula, para a página abrir o registro.

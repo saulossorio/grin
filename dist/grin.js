@@ -1,8 +1,8 @@
-/* Grin 3.30 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.31 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.30';
+Grin.version = '3.31';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1413,8 +1413,8 @@ const bodyRows = (t) => (t.tBodies[0] ? [...t.tBodies[0].rows].filter((r) => !r.
 const rowOf = (t, tr) => (tr.dataset.row != null ? Number(tr.dataset.row) : bodyRows(t).indexOf(tr));
 const lastRow = (t) => (t.dataset.rows != null ? Number(t.dataset.rows) : bodyRows(t).length) - 1;
 const range = (s) => s && { r0: Math.min(s.a[0], s.b[0]), r1: Math.max(s.a[0], s.b[0]), c0: Math.min(s.a[1], s.b[1]), c1: Math.max(s.a[1], s.b[1]) };
-// the focus is on the page or in the table, outside its fields, and the table is not behind a modal layer
-const hasKeys = (t) => { const f = document.activeElement; return !t.closest('[inert]') && !document.querySelector('dialog[open]') && !isField(f) && (!f || f === document.body || t.contains(f)); };
+// the focus is on the page (the body or a container of the table, such as main[tabindex]) or in the table, outside its fields, and the table is not behind a modal layer
+const hasKeys = (t) => { const f = document.activeElement; return !t.closest('[inert]') && !document.querySelector('dialog[open]') && !isField(f) && (!f || f.contains(t) || t.contains(f)); };
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 const fmt = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
