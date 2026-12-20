@@ -1,8 +1,8 @@
-/* Grin 3.34 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.35 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.34';
+Grin.version = '3.35';
 
 // ---------- scripts/utils.js ----------
 {
@@ -718,6 +718,8 @@ function toast(text, { type = 'ok', action, onAction, duration = 5000 } = {}) {
     region.setAttribute('role', 'status');
     document.body.append(region);
   }
+  // with a modal dialog or drawer open, the region goes to the top layer, above it
+  if (region.showPopover && document.querySelector('dialog:modal')) { region.popover = 'manual'; if (region.matches(':popover-open')) region.hidePopover(); region.showPopover(); }
   const el = document.createElement('div');
   el.className = `toast ${type}`;
   el.innerHTML = `${icon(ICON[type] ?? 'info')}<div class="toast-text"></div>${action ? '<button type="button" class="link"></button>' : ''}<button type="button" class="btn icon xs ghost" aria-label="Fechar aviso">${icon('x', 14)}</button>`;
@@ -1418,8 +1420,8 @@ const bodyRows = (t) => (t.tBodies[0] ? [...t.tBodies[0].rows].filter((r) => !r.
 const rowOf = (t, tr) => (tr.dataset.row != null ? Number(tr.dataset.row) : bodyRows(t).indexOf(tr));
 const lastRow = (t) => (t.dataset.rows != null ? Number(t.dataset.rows) : bodyRows(t).length) - 1;
 const range = (s) => s && { r0: Math.min(s.a[0], s.b[0]), r1: Math.max(s.a[0], s.b[0]), c0: Math.min(s.a[1], s.b[1]), c1: Math.max(s.a[1], s.b[1]) };
-// the focus is on the page (the body or a container of the table, such as main[tabindex]) or in the table, outside its fields, and the table is not behind a modal layer
-const hasKeys = (t) => { const f = document.activeElement; return !t.closest('[inert]') && !document.querySelector('dialog[open]') && !isField(f) && (!f || f.contains(t) || t.contains(f)); };
+// the focus is on the page (the body or a container of the table, such as main[tabindex]) or in the table, outside its fields, and the table is not behind a modal layer (a table inside the open dialog or drawer keeps its keys)
+const hasKeys = (t) => { const f = document.activeElement; return !t.closest('[inert]') && [...document.querySelectorAll('dialog[open]')].every((d) => d.contains(t)) && !isField(f) && (!f || f.contains(t) || t.contains(f)); };
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 const fmt = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
@@ -1434,8 +1436,8 @@ function cellValue(td) {
 
 // the visible cells of a column, by row position
 function cellsByRow(t) {
-  const map = new Map(), hs = heads(t);
-  for (const tr of bodyRows(t)) { const r = rowOf(t, tr), cols = []; for (const td of tr.cells) { const c = colOf(t, td); if (c >= 0) cols[c] = td; } map.set(r, cols); }
+  const map = new Map(), hs = heads(t), col = hs.map((h) => h.cellIndex); // the columns are read once: a long table has thousands of cells
+  bodyRows(t).forEach((tr, i) => { const cells = tr.cells; map.set(tr.dataset.row != null ? Number(tr.dataset.row) : i, col.map((c) => cells[c])); });
   return { map, hs };
 }
 
@@ -1497,6 +1499,7 @@ function announce(t) {
 }
 
 function selectCells(t, a, b, { column = false, scroll = false } = {}) {
+  if (active && active !== t && document.contains(active)) clearCells(active); // one marked table at a time
   state.set(nameOf(t), { a, b, column, scroll }); active = t;
   // the arrows reached a cell outside the page: the page changes the page and redraws. Marking a column or everything keeps the page
   if (scroll && !bodyRows(t).some((tr) => rowOf(t, tr) === b[0])) t.dispatchEvent(new CustomEvent('grin:cellrow', { bubbles: true, detail: { row: b[0] } }));
@@ -1512,8 +1515,10 @@ function clearCells(t) { if (!state.has(nameOf(t))) return; state.delete(nameOf(
 function copyText(t) {
   const s = state.get(nameOf(t)), R = range(s); if (!R) return '';
   const { map, hs } = cellsByRow(t), clean = (v) => String(v ?? '').replace(/[\t\r\n]+/g, ' '), lines = [];
+  // a number in td[data-value] has a decimal point; the copy has a comma, which is what a spreadsheet in Portuguese reads
+  const value = (td, c) => { const v = cellValue(td); return td && td.dataset.value != null && hs[c].classList.contains('numeric') && /^-?\d+\.\d+$/.test(v) ? v.replace('.', ',') : v; };
   if (s.column) lines.push(hs.slice(R.c0, R.c1 + 1).map((h) => clean(h.textContent.trim())).join('\t'));
-  for (const [r, cols] of [...map].sort((x, y) => x[0] - y[0])) if (r >= R.r0 && r <= R.r1) { const row = []; for (let c = R.c0; c <= R.c1; c++) row.push(clean(cellValue(cols[c]))); lines.push(row.join('\t')); }
+  for (const [r, cols] of [...map].sort((x, y) => x[0] - y[0])) if (r >= R.r0 && r <= R.r1) { const row = []; for (let c = R.c0; c <= R.c1; c++) row.push(clean(value(cols[c], c))); lines.push(row.join('\t')); }
   return lines.join('\r\n');
 }
 
@@ -1523,7 +1528,7 @@ const isField = (el) => el && el.matches && el.matches('input, select, textarea,
 document.addEventListener('pointerdown', (e) => {
   const t = tableOf(e.target);
   if (!t) { if (active && !e.target.closest('[data-cells-status], .toasts, .cells-menu')) clearCells(active); return; }
-  if (e.button !== 0 || (e.ctrlKey && isMac()) || e.target.closest('input, select, textarea, label, .col-resize, thead button')) return;
+  if (e.button !== 0 || (e.ctrlKey && isMac()) || e.target.closest('input, select, textarea, label, .col-resize, thead button, thead a')) return;
   const th = e.target.closest('thead th[data-key]'), td = e.target.closest('tbody td'), s = state.get(nameOf(t));
   if (th) { const c = heads(t).indexOf(th); selectCells(t, e.shiftKey && s && s.column ? [0, s.a[1]] : [0, c], [lastRow(t), c], { column: true }); drag = { t, column: true }; return; }
   if (!td) return;
@@ -1557,7 +1562,7 @@ document.addEventListener('keydown', (e) => {
   // after the arrows, a name button clicked before does not keep Enter for its own row
   if (mv && !mod && !e.altKey) { e.preventDefault(); if (document.activeElement !== document.body) document.activeElement.blur(); const n = [Math.max(0, Math.min(nr, s.b[0] + mv[0])), Math.max(0, Math.min(nc, s.b[1] + mv[1]))]; selectCells(t, e.shiftKey ? s.a : n, n, { column: e.shiftKey && s.column && !mv[0], scroll: true }); return; }
   if (e.key === 'Enter' && !mod && !e.altKey && !(document.activeElement.closest && document.activeElement.closest('a, button'))) { e.preventDefault(); openCell(t, s.b[0], s.b[1]); return; }
-  if (e.key === 'Escape') { clearCells(t); return; }
+  if (e.key === 'Escape') { e.preventDefault(); clearCells(t); return; } // in a drawer, the next Esc closes it
   if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); selectCells(t, [0, 0], [nr, nc], { column: true }); return; }
   if (e.key === ' ' && e.shiftKey && !mod) { e.preventDefault(); selectCells(t, [s.a[0], 0], [s.b[0], nc]); return; }
   if (e.key === ' ' && mod) { e.preventDefault(); selectCells(t, [0, s.a[1]], [nr, s.b[1]], { column: true }); }
@@ -1605,7 +1610,7 @@ function openCellsMenu(t, tr, items, x, y) {
     b.addEventListener('click', () => { closeCellsMenu(true); it.onSelect(); }); el.append(b);
   }
   el.addEventListener('contextmenu', (e) => e.preventDefault());
-  document.body.append(el);
+  (t.closest('dialog[open]') || document.body).append(el); // above an open drawer
   const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
   el.style.left = `${Math.max(8, Math.min(x, vw - r.width - 8))}px`;
   el.style.top = `${y + r.height + 8 <= vh ? y : Math.max(8, y - r.height)}px`;

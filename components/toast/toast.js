@@ -11,6 +11,8 @@ export function toast(text, { type = 'ok', action, onAction, duration = 5000 } =
     region.setAttribute('role', 'status');
     document.body.append(region);
   }
+  // with a modal dialog or drawer open, the region goes to the top layer, above it
+  if (region.showPopover && document.querySelector('dialog:modal')) { region.popover = 'manual'; if (region.matches(':popover-open')) region.hidePopover(); region.showPopover(); }
   const el = document.createElement('div');
   el.className = `toast ${type}`;
   el.innerHTML = `${icon(ICON[type] ?? 'info')}<div class="toast-text"></div>${action ? '<button type="button" class="link"></button>' : ''}<button type="button" class="btn icon xs ghost" aria-label="Fechar aviso">${icon('x', 14)}</button>`;

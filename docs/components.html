@@ -379,7 +379,8 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         <ul class="docs-list">
           <li>Use <code>data-cells</code> em tabelas de dados que as pessoas copiam para uma planilha. Não use em listas de navegação, em que o clique na linha abre o registro. Nessas tabelas, o registro abre pelo nome (um link ou botão na célula), pelo clique duplo ou por Enter.</li>
           <li>Em tabelas com páginas, a seleção de uma coluna cobre todas as linhas filtradas. Ponha a posição de cada linha em <code>tr[data-row]</code> e o total em <code>table[data-rows]</code>. No evento <code>grin:cellcopy</code>, a página troca <code>detail.text</code> pelo texto de todas as linhas do retângulo. No evento <code>grin:cellrow</code>, a página mostra a página da linha pedida.</li>
-          <li>O valor copiado é o número sem formato. Ponha o número em <code>td[data-value]</code> quando a célula mostra moeda, unidade ou abreviação. Campos dentro da célula copiam o valor do campo.</li>
+          <li>A tabela pode ficar dentro de um drawer ou modal aberto: as teclas, a cópia e o menu funcionam nele, e o primeiro Esc limpa a marca.</li>
+          <li>O valor copiado é o número sem formato, com vírgula nos decimais (colunas com <code>th.numeric</code>). Ponha o número em <code>td[data-value]</code> quando a célula mostra moeda, unidade ou abreviação. Campos dentro da célula copiam o valor do campo.</li>
           <li>Para mostrar o pé com valores da página (moeda, linhas fora da página), chame <code>preventDefault()</code> em <code>grin:cellselect</code> e escreva o texto. <code>detail</code> traz o retângulo (<code>r0</code>, <code>r1</code>, <code>c0</code>, <code>c1</code>), as chaves das colunas, <code>column</code> e o número de células.</li>
           <li>O menu do botão direito tem poucas ações, que não mudam a estrutura dos dados: ver, editar e copiar. Arquivar, inativar, excluir e desvincular ficam no registro aberto. O menu não mostra o nome do registro, porque a linha já está marcada. No celular e no tablet não há botão direito: toda ação do menu existe também no registro.</li>
           <li>Dentro de <code>data-cells</code>, um indicador como o de saúde é texto (<code>span.health</code>), e não um botão: o clique só marca a célula. A lista de problemas pode aparecer depois de uma pausa do ponteiro, só para leitura e sem receber o ponteiro, e as ações ficam no registro.</li>
@@ -922,7 +923,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.34</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.35</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>
