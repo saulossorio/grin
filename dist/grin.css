@@ -1,4 +1,4 @@
-/* Grin 3.37 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
+/* Grin 3.38 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -2223,3 +2223,59 @@ span.health, span.health:hover { background: transparent; cursor: inherit; }
 .field-filter-panel .date-field { max-width: none; }
 .field-filter-panel .popover-footer { display: flex; justify-content: flex-end; gap: 8px; }
 .field-filter-add { flex-shrink: 0; }
+
+/* ---------- components/record/record.css ---------- */
+/* Registro em página inteira: barra com navegação e ações, cabeçalho em duas colunas (identificação | resumo e ação),
+   abas, conteúdo e rodapé. Tudo começa na mesma margem esquerda (--record-x). */
+.record-page { --record-x: max(var(--space-12) + var(--space-2), calc((100% - var(--size-content)) / 2)); display: flex; flex-direction: column; min-width: 0; height: 100%; background: var(--background); }
+
+.record-bar { flex: none; display: flex; align-items: center; gap: var(--space-2); height: var(--space-12); padding: 0 var(--record-x); border-bottom: 1px solid var(--border); background: var(--background); }
+.record-back { display: inline-flex; align-items: center; gap: var(--space-1-5); height: var(--size-control-xs); margin-left: calc(-1 * var(--space-2)); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.record-back:hover { background: var(--accent); color: var(--foreground); }
+.record-back svg { width: 18px; height: 18px; }
+.record-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; margin-right: calc(-1 * var(--space-1-5)); }
+.record-pos { margin-right: var(--space-1); font-size: var(--text-sm); color: var(--muted-foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.record-pos b { color: var(--foreground); font-weight: var(--weight-medium); }
+.record-tools .divider-v { height: var(--space-5); margin: 0 var(--space-1); }
+.record-tools .btn svg { width: 18px; height: 18px; }
+
+.record-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+.record-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-4) var(--space-8); padding: var(--space-6) var(--record-x) 0; }
+.record-id { display: flex; align-items: flex-start; gap: var(--space-4); min-width: 0; }
+.avatar.square { border-radius: var(--radius-md); }
+.record-name { display: flex; flex-direction: column; min-width: 0; }
+.record-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: var(--size-control-xs); }
+.record-title h1, .record-title h2 { margin: 0; min-width: 0; font-size: var(--text-2xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); overflow-wrap: break-word; text-wrap: balance; }
+.record-badges { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.record-sub { margin-top: var(--space-0-5); font-size: var(--text-base); line-height: var(--leading-ui); color: var(--muted-foreground); overflow-wrap: anywhere; }
+.record-sub .link { font-weight: var(--weight-medium); }
+.record-side { display: flex; align-items: flex-start; gap: var(--space-6); }
+.record-side .btn svg { width: 18px; height: 18px; }
+.record-meta { display: grid; grid-template-columns: auto auto; align-content: start; gap: var(--space-1) var(--space-4); margin: 0; padding: var(--space-1-5) 0 0 var(--space-6); border-left: 1px solid var(--border); font-size: var(--text-sm); line-height: var(--space-5); }
+.record-meta dt { display: inline-flex; align-items: center; gap: var(--space-0-5); color: var(--muted-foreground); white-space: nowrap; }
+.record-meta dd { margin: 0; color: var(--foreground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.record-tabs { padding: var(--space-5) var(--record-x) var(--space-4); border-bottom: 1px solid var(--border); }
+.record-body { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6) var(--record-x) var(--space-8); }
+
+.record-foot { flex: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); padding: var(--space-3-5) var(--record-x); border-top: 1px solid var(--border-soft); font-size: var(--text-sm); line-height: var(--space-5); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.record-foot .record-pos { display: none; margin: 0; }
+
+/* Celular: o botão do menu do Grin fica dentro da barra; a posição passa para o rodapé (sem teclado, sem atalhos) */
+@media (max-width: 760px) {
+  .record-page { --record-x: var(--space-4); }
+  .app:has(.sidebar-menu-button) .app-main:has(> .record-page) { padding-top: 0; }
+  .record-bar { height: var(--size-topbar); padding-left: calc(var(--space-12) + var(--space-4)); }
+  .record-tools .record-pos, .record-tools .divider-v, .record-tools .record-collapse, .record-foot .record-keys { display: none; }
+  .record-foot .record-pos { display: inline; }
+  .record-head { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-5); }
+  .record-id .avatar.lg { width: var(--space-12); height: var(--space-12); font-size: var(--text-base); }
+  .record-title h1, .record-title h2 { font-size: var(--text-xl); }
+  .record-sub { font-size: var(--text-sm); }
+  .record-side { flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-soft); }
+  .record-side:not(:has(.record-meta)) { justify-content: flex-start; }
+  .record-meta { padding: var(--space-1-5) 0 0; border-left: 0; }
+  .record-meta dd { white-space: normal; }
+  .record-tabs { padding-top: var(--space-4); }
+}

@@ -1,5 +1,10 @@
 # Mudanças
 
+## 3.38 · 20/12/2026
+- Registro em página inteira (`.record-page`): barra com a volta à lista, a posição com as setas e as ações; cabeçalho em duas colunas, com avatar de 56 px, nome, selos e linha de contexto à esquerda e resumo (`dl.record-meta`) e ação principal à direita; abas, conteúdo e rodapé na mesma margem. No celular, o resumo e a ação descem para baixo do nome, e a posição vai para o rodapé.
+- Avatar: `.avatar.square`, para empresas e organizações.
+- Ícones `maximize-2` e `minimize-2`, para abrir um registro em página inteira e voltar ao painel.
+
 ## 3.37 · 20/12/2026
 - Tabela: em telas de até 900 px, a coluna `.sticky-end` fazia a página inteira rolar para o lado. Agora só a tabela rola.
 

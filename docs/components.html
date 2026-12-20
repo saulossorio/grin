@@ -50,7 +50,7 @@ document.addEventListener('click', (e) => {
     <header class="topbar" data-docs-top data-title="Componentes"></header>
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Componentes</h1>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#new">Novo componente</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#record">Registro em página inteira</a><a href="#new">Novo componente</a></nav>
       </section>
 
       <section class="docs-section" id="button" aria-labelledby="t-button">
@@ -913,6 +913,46 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         <p class="class-list"><code>ol.timeline</code> · <code>.timeline-icon</code> + tom · <code>.timeline-body</code> · <code>.timeline-head</code> com <code>time</code> · <code>.timeline-change</code> com <code>s</code> e <code>ins</code></p>
       </section>
 
+      <section class="docs-section" id="record" aria-labelledby="t-record">
+        <header><h2 id="t-record">Registro em página inteira</h2><p class="aka">Também chamado: ficha, página do registro, detalhe, record page, perfil</p></header>
+        <p>Um item aberto na tela toda: uma pessoa, uma empresa, um pedido. A barra de cima leva a volta à lista, a posição na lista com as setas e as ações sobre o registro. O cabeçalho tem duas colunas: à esquerda, o avatar (56 px), o nome e uma linha de contexto; à direita, até três dados que importam e a ação principal. Avatar, abas e conteúdo começam na mesma margem. Pessoa usa avatar redondo; empresa ou organização, <code>.avatar.square</code>. Dado que já aparece em outro lugar (o número de uma aba, por exemplo) não se repete no resumo. No celular, o resumo e a ação passam para baixo do nome, e a posição vai para o rodapé.</p>
+        <div class="demo" data-code><div class="demo-stage column" style="padding:0;height:420px;overflow:hidden">
+<div class="record-page">
+  <header class="record-bar">
+    <button type="button" class="record-back"><i data-icon="arrow-left"></i><span>Pessoas</span></button>
+    <div class="record-tools">
+      <span class="record-pos"><b>12</b> de 2.175</span>
+      <button type="button" class="btn ghost icon" aria-label="Registro anterior (Alt+↑)"><i data-icon="chevron-up"></i></button>
+      <button type="button" class="btn ghost icon" aria-label="Próximo registro (Alt+↓)"><i data-icon="chevron-down"></i></button>
+      <span class="divider-v" aria-hidden="true"></span>
+      <button type="button" class="btn ghost icon" aria-label="Mais ações" aria-haspopup="menu"><i data-icon="more-horizontal"></i></button>
+      <button type="button" class="btn ghost icon record-collapse" aria-label="Abrir em painel lateral"><i data-icon="minimize-2"></i></button>
+      <button type="button" class="btn ghost icon" aria-label="Fechar (Esc)"><i data-icon="x"></i></button>
+    </div>
+  </header>
+  <div class="record-scroll">
+    <section class="record-head" aria-labelledby="ex-rec-t">
+      <div class="record-id">
+        <span class="avatar lg brand" aria-hidden="true">AL</span>
+        <div class="record-name">
+          <div class="record-title"><h2 id="ex-rec-t">Ana Lima</h2><span class="record-badges"><span class="badge warn"><i data-icon="alert-triangle"></i>Atenção</span></span></div>
+          <div class="record-sub">Gerente de TI · <a class="link" href="#record">Norte Sul Seguros</a></div>
+        </div>
+      </div>
+      <div class="record-side">
+        <dl class="record-meta"><dt>Última atualização em</dt><dd>12/05/2025</dd></dl>
+        <button type="button" class="btn"><i data-icon="check"></i>Verificar</button>
+      </div>
+    </section>
+    <div class="record-tabs"><div class="tabs" role="tablist" aria-label="Seções do registro"><button type="button" class="tab" role="tab" aria-selected="true">Dados</button><button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1">Histórico<span class="nav-count">3</span></button></div></div>
+    <div class="record-body"><p class="overline">Identificação</p></div>
+  </div>
+  <footer class="record-foot"><span class="record-keys">Alt+↑ ↓ muda de registro</span><span class="record-pos">12 de 2.175</span></footer>
+</div>
+        </div></div>
+        <p class="class-list"><code>.record-page</code> · <code>.record-bar</code> com <code>.record-back</code> e <code>.record-tools</code> (<code>.record-pos</code>, <code>.record-collapse</code>) · <code>.record-scroll</code> · <code>.record-head</code> com <code>.record-id</code> (<code>.avatar.lg</code>, <code>.avatar.square</code>, <code>.record-name</code>, <code>.record-title</code>, <code>.record-badges</code>, <code>.record-sub</code>) e <code>.record-side</code> (<code>dl.record-meta</code>, ação principal) · <code>.record-tabs</code> · <code>.record-body</code> · <code>.record-foot</code> (<code>.record-keys</code>, <code>.record-pos</code>)</p>
+      </section>
+
       <section class="docs-section" id="new" aria-labelledby="t-new">
         <header><h2 id="t-new">Novo componente</h2></header>
         <ol class="docs-list">
@@ -924,7 +964,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.37</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.38</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>
