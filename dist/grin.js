@@ -1,8 +1,8 @@
-/* Grin 3.29 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.30 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.29';
+Grin.version = '3.30';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1396,7 +1396,9 @@ Object.assign(Grin, { setupTables });
 // so a column covers every row; the page fills e.detail.text in grin:cellcopy for the rows that are not on the page.
 // Events: grin:cellselect (detail = { r0, r1, c0, c1, keys, column, cells }) after each change, null when cleared;
 // grin:cellcopy (detail = { ...range, text }) before writing the clipboard, with text that the page may replace;
-// grin:cellrow (detail = { row }) when the keyboard reaches a row that is not on the page.
+// grin:cellrow (detail = { row }) when the keyboard reaches a row that is not on the page;
+// grin:cellopen (detail = { row, key }) on a double click or Enter on a cell, for the page to open the record.
+// The keys and the copy work with the focus on the page or in the table; a field or another control keeps its own keys.
 // The status goes to [data-cells-status] inside the same .table-wrap (or the element named by data-cells-status on the
 // table): number of cells and size, or count, sum and average for one numeric column. preventDefault() on
 // grin:cellselect leaves the status to the page. The selection survives a redraw with the same data-cells name.
@@ -1411,6 +1413,8 @@ const bodyRows = (t) => (t.tBodies[0] ? [...t.tBodies[0].rows].filter((r) => !r.
 const rowOf = (t, tr) => (tr.dataset.row != null ? Number(tr.dataset.row) : bodyRows(t).indexOf(tr));
 const lastRow = (t) => (t.dataset.rows != null ? Number(t.dataset.rows) : bodyRows(t).length) - 1;
 const range = (s) => s && { r0: Math.min(s.a[0], s.b[0]), r1: Math.max(s.a[0], s.b[0]), c0: Math.min(s.a[1], s.b[1]), c1: Math.max(s.a[1], s.b[1]) };
+// the focus is on the page or in the table, outside its fields, and the table is not behind a modal layer
+const hasKeys = (t) => { const f = document.activeElement; return !t.closest('[inert]') && !document.querySelector('dialog[open]') && !isField(f) && (!f || f === document.body || t.contains(f)); };
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 const fmt = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
@@ -1462,6 +1466,19 @@ function paint(t) {
   if (s.column) for (let c = R.c0; c <= R.c1; c++) { const th = hs[c]; if (th) { th.classList.add('cell-selected', 'cell-top'); if (c === R.c0) th.classList.add('cell-left'); if (c === R.c1) th.classList.add('cell-right'); if (s.copied) th.classList.add('cell-copied'); } }
 }
 
+// scrolls the active cell into view, below the sticky header and beside the sticky columns
+function reveal(t) {
+  const s = state.get(nameOf(t)), { map } = cellsByRow(t), td = s && map.get(s.b[0]) && map.get(s.b[0])[s.b[1]]; if (!td) return;
+  let box = t.parentElement; while (box && box !== document.body && !/auto|scroll/.test(getComputedStyle(box).overflowY + getComputedStyle(box).overflowX)) box = box.parentElement;
+  if (!box || box === document.body) { td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); return; }
+  const c = td.getBoundingClientRect(), b = box.getBoundingClientRect(), top = b.top + box.clientTop + t.tHead.offsetHeight, bottom = b.top + box.clientTop + box.clientHeight;
+  if (c.top < top) box.scrollTop -= top - c.top; else if (c.bottom > bottom) box.scrollTop += c.bottom - bottom;
+  if (getComputedStyle(td).position === 'sticky') return;
+  let left = b.left + box.clientLeft; const right = left + box.clientWidth;
+  for (const x of td.parentElement.cells) if (getComputedStyle(x).position === 'sticky' && getComputedStyle(x).left !== 'auto') left = Math.max(left, x.getBoundingClientRect().right);
+  if (c.left < left) box.scrollLeft -= left - c.left; else if (c.right > right) box.scrollLeft += c.right - right;
+}
+
 function announce(t) {
   const s = state.get(nameOf(t)), R = range(s);
   const detail = R ? { ...R, keys: heads(t).slice(R.c0, R.c1 + 1).map((h) => h.dataset.key), column: !!s.column, cells: (R.r1 - R.r0 + 1) * (R.c1 - R.c0 + 1) } : null;
@@ -1469,12 +1486,12 @@ function announce(t) {
   const st = statusEl(t); if (ok && st && R) st.innerHTML = statusText(t, R);
 }
 
-function selectCells(t, a, b, { column = false } = {}) {
-  state.set(nameOf(t), { a, b, column }); active = t;
+function selectCells(t, a, b, { column = false, scroll = false } = {}) {
+  state.set(nameOf(t), { a, b, column, scroll }); active = t;
   // the active cell outside the page: the page changes the page and redraws
   if (!bodyRows(t).some((tr) => rowOf(t, tr) === b[0])) t.dispatchEvent(new CustomEvent('grin:cellrow', { bubbles: true, detail: { row: b[0] } }));
   const now = document.querySelector(`table.table[data-cells="${CSS.escape(nameOf(t))}"]`) || t;
-  paint(now); announce(now);
+  paint(now); announce(now); if (scroll) { if (bodyRows(now).some((tr) => rowOf(now, tr) === b[0])) state.get(nameOf(now)).scroll = false; reveal(now); }
 }
 
 function clearCells(t) { if (!state.has(nameOf(t))) return; state.delete(nameOf(t)); paint(t); announce(t); if (active === t) active = null; }
@@ -1495,10 +1512,9 @@ document.addEventListener('pointerdown', (e) => {
   if (!t) { if (active && !e.target.closest('[data-cells-status], .toasts')) clearCells(active); return; }
   if (e.button !== 0 || e.target.closest('input, select, textarea, label, .col-resize, thead button')) return;
   const th = e.target.closest('thead th[data-key]'), td = e.target.closest('tbody td'), s = state.get(nameOf(t));
-  if (th) { const c = heads(t).indexOf(th); e.preventDefault(); selectCells(t, e.shiftKey && s && s.column ? [0, s.a[1]] : [0, c], [lastRow(t), c], { column: true }); drag = { t, column: true }; return; }
+  if (th) { const c = heads(t).indexOf(th); selectCells(t, e.shiftKey && s && s.column ? [0, s.a[1]] : [0, c], [lastRow(t), c], { column: true }); drag = { t, column: true }; return; }
   if (!td) return;
   const c = colOf(t, td), r = rowOf(t, td.parentElement); if (c < 0) return;
-  if (!e.target.closest('a, button')) e.preventDefault(); // no text selection while dragging; links and buttons keep their click
   selectCells(t, e.shiftKey && s && !s.column ? s.a : [r, c], [r, c]); drag = { t, moved: false };
 });
 document.addEventListener('pointermove', (e) => {
@@ -1514,12 +1530,20 @@ document.addEventListener('pointerup', () => {
   if (drag && drag.moved) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, true), 0); }
   drag = null;
 });
+document.addEventListener('pointercancel', () => { drag = null; });
+const openCell = (t, row, col) => t.dispatchEvent(new CustomEvent('grin:cellopen', { bubbles: true, detail: { row, key: heads(t)[col].dataset.key } }));
+document.addEventListener('dblclick', (e) => {
+  const t = tableOf(e.target), td = t && e.target.closest('tbody td'); if (!td || e.target.closest('a, button, input, select, textarea, label')) return;
+  const c = colOf(t, td); if (c >= 0) openCell(t, rowOf(t, td.parentElement), c);
+});
 document.addEventListener('keydown', (e) => {
   const t = active && document.contains(active) ? active : active && document.querySelector(`table.table[data-cells="${CSS.escape(nameOf(active))}"]`);
-  const s = t && state.get(nameOf(t)); if (!s || isField(document.activeElement) || document.querySelector('dialog[open]')) return;
+  const s = t && state.get(nameOf(t)); if (!s || !hasKeys(t)) return;
   const nr = lastRow(t), nc = heads(t).length - 1, mod = e.ctrlKey || e.metaKey;
   const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
-  if (mv && !mod && !e.altKey) { e.preventDefault(); const n = [Math.max(0, Math.min(nr, s.b[0] + mv[0])), Math.max(0, Math.min(nc, s.b[1] + mv[1]))]; selectCells(t, e.shiftKey ? s.a : n, n, { column: e.shiftKey && s.column && !mv[0] }); return; }
+  // after the arrows, a name button clicked before does not keep Enter for its own row
+  if (mv && !mod && !e.altKey) { e.preventDefault(); if (document.activeElement !== document.body) document.activeElement.blur(); const n = [Math.max(0, Math.min(nr, s.b[0] + mv[0])), Math.max(0, Math.min(nc, s.b[1] + mv[1]))]; selectCells(t, e.shiftKey ? s.a : n, n, { column: e.shiftKey && s.column && !mv[0], scroll: true }); return; }
+  if (e.key === 'Enter' && !mod && !e.altKey && !(document.activeElement.closest && document.activeElement.closest('a, button'))) { e.preventDefault(); openCell(t, s.b[0], s.b[1]); return; }
   if (e.key === 'Escape') { clearCells(t); return; }
   if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); selectCells(t, [0, 0], [nr, nc], { column: true }); return; }
   if (e.key === ' ' && e.shiftKey && !mod) { e.preventDefault(); selectCells(t, [s.a[0], 0], [s.b[0], nc]); return; }
@@ -1527,7 +1551,7 @@ document.addEventListener('keydown', (e) => {
 });
 document.addEventListener('copy', (e) => {
   const t = active && document.contains(active) ? active : null, s = t && state.get(nameOf(t));
-  if (!s || isField(document.activeElement)) return;
+  if (!s || !hasKeys(t)) return;
   const sel = getSelection(); if (sel && String(sel).trim()) return; // text marked with the mouse copies as text
   const R = range(s), detail = { ...R, keys: heads(t).slice(R.c0, R.c1 + 1).map((h) => h.dataset.key), column: !!s.column, text: copyText(t) };
   t.dispatchEvent(new CustomEvent('grin:cellcopy', { bubbles: true, detail }));
@@ -1538,7 +1562,7 @@ document.addEventListener('copy', (e) => {
 });
 
 // setupCells() repaints the selection after the page redraws a table with the same data-cells name
-function setupCells(root = document) { root.querySelectorAll('table.table[data-cells]').forEach((t) => { if (state.has(nameOf(t))) { if (active && !document.contains(active) && nameOf(active) === nameOf(t)) active = t; paint(t); announce(t); } }); }
+function setupCells(root = document) { root.querySelectorAll('table.table[data-cells]').forEach((t) => { if (state.has(nameOf(t))) { if (active && !document.contains(active) && nameOf(active) === nameOf(t)) active = t; paint(t); announce(t); const s = state.get(nameOf(t)); if (s.scroll) { s.scroll = false; reveal(t); } } }); }
 Object.assign(Grin, { selectCells, clearCells, setupCells });
 }
 

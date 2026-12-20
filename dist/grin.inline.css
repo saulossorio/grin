@@ -1,4 +1,4 @@
-/* Grin 3.29 · CSS com as fontes dentro (Geist e Geist Mono, licença SIL OFL 1.1) · https://github.com/saulossorio/grin
+/* Grin 3.30 · CSS com as fontes dentro (Geist e Geist Mono, licença SIL OFL 1.1) · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -1405,7 +1405,7 @@ a.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
    after copying, the line is dashed. The marked header shows the whole column. */
 .table[data-cells] td { user-select: none; -webkit-user-select: none; }
 .table[data-cells] td:not(.sticky-col) { position: relative; }
-.table[data-cells] thead th[data-key] { cursor: default; }
+.table[data-cells] thead th[data-key] { cursor: default; user-select: none; -webkit-user-select: none; }
 .table[data-cells] tbody td.cell-selected, .table[data-cells] tbody tr:hover td.cell-selected, .table[data-cells] th.cell-selected { background: color-mix(in oklch, var(--primary) 16%, var(--surface)); }
 .table[data-cells] th.cell-selected { color: var(--foreground); }
 .table[data-cells] td.cell-selected .input { background: transparent; }

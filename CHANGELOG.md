@@ -1,5 +1,11 @@
 # Mudanças
 
+## 3.30 · 19/12/2026
+- Tabela, células marcadas: o clique numa célula tira o foco do campo em uso. Na 3.29, depois de uma busca, o foco continuava no campo e as setas e Ctrl+C não funcionavam na tabela. O clique também volta a disparar `mousedown`, que fecha os menus das ferramentas.
+- Evento `grin:cellopen` (`detail.row`, `detail.key`) no clique duplo e com Enter numa célula, para a página abrir o registro.
+- Com as setas, a área de rolagem acompanha a célula marcada, sem cobri-la com o cabeçalho e as colunas fixas.
+- As teclas e a cópia só valem com o foco na página ou na tabela. Com uma gaveta modal aberta (`[inert]`) ou o foco em outro controle, a tabela não responde.
+
 ## 3.29 · 18/12/2026
 - Tabela: células marcadas como numa planilha (`table.table[data-cells]`, `components/table/cells.js`). Um clique marca uma célula, arrastar ou Shift+clique marca um retângulo e o clique no nome da coluna marca a coluna inteira. Teclado com setas, Shift e setas, Shift+Espaço, Ctrl+Espaço, Ctrl+A e Esc. Ctrl+C copia o retângulo como texto separado por tabulação, com os números de `td[data-value]`, e mostra um aviso. As células marcadas usam `.cell-selected` e, depois da cópia, `.cell-copied`. O pé da tabela (`[data-cells-status]`, `.table-status`) mostra o número de células ou, numa coluna numérica, a soma e a média. Eventos `grin:cellselect`, `grin:cellcopy` e `grin:cellrow` e funções `selectCells()`, `clearCells()` e `setupCells()` para tabelas com páginas e tabelas redesenhadas pela página.
 - Cabeçalho com nome e botão de ordenar separados (`.th-label` e `button.th-sort`, só o ícone), para tabelas em que o clique no nome marca a coluna.

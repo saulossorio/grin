@@ -162,7 +162,7 @@
    after copying, the line is dashed. The marked header shows the whole column. */
 .table[data-cells] td { user-select: none; -webkit-user-select: none; }
 .table[data-cells] td:not(.sticky-col) { position: relative; }
-.table[data-cells] thead th[data-key] { cursor: default; }
+.table[data-cells] thead th[data-key] { cursor: default; user-select: none; -webkit-user-select: none; }
 .table[data-cells] tbody td.cell-selected, .table[data-cells] tbody tr:hover td.cell-selected, .table[data-cells] th.cell-selected { background: color-mix(in oklch, var(--primary) 16%, var(--surface)); }
 .table[data-cells] th.cell-selected { color: var(--foreground); }
 .table[data-cells] td.cell-selected .input { background: transparent; }
