@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.36 · 20/12/2026
+- Tabela: `.sticky-end` prende a coluna de ações na borda direita. Ela é sempre a última, para não partir ao meio um bloco de células marcadas. Até 900 px de largura, fica no fim, sem prender.
+
 ## 3.35 · 20/12/2026
 - Tabela, células marcadas: funcionam dentro de um drawer ou modal aberto (`dialog[open]`), com as teclas, a cópia e o menu do botão direito por cima dele. O primeiro Esc limpa a marca; o seguinte fecha o drawer.
 - Tabela, células marcadas: os decimais de `td[data-value]` nas colunas numéricas são copiados com vírgula. Com ponto, o Excel em português lia o número como texto ou data.

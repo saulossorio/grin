@@ -394,6 +394,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
           <li>Uma situação dentro da célula (<code>.badge</code>) aparece só com ícone e texto, sem a pílula, porque a pílula se repetiria em todas as linhas. O ícone fica, para que a situação não dependa só da cor.</li>
           <li>Três níveis de problema num valor: <code>.cell-crit</code> (impede o uso do dado), <code>.cell-warn</code> (pede atenção) e <code>.cell-info</code> (sugestão, só um sublinhado pontilhado). A célula com problema tem o texto na cor do tom e uma linha na borda esquerda, sem fundo. No campo, a mensagem usa o mesmo tom: <code>.field-message</code>, <code>.field-message.warn</code> ou <code>.field-message.info</code>. Só o erro muda a borda do campo (<code>aria-invalid="true"</code>); o dado que falta usa <code>data-state="missing"</code>.</li>
           <li>A barra de ações em massa (<code>.bulk-bar</code>) aparece só enquanto há linhas marcadas. Ela flutua centralizada no pé da lista, por cima do conteúdo, para não empurrar a tabela: numa página que rola, <code>position: sticky; bottom: 24px; margin-inline: auto</code>. Os botões são <code>.btn.xs</code>, e a ação destrutiva é <code>.btn.xs.danger</code>. "Limpar seleção" pode vir por último, como <code>.link</code>.</li>
+          <li>Uma coluna de ações com vários botões usa <code>.sticky-end</code> no título e nas células. Ela é sempre a última e fica presa na borda direita: no meio da tabela, partiria um bloco de células marcadas. Até 900 px de largura, fica no fim sem prender.</li>
           <li>O botão Colunas abre um menu com uma linha por coluna (<code>.menu-item.sortable</code>): a alça <code>.drag-handle</code> com o ícone <code>grip-vertical</code>, a caixa que mostra ou esconde a coluna e o botão <code>.btn.icon.xs.ghost</code> com o ícone <code>pin</code> e <code>aria-pressed</code>, que fixa a coluna à esquerda. As colunas fixas ficam num grupo no topo do menu, na mesma ordem da tabela. A ordem muda arrastando a alça ou com Alt e as setas para cima e para baixo; durante o arraste, o item fica esmaecido (<code>.dragging</code>) e uma linha marca o destino (<code>.drop-before</code>, <code>.drop-after</code>). Com mais de 12 colunas, o menu tem uma busca no topo. "Restaurar" volta à ordem e às colunas da importação. Um diálogo só é usado se o menu não couber na tela.</li>
         </ul>
       </section>
@@ -923,7 +924,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.35</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.36</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>

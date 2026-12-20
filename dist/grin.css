@@ -1,4 +1,4 @@
-/* Grin 3.35 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
+/* Grin 3.36 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -1348,6 +1348,11 @@ a.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
 .table td.sticky-col { background: var(--surface); }
 .table .sticky-col + .sticky-col { left: 44px; }
 .table .sticky-col.last { box-shadow: 6px 0 8px -8px oklch(0 0 0 / 0.35); }
+.table .sticky-end { position: sticky; right: 0; z-index: 1; background: var(--surface); box-shadow: inset 1px 0 0 var(--border), -6px 0 8px -8px oklch(0 0 0 / 0.35); } /* actions column: always the last one, so it never splits a block of marked cells */
+.table th.sticky-end { z-index: 3; background: var(--table-head); }
+.table tbody tr:hover td.sticky-end { background: var(--row-hover); }
+.table tr[aria-selected="true"] td.sticky-end { background: var(--row-selected); }
+@media (max-width: 900px) { .table .sticky-end { position: static; box-shadow: none; } } /* small screens: at the end, not pinned */
 .table tbody tr:hover td.sticky-col { background: var(--row-hover); }
 .table tr[aria-selected="true"] td.sticky-col { background: var(--row-selected); }
 
@@ -1405,7 +1410,7 @@ a.card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md);
    after copying, the line is dashed and runs clockwise around the rectangle, as in Excel. --cell-x and --cell-y
    (cells.js) are the cell's place in the rectangle, so the dashes continue from one cell to the next. The marked header shows the whole column. */
 .table[data-cells] td { user-select: none; -webkit-user-select: none; }
-.table[data-cells] td:not(.sticky-col) { position: relative; }
+.table[data-cells] td:not(.sticky-col, .sticky-end) { position: relative; }
 .table[data-cells] thead th[data-key] { cursor: default; user-select: none; -webkit-user-select: none; }
 .table[data-cells] tbody td.cell-selected, .table[data-cells] tbody tr:hover td.cell-selected, .table[data-cells] th.cell-selected { background: color-mix(in oklch, var(--primary) 16%, var(--surface)); }
 /* The row of the right-click menu, lightly marked while it is open; the menu opens at once, like those of the system */

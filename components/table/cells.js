@@ -98,8 +98,9 @@ function reveal(t) {
   const c = td.getBoundingClientRect(), b = box.getBoundingClientRect(), top = b.top + box.clientTop + t.tHead.offsetHeight, bottom = b.top + box.clientTop + box.clientHeight;
   if (c.top < top) box.scrollTop -= top - c.top; else if (c.bottom > bottom) box.scrollTop += c.bottom - bottom;
   if (getComputedStyle(td).position === 'sticky') return;
-  let left = b.left + box.clientLeft; const right = left + box.clientWidth;
+  let left = b.left + box.clientLeft, right = left + box.clientWidth;
   for (const x of td.parentElement.cells) if (getComputedStyle(x).position === 'sticky' && getComputedStyle(x).left !== 'auto') left = Math.max(left, x.getBoundingClientRect().right);
+    else if (x.classList.contains('sticky-end') && getComputedStyle(x).position === 'sticky') right = Math.min(right, x.getBoundingClientRect().left);
   if (c.left < left) box.scrollLeft -= left - c.left; else if (c.right > right) box.scrollLeft += c.right - right;
 }
 
