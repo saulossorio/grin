@@ -1,8 +1,8 @@
-/* Grin 3.31 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.32 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.31';
+Grin.version = '3.32';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1488,8 +1488,8 @@ function announce(t) {
 
 function selectCells(t, a, b, { column = false, scroll = false } = {}) {
   state.set(nameOf(t), { a, b, column, scroll }); active = t;
-  // the active cell outside the page: the page changes the page and redraws
-  if (!bodyRows(t).some((tr) => rowOf(t, tr) === b[0])) t.dispatchEvent(new CustomEvent('grin:cellrow', { bubbles: true, detail: { row: b[0] } }));
+  // the arrows reached a cell outside the page: the page changes the page and redraws. Marking a column or everything keeps the page
+  if (scroll && !bodyRows(t).some((tr) => rowOf(t, tr) === b[0])) t.dispatchEvent(new CustomEvent('grin:cellrow', { bubbles: true, detail: { row: b[0] } }));
   const now = document.querySelector(`table.table[data-cells="${CSS.escape(nameOf(t))}"]`) || t;
   paint(now); announce(now); if (scroll) { if (bodyRows(now).some((tr) => rowOf(now, tr) === b[0])) state.get(nameOf(now)).scroll = false; reveal(now); }
 }

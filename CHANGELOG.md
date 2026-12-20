@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.32 · 19/12/2026
+- Tabela, células marcadas: em tabelas com páginas, marcar uma coluna ou a tabela inteira não muda de página. Antes, `grin:cellrow` disparava para a última linha. O evento agora só dispara com as setas.
+
 ## 3.31 · 19/12/2026
 - Tabela, células marcadas: as teclas e a cópia funcionam com o foco num elemento que contém a tabela, como `main[tabindex="-1"]`. Na 3.30, nesse caso, a tabela não respondia.
 
