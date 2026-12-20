@@ -1,5 +1,9 @@
 # Mudanças
 
+## 3.33 · 20/12/2026
+- Tabela, células marcadas: depois da cópia, os traços da borda correm em volta do retângulo, como no Excel, e continuam de uma célula para a outra. Antes, a borda só ficava tracejada, parada. Com “reduzir movimento”, ficam parados.
+- Função `markCopied()`, para a página que copia as células por um menu próprio mostrar a mesma borda.
+
 ## 3.32 · 19/12/2026
 - Tabela, células marcadas: em tabelas com páginas, marcar uma coluna ou a tabela inteira não muda de página. Antes, `grin:cellrow` disparava para a última linha. O evento agora só dispara com as setas.
 

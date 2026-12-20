@@ -78,6 +78,11 @@ function paint(t) {
   };
   for (const [r, cols] of map) if (r >= R.r0 && r <= R.r1) for (let c = R.c0; c <= R.c1; c++) if (cols[c]) mark(cols[c], r, c, r === R.r0 && !s.column);
   if (s.column) for (let c = R.c0; c <= R.c1; c++) { const th = hs[c]; if (th) { th.classList.add('cell-selected', 'cell-top'); if (c === R.c0) th.classList.add('cell-left'); if (c === R.c1) th.classList.add('cell-right'); if (s.copied) th.classList.add('cell-copied'); } }
+  if (!s.copied) return;
+  // the dashes of each cell continue those of the cell before it; all the reads come before the writes
+  const els = [...t.querySelectorAll('.cell-copied')], at = els.map((el) => el.getBoundingClientRect()); if (!els.length) return;
+  const x0 = Math.min(...at.map((r) => r.left)), y0 = Math.min(...at.map((r) => r.top)), shift = (v) => `${-Math.round((v % 10) * 10) / 10}px`;
+  els.forEach((el, i) => { el.style.setProperty('--cell-x', shift(at[i].left - x0)); el.style.setProperty('--cell-y', shift(at[i].top - y0)); });
 }
 
 // scrolls the active cell into view, below the sticky header and beside the sticky columns
@@ -107,6 +112,9 @@ export function selectCells(t, a, b, { column = false, scroll = false } = {}) {
   const now = document.querySelector(`table.table[data-cells="${CSS.escape(nameOf(t))}"]`) || t;
   paint(now); announce(now); if (scroll) { if (bodyRows(now).some((tr) => rowOf(now, tr) === b[0])) state.get(nameOf(now)).scroll = false; reveal(now); }
 }
+
+// for a page that copies the marked cells by itself, such as from a menu: shows the same line as Ctrl+C
+export function markCopied(t) { const s = state.get(nameOf(t)); if (s) { s.copied = true; paint(t); } }
 
 export function clearCells(t) { if (!state.has(nameOf(t))) return; state.delete(nameOf(t)); paint(t); announce(t); if (active === t) active = null; }
 

@@ -1,8 +1,8 @@
-/* Grin 3.32 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
+/* Grin 3.33 · comportamentos em JavaScript; inclua com <script src="grin.js" defer> · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 'use strict';
 const Grin = (window.Grin = window.Grin || {});
-Grin.version = '3.32';
+Grin.version = '3.33';
 
 // ---------- scripts/utils.js ----------
 {
@@ -1464,6 +1464,11 @@ function paint(t) {
   };
   for (const [r, cols] of map) if (r >= R.r0 && r <= R.r1) for (let c = R.c0; c <= R.c1; c++) if (cols[c]) mark(cols[c], r, c, r === R.r0 && !s.column);
   if (s.column) for (let c = R.c0; c <= R.c1; c++) { const th = hs[c]; if (th) { th.classList.add('cell-selected', 'cell-top'); if (c === R.c0) th.classList.add('cell-left'); if (c === R.c1) th.classList.add('cell-right'); if (s.copied) th.classList.add('cell-copied'); } }
+  if (!s.copied) return;
+  // the dashes of each cell continue those of the cell before it; all the reads come before the writes
+  const els = [...t.querySelectorAll('.cell-copied')], at = els.map((el) => el.getBoundingClientRect()); if (!els.length) return;
+  const x0 = Math.min(...at.map((r) => r.left)), y0 = Math.min(...at.map((r) => r.top)), shift = (v) => `${-Math.round((v % 10) * 10) / 10}px`;
+  els.forEach((el, i) => { el.style.setProperty('--cell-x', shift(at[i].left - x0)); el.style.setProperty('--cell-y', shift(at[i].top - y0)); });
 }
 
 // scrolls the active cell into view, below the sticky header and beside the sticky columns
@@ -1493,6 +1498,9 @@ function selectCells(t, a, b, { column = false, scroll = false } = {}) {
   const now = document.querySelector(`table.table[data-cells="${CSS.escape(nameOf(t))}"]`) || t;
   paint(now); announce(now); if (scroll) { if (bodyRows(now).some((tr) => rowOf(now, tr) === b[0])) state.get(nameOf(now)).scroll = false; reveal(now); }
 }
+
+// for a page that copies the marked cells by itself, such as from a menu: shows the same line as Ctrl+C
+function markCopied(t) { const s = state.get(nameOf(t)); if (s) { s.copied = true; paint(t); } }
 
 function clearCells(t) { if (!state.has(nameOf(t))) return; state.delete(nameOf(t)); paint(t); announce(t); if (active === t) active = null; }
 
@@ -1563,7 +1571,7 @@ document.addEventListener('copy', (e) => {
 
 // setupCells() repaints the selection after the page redraws a table with the same data-cells name
 function setupCells(root = document) { root.querySelectorAll('table.table[data-cells]').forEach((t) => { if (state.has(nameOf(t))) { if (active && !document.contains(active) && nameOf(active) === nameOf(t)) active = t; paint(t); announce(t); const s = state.get(nameOf(t)); if (s.scroll) { s.scroll = false; reveal(t); } } }); }
-Object.assign(Grin, { selectCells, clearCells, setupCells });
+Object.assign(Grin, { selectCells, markCopied, clearCells, setupCells });
 }
 
 // ---------- components/datefield/datefield.js ----------

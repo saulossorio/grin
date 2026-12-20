@@ -159,7 +159,8 @@
 /* Search match inside a cell: <mark> (global style) */
 
 /* Cells marked as in a spreadsheet (table[data-cells]): tinted background and a 2 px line around the rectangle;
-   after copying, the line is dashed. The marked header shows the whole column. */
+   after copying, the line is dashed and runs clockwise around the rectangle, as in Excel. --cell-x and --cell-y
+   (cells.js) are the cell's place in the rectangle, so the dashes continue from one cell to the next. The marked header shows the whole column. */
 .table[data-cells] td { user-select: none; -webkit-user-select: none; }
 .table[data-cells] td:not(.sticky-col) { position: relative; }
 .table[data-cells] thead th[data-key] { cursor: default; user-select: none; -webkit-user-select: none; }
@@ -171,7 +172,18 @@
 .table[data-cells] .cell-bottom::after { border-bottom-width: 2px; }
 .table[data-cells] .cell-left::after { border-left-width: 2px; }
 .table[data-cells] .cell-right::after { border-right-width: 2px; }
-.table[data-cells] .cell-copied::after { border-style: dashed; }
+.table[data-cells] .cell-copied::after {
+  --dash-x: linear-gradient(90deg, var(--primary) 60%, transparent 60%); --dash-y: linear-gradient(var(--primary) 60%, transparent 60%);
+  border-width: 0; background: var(--dash-x) repeat-x, var(--dash-y) repeat-y, var(--dash-x) repeat-x, var(--dash-y) repeat-y;
+  background-size: 10px var(--dash-top, 0), var(--dash-right, 0) 10px, 10px var(--dash-bottom, 0), var(--dash-left, 0) 10px;
+  background-position: var(--cell-x, 0px) 0, 100% var(--cell-y, 0px), var(--cell-x, 0px) 100%, 0 var(--cell-y, 0px);
+  animation: grin-cells-copied 500ms linear infinite;
+}
+.table[data-cells] .cell-copied.cell-top::after { --dash-top: 2px; }
+.table[data-cells] .cell-copied.cell-right::after { --dash-right: 2px; }
+.table[data-cells] .cell-copied.cell-bottom::after { --dash-bottom: 2px; }
+.table[data-cells] .cell-copied.cell-left::after { --dash-left: 2px; }
+@keyframes grin-cells-copied { to { background-position: calc(var(--cell-x, 0px) + 10px) 0, 100% calc(var(--cell-y, 0px) + 10px), calc(var(--cell-x, 0px) - 10px) 100%, 0 calc(var(--cell-y, 0px) - 10px); } }
 .table-status { margin-left: auto; color: var(--muted-foreground); font-size: var(--text-sm); text-align: right; font-variant-numeric: tabular-nums; }
 .table-status b { color: var(--foreground); font-weight: var(--weight-semibold); }
 .table th .th-label { overflow: hidden; text-overflow: ellipsis; }
