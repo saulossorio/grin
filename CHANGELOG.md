@@ -1,5 +1,8 @@
 # Mudanças
 
+## 3.37 · 20/12/2026
+- Tabela: em telas de até 900 px, a coluna `.sticky-end` fazia a página inteira rolar para o lado. Agora só a tabela rola.
+
 ## 3.36 · 20/12/2026
 - Tabela: `.sticky-end` prende a coluna de ações na borda direita. Ela é sempre a última, para não partir ao meio um bloco de células marcadas. Até 900 px de largura, fica no fim, sem prender.
 

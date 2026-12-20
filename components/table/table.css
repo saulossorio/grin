@@ -109,7 +109,7 @@
 .table th.sticky-end { z-index: 3; background: var(--table-head); }
 .table tbody tr:hover td.sticky-end { background: var(--row-hover); }
 .table tr[aria-selected="true"] td.sticky-end { background: var(--row-selected); }
-@media (max-width: 900px) { .table .sticky-end { position: static; box-shadow: none; } } /* small screens: at the end, not pinned */
+@media (max-width: 900px) { .table .sticky-end { position: relative; right: auto; box-shadow: none; } } /* small screens: at the end, not pinned */
 .table tbody tr:hover td.sticky-col { background: var(--row-hover); }
 .table tr[aria-selected="true"] td.sticky-col { background: var(--row-selected); }
 
