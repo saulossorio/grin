@@ -87,3 +87,4 @@ Depois confira as páginas num servidor local (`python3 -m http.server`) nos tem
 - **Adotar o Grin em outra ferramenta:** siga "Adotar o Grin num projeto existente" em `docs/installation.html`. Copie os arquivos de `dist/` de uma versão publicada em Releases, nunca do ramo principal.
 - **Publicar uma versão:** depois do commit e do build do Pages, crie a tag e a release: `git tag vX.Y && git push origin vX.Y && gh release create vX.Y --notes "…"` (as notas são a entrada do CHANGELOG).
 - **Novo ícone:** acrescente o desenho (viewBox 24, traço 2, estilo Lucide) em `ICONS` de `scripts/utils.js`.
+- **Pendências:** as mudanças pedidas e ainda não implementadas ficam em `BACKLOG.md`. Ao implementar um item, tire-o de lá e anote a mudança no `CHANGELOG.md`.
