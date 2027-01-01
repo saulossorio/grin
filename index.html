@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grin Design System</title>
 <meta name="description" content="Grin: design system para ferramentas web que trabalham com dados. Tokens, componentes, padrões de uso e regras de acessibilidade.">
-<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/fonts.css">
 <link rel="stylesheet" href="styles/variables.css">
@@ -25,10 +25,10 @@
     <main class="docs-main" id="content">
 
       <section class="home-hero" aria-labelledby="t-hero">
-        <span class="overline">Design system · versão 3.38</span>
+        <span class="overline">Design system · versão 3.39</span>
         <h1 class="home-title" id="t-hero"><svg class="app-logo-mark" viewBox="0 0 100 86.6025" aria-hidden="true" focusable="false"><path d="M0 86.6025 50 0 100 86.6025Z"/></svg>Grin</h1>
         <p class="lead home-lead">Grin é um design system para ferramentas web que trabalham com dados, como bases de registros, importação e revisão de planilhas, cadastros, painéis de indicadores e páginas de método e ajuda. Ele reúne os tokens de estilo, os componentes e as regras de uso e de acessibilidade, com exemplos e código.</p>
-        <div class="home-facts"><span><b>35</b> componentes</span><span><b>54</b> tokens de cor</span><span><b>4</b> temas</span><span><b>2</b> densidades</span><span>Tela de referência <b>1200 px</b></span></div>
+        <div class="home-facts"><span><b>40</b> componentes</span><span><b>54</b> tokens de cor</span><span><b>4</b> temas</span><span><b>2</b> densidades</span><span>Tela de referência <b>1200 px</b></span></div>
         <div class="home-actions"><a class="btn primary lg" href="docs/installation.html"><i data-icon="download"></i>Instalação</a><a class="btn lg" href="docs/components.html"><i data-icon="layout-grid"></i>Componentes</a></div>
       </section>
 
@@ -102,7 +102,7 @@
           <span class="tile-head">Campo de formulário<i data-icon="external-link"></i></span>
           <div class="tile-body">
             <div class="field"><span class="field-label">Nome <span class="required">*</span></span><span class="input tile-input">Ana Lima</span></div>
-            <div class="field"><span class="field-label">E-mail corporativo <span class="required">*</span></span><span class="input tile-input" aria-invalid="true">ana@gmail.com</span><span class="field-message"><i data-icon="alert-circle"></i>Use o e-mail da empresa.</span></div>
+            <div class="field"><span class="field-label">E-mail corporativo <span class="required">*</span></span><span class="input tile-input" aria-invalid="true">ana@gmail.com</span><span class="field-message"><i data-icon="alert-circle"></i>gmail.com é um provedor pessoal. O convite vale com o e-mail corporativo.</span></div>
           </div>
         </a>
         <a class="tile span-7" href="docs/components.html#alert">
@@ -166,7 +166,7 @@
             <div class="tour-card tile-layer">
               <div class="tour-top"><span class="tour-count">Passo 2 de 4</span></div>
               <div class="progress sm"><i style="width:50%"></i></div>
-              <h3>Busque qualquer pessoa</h3>
+              <h3>Busca de pessoas</h3>
               <p>Por nome, e-mail ou empresa.</p>
               <div class="tour-actions"><span class="btn xs">Voltar</span><span class="spacer"></span><span class="btn xs primary">Próximo<i data-icon="arrow-right"></i></span></div>
             </div>
@@ -191,7 +191,7 @@
         <a class="tile span-4" href="docs/components.html#empty">
           <span class="tile-head">Estado vazio<i data-icon="external-link"></i></span>
           <div class="tile-body">
-            <div class="empty-state tile-empty"><span class="empty-state-icon"><i data-icon="search"></i></span><h3>Nenhuma pessoa encontrada</h3><p>Procure por outro nome ou e-mail.</p></div>
+            <div class="empty-state tile-empty"><span class="empty-state-icon"><i data-icon="search"></i></span><h3>Nenhuma pessoa encontrada</h3><p>A busca aceita nome, e-mail ou empresa.</p></div>
           </div>
         </a>
         <a class="tile span-8" href="docs/foundations.html#icons">
@@ -221,7 +221,7 @@
 
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.38</span><a href="https://github.com/saulossorio/grin/blob/main/CHANGELOG.md">Mudanças</a><a href="https://github.com/saulossorio/grin">Repositório</a></footer>
+      <footer class="docs-footer"><span>Grin 3.39</span><a href="https://github.com/saulossorio/grin/blob/main/CHANGELOG.md">Mudanças</a><a href="https://github.com/saulossorio/grin">Repositório</a></footer>
     </main>
   </div>
 </div>
@@ -257,7 +257,7 @@ fetch('CHANGELOG.md').then((r) => r.text()).then((text) => {
   document.getElementById('news-date').textContent = date ?? '';
   const items = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
   document.getElementById('news-list').innerHTML = items.slice(0, 6).map((i) => `<li>${md(i)}</li>`).join('');
-}).catch(() => { document.getElementById('news-list').innerHTML = '<li class="text-secondary">Veja as mudanças no repositório.</li>'; });
+}).catch(() => { document.getElementById('news-list').innerHTML = '<li class="text-secondary">A lista de mudanças está no repositório.</li>'; });
 </script>
 </body>
 </html>

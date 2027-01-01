@@ -1,0 +1,6 @@
+<!-- Grin field filter. data-fields lists the fields and their types (text, list, date, number); list fields carry options.
+     The button opens the panel, each filter becomes a chip and every change fires grin:filter. Load filter.js. -->
+<div class="field-filter" data-fields='[{"key":"nome","label":"Nome","type":"text"},{"key":"situacao","label":"Situação","type":"list","options":["Ativa","Inativa","Arquivada"]},{"key":"atualizado","label":"Atualizado em","type":"date"},{"key":"eventos","label":"Eventos","type":"number"}]'>
+  <div class="chip-group"><button type="button" class="btn sm field-filter-add"><i data-icon="filter"></i>Filtro</button></div>
+</div>
+<script type="module" src="filter.js"></script>

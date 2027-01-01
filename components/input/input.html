@@ -1,10 +1,10 @@
 <!-- Grin field. The label is always visible and tied to the control (for/id).
      Error: aria-invalid="true" on the control + .field-message linked by aria-describedby.
-     Message format: what happened, why, what to do. -->
+     Message format: what is missing or wrong and what is accepted, never an order. -->
 <div class="field">
   <label class="field-label" for="email">E-mail corporativo<span class="required" aria-hidden="true">*</span></label>
   <input class="input" id="email" type="email" value="ana@gmail.com" required aria-invalid="true" aria-describedby="email-msg">
-  <p class="field-message" id="email-msg"><i data-icon="alert-circle"></i>Use o e-mail corporativo. gmail.com é um provedor pessoal.</p>
+  <p class="field-message" id="email-msg"><i data-icon="alert-circle"></i>gmail.com é um provedor pessoal. O convite vale com o e-mail corporativo.</p>
 </div>
 <div class="field">
   <label class="field-label" for="sector">Setor</label>

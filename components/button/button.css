@@ -1,5 +1,5 @@
 /* Grin button. Height follows the density (--control-h). Variants: default (secondary), primary, danger, ghost, dashed.
-   Sizes: xs, default, lg. Shape: .icon for icon-only buttons (always with aria-label).
+   Sizes: xs, sm, default, lg. Shape: .icon for icon-only buttons (always with aria-label).
    A light relief at the base (--shadow-control) and a small press when clicked. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;

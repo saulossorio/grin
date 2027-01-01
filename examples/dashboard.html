@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exemplo: lista de pessoas · Grin</title>
 <meta name="description" content="Exemplo do Grin: lista de dados com indicadores, busca, filtros, tabela, ações em massa, gaveta e diálogo.">
-<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles/fonts.css">
 <link rel="stylesheet" href="../styles/variables.css">
@@ -159,7 +159,7 @@ function openRecord(i) {
   document.getElementById('record-sub').textContent = [p.role, p.company].filter(Boolean).join(' · ');
   const av = document.getElementById('record-avatar'); av.className = `avatar lg ${TONES[i % TONES.length]}`; av.textContent = initials(p.name);
   const tone = STATE[p.state][0];
-  const alert = p.problem ? `<div class="alert ${tone === 'ok' ? '' : tone}">${icon(STATE[p.state][1])}<div class="alert-body"><span class="alert-title">${esc(p.problem)}.</span> ${p.state === 'crit' ? 'Esta linha não pode ser importada. Complete o campo.' : 'Pode ser importada, mas vale conferir.'}</div></div>` : '';
+  const alert = p.problem ? `<div class="alert ${tone === 'ok' ? '' : tone}">${icon(STATE[p.state][1])}<div class="alert-body"><span class="alert-title">${esc(p.problem)}.</span> ${p.state === 'crit' ? 'A linha só entra na importação com o campo completo.' : 'A linha entra na importação com aviso.'}</div></div>` : '';
   const invalidEmail = p.state !== 'ok' && /e-mail/i.test(p.problem ?? '');
   document.getElementById('record-body').innerHTML = `<div class="facts"><div><small>Eventos</small><b>${p.events}</b></div><div><small>Situação</small><b>${STATE[p.state][2]}</b></div></div>${alert}<div>
     <div class="field-row"><label class="field-label" for="f-name">Nome</label><input class="input" id="f-name" value="${esc(p.name)}"></div>

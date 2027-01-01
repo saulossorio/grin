@@ -1,4 +1,4 @@
-/* Grin 3.38 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
+/* Grin 3.39 · CSS; fontes em fonts/ · https://github.com/saulossorio/grin
    Gerado por tools/bundle.mjs a partir dos arquivos do repositório. Não edite à mão. */
 /* ---------- styles/fonts.css ---------- */
 /* Grin: fonts. Geist and Geist Mono, variable weight 100 to 900, from the official release
@@ -816,7 +816,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 /* ---------- components/button/button.css ---------- */
 /* Grin button. Height follows the density (--control-h). Variants: default (secondary), primary, danger, ghost, dashed.
-   Sizes: xs, default, lg. Shape: .icon for icon-only buttons (always with aria-label).
+   Sizes: xs, sm, default, lg. Shape: .icon for icon-only buttons (always with aria-label).
    A light relief at the base (--shadow-control) and a small press when clicked. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;
@@ -2124,12 +2124,13 @@ a.app-logo:focus-visible, .app-logo[role="button"]:focus-visible { outline: 2px 
 /* ---------- components/start/start.css ---------- */
 /* Grin start screen (also: tela inicial, home, welcome, primeira tela). The first screen of a tool, before there is data
    to work on. It uses the same structure as every other screen: the page header (.page-header) in the same place and
-   size and the content below it with the page width. The signature lives in the help panel. Only the description
+   size and the content below it with the page width. The signature lives only in the Sobre section of the help page. Only the description
    is limited to --size-prose, for line length. Nothing is centered in a narrow column, so the title and the content do
    not jump when the person moves to another screen. The free space below the content stays empty: nothing is
    stretched or added to fill it.
    Markup: <div class="page-header">…h1, p.page-description…</div>
-           <main class="page-content start-screen"><div class="start-screen-body">…</div></main> */
+           <main class="page-content start-screen"><div class="start-screen-body">…</div></main>
+   .start-screen only identifies the screen and has no rule of its own: the margins come from .page-content. */
 .start-screen-body { display: flex; flex-direction: column; gap: var(--space-4); }
 /* Cards de início: as formas de começar, lado a lado, com ícone, título e uma linha. Ficam logo abaixo do cabeçalho,
    no lugar do estado vazio, quando a ferramenta não tem dados.

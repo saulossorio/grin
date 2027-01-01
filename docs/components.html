@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Componentes · Grin</title>
 <meta name="description" content="Os componentes do Grin com exemplo ao vivo, código, classes e quando usar.">
-<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles/fonts.css">
 <link rel="stylesheet" href="../styles/variables.css">
@@ -50,7 +50,7 @@ document.addEventListener('click', (e) => {
     <header class="topbar" data-docs-top data-title="Componentes"></header>
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Componentes</h1>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência e assinatura</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#record">Registro em página inteira</a><a href="#new">Novo componente</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência, tema e Ajuda</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#record">Registro em página inteira</a><a href="#new">Novo componente</a></nav>
       </section>
 
       <section class="docs-section" id="button" aria-labelledby="t-button">
@@ -95,7 +95,7 @@ document.addEventListener('click', (e) => {
   <div class="field">
     <label class="field-label" for="ex-email">E-mail corporativo<span class="required" aria-hidden="true">*</span></label>
     <input class="input" id="ex-email" type="email" value="ana@gmail.com" required aria-invalid="true" aria-describedby="ex-email-msg">
-    <p class="field-message" id="ex-email-msg"><i data-icon="alert-circle"></i>Use o e-mail corporativo. gmail.com é um provedor pessoal.</p>
+    <p class="field-message" id="ex-email-msg"><i data-icon="alert-circle"></i>gmail.com é um provedor pessoal. O convite vale com o e-mail corporativo.</p>
   </div>
   <div class="field">
     <label class="field-label" for="ex-sector">Setor</label>
@@ -110,7 +110,7 @@ document.addEventListener('click', (e) => {
 <div class="search"><i data-icon="search"></i><input class="input" type="search" aria-label="Buscar pessoas" placeholder="Buscar por nome ou e-mail"></div>
 <div class="field-row"><label class="field-label" for="ex-row">Telefone</label><input class="input" id="ex-row" value="(11) 98765-4321"></div>
 <div class="field-grid">
-  <div class="field"><label class="field-label" for="ex-missing">Número de funcionários</label><input class="input" id="ex-missing" data-state="missing" placeholder="Sem dado"><span class="field-message warn"><i data-icon="alert-triangle"></i>Dado que falta. O cálculo usa a média do setor até ele ser preenchido.</span></div>
+  <div class="field"><label class="field-label" for="ex-missing">Número de funcionários</label><input class="input" id="ex-missing" data-state="missing" placeholder="Sem dado"><span class="field-message warn"><i data-icon="alert-triangle"></i>Dado que falta.</span></div>
   <div class="field"><label class="field-label" for="ex-sm">Campo e botão pequenos</label><div class="row"><input class="input sm" id="ex-sm" value="Norte Sul" style="flex:1"><button type="button" class="btn sm">Buscar</button></div></div>
 </div>
         </div></div>
@@ -253,7 +253,7 @@ document.addEventListener('click', (e) => {
         <header><h2 id="t-alert">Alerta</h2><p class="aka">Também chamado: alert, banner, callout, aviso, mensagem na página, nota</p></header>
         <div class="demo" data-code><div class="demo-stage column">
 <div class="alert" role="status"><i data-icon="info"></i><div class="alert-body">A planilha tem 1.284 linhas. As colunas foram reconhecidas pelo cabeçalho.</div></div>
-<div class="alert warn" role="status"><i data-icon="alert-triangle"></i><div class="alert-body"><span class="alert-title">14 linhas sem e-mail.</span> A pessoa entra no cadastro, mas não recebe convites. Complete o e-mail ou siga mesmo assim.</div></div>
+<div class="alert warn" role="status"><i data-icon="alert-triangle"></i><div class="alert-body"><span class="alert-title">14 linhas sem e-mail.</span> A pessoa entra no cadastro, mas não recebe convites.</div></div>
 <div class="alert crit" role="alert"><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title">Não foi possível salvar agora.</span> Os dados continuam no formulário. Tentar de novo repete o envio. Código: ERR-7F3A<div class="alert-actions"><button type="button" class="btn xs">Tentar de novo</button></div></div></div>
 <div class="alert ok" role="status"><i data-icon="check-circle"></i><div class="alert-body">Importação concluída: 1.270 pessoas novas e 14 atualizadas.</div></div>
 <div class="alert neutral"><i data-icon="info"></i><div class="alert-body">Os dados desta tela são fictícios.</div></div>
@@ -461,7 +461,6 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 <div class="empty-state">
   <span class="empty-state-icon"><i data-icon="search"></i></span>
   <h3>Nenhuma pessoa corresponde aos filtros.</h3>
-  <p>Tire um filtro ou procure por outro nome.</p>
   <div class="row"><button type="button" class="btn">Limpar filtros</button></div>
 </div>
 <div class="row"><span class="spinner" aria-hidden="true"></span><span role="status">Lendo a planilha: 640 de 1.284 linhas</span></div>
@@ -487,7 +486,9 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
   <a class="nav-item" href="#shell"><i data-icon="book-open"></i><span class="label">Glossário</span></a>
   <div class="sidebar-footer">
     <button type="button" class="nav-item small"><i data-icon="map"></i><span class="label">Tour guiado</span></button>
-    <button type="button" class="nav-item small"><i data-icon="moon"></i><span class="label">Tema escuro</span></button>
+    <button type="button" class="nav-item small" data-theme-toggle><i data-icon="moon"></i><span class="label">Tema escuro</span></button>
+    <button type="button" class="nav-item small" aria-expanded="false" data-popover="ex-appearance"><i data-icon="sliders"></i><span class="label">Aparência</span></button>
+    <a class="nav-item small" href="../examples/tutorial.html"><i data-icon="help-circle"></i><span class="label">Ajuda</span></a>
     <a class="account" href="#shell"><span class="avatar ok">MC</span><div><b>Marina Costa</b><small>marina@nortesul.com.br</small></div></a>
   </div>
 </nav>
@@ -513,7 +514,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </div></div>
         <p>Ajuda é o último item do rodapé da barra lateral, depois de Aparência: um link (<code>a.nav-item.small</code>, ícone <code>help-circle</code>) para a página de Ajuda da ferramenta, com <code>aria-current="page"</code> quando ela está aberta. A página segue <a href="patterns.html#screen">Conteúdo e ajuda</a>, com o índice à esquerda. A seção Sobre, no fim, tem o nome, a versão e o autor da ferramenta, a versão do Grin, o link Código e documentação e o botão <b>Limpar cache</b> (<code>[data-clear-cache]</code>, ícone <code>brush-cleaning</code>), que apaga tudo o que a ferramenta declarou como dela, com confirmação quando há dados salvos.</p>
         <p>Antes de apagar, a página dispara o evento <code>grin:clear-cache-check</code>. A ferramenta acrescenta em <code>e.detail.saved</code> um texto para cada tipo de dado salvo, com a quantidade (por exemplo, <code>'3 empresas'</code>). Com algum texto, um diálogo pede confirmação, com o foco em Cancelar e o botão <b>Apagar tudo</b>. Sem dados salvos, a limpeza acontece direto. Depois de apagar, o evento <code>grin:clear-cache</code> avisa a ferramenta, que apaga ali o que a declaração não cobre. Depois de recarregar, um toast diz "Cache limpo.".</p>
-        <p class="class-list"><code>a.nav-item.small</code> Ajuda · <code>.with-toc.toc-start</code> · <code>[data-clear-cache]</code> · <code>.menu-item[data-clear-cache]</code> (função <code>clearCache()</code>, <code>scripts/cache.js</code>) · <code>[data-theme-toggle]</code> (opcional: sol ou lua, colocado pelo <code>theme.js</code>; o tema também se escolhe no painel Aparência) · <code>.popover.appearance[data-appearance]</code> com <code>components/appearance/appearance.js</code>. As três partes são obrigatórias em toda ferramenta e ficam no rodapé da barra lateral, em todas as telas, nesta ordem: Ajuda, tema, Aparência. O painel Ajuda tem os itens de ajuda da ferramenta (tour guiado, documentação) e, no fim, o bloco Sobre (<code>.help-about</code>) com o nome, a versão e o autor da ferramenta e a versão do Grin. A assinatura da ferramenta fica só ali. Escolher um item fecha o painel. A assinatura no fim da página (<code>.app-footer</code>) fica só em sites de documentação, como o do Grin. Veja <a href="installation.html#required">Instalação</a>.</p>
+        <p class="class-list"><code>a.nav-item.small</code> Ajuda · <code>.with-toc.toc-start</code> · <code>[data-clear-cache]</code> · <code>.menu-item[data-clear-cache]</code> (função <code>clearCache()</code>, <code>scripts/cache.js</code>) · <code>[data-theme-toggle]</code> (opcional: sol ou lua, colocado pelo <code>theme.js</code>; o tema também se escolhe no painel Aparência) · <code>.popover.appearance[data-appearance]</code> com <code>components/appearance/appearance.js</code>. O botão de tema é opcional. O painel Aparência e a Ajuda são obrigatórios em toda ferramenta. Os três ficam no rodapé da barra lateral, em todas as telas, na ordem tema, Aparência e Ajuda. A assinatura da ferramenta fica só na seção Sobre da página de Ajuda. A assinatura no fim da página (<code>.app-footer</code>) fica só em sites de documentação, como o do Grin. Veja <a href="installation.html#required">Instalação</a>.</p>
       </section>
 
       <section class="docs-section" id="help" aria-labelledby="t-help">
@@ -564,7 +565,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 <ol class="steps">
   <li class="step" data-state="done"><span class="step-title">Planilha</span><div class="step-body"><p>convidados-novembro.xlsx · 1.284 linhas</p></div></li>
   <li class="step" data-state="current" aria-current="step"><span class="step-title">Colunas <span class="badge brand">Agora</span></span><div class="step-body"><p>Cada coluna recebe o seu campo, como nome ou e-mail.</p><div class="row"><button type="button" class="btn primary">Continuar</button></div></div></li>
-  <li class="step"><span class="step-title">Corrija as pendências</span><div class="step-body"><p>Linhas sem e-mail ou empresa aparecem primeiro.</p></div></li>
+  <li class="step"><span class="step-title">Pendências</span><div class="step-body"><p>Linhas sem e-mail ou empresa aparecem primeiro.</p></div></li>
 </ol>
         </div></div>
         <p class="class-list"><code>.steps</code> (<code>.horizontal</code>) · <code>.step</code> + <code>data-state="done|current"</code> · <code>.step-title</code> · <code>.step-body</code></p>
@@ -710,7 +711,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
       <li class="combobox-option" data-value="terceiros"><span class="combobox-icon warn"><i data-icon="approx"></i></span>Estimativa de terceiros<small>Número calculado por outra empresa, sem documento oficial.</small></li>
       <li class="combobox-option" data-value="palpite"><span class="combobox-icon crit"><i data-icon="dice"></i></span>Palpite<small>Estimativa própria ou de um colega, sem fonte.</small></li>
       <li class="combobox-option" data-value="enquadramento"><span class="combobox-icon info"><i data-icon="ruler"></i></span>Faixa legal do enquadramento<small>Limites de receita do porte da empresa.</small></li>
-      <li class="combobox-option" data-value="estimado"><span class="combobox-icon info"><i data-icon="calculator"></i></span>Estimada pela ferramenta<small>Calculada pelo modelo a partir de outros dados.</small></li>
+      <li class="combobox-option" data-value="estimado"><span class="combobox-icon info"><i data-icon="calculator"></i></span>Estimativa<small>Valor obtido a partir de outros dados da empresa.</small></li>
     </ul>
   </div>
 </div>
@@ -944,7 +945,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         <button type="button" class="btn"><i data-icon="check"></i>Verificar</button>
       </div>
     </section>
-    <div class="record-tabs"><div class="tabs" role="tablist" aria-label="Seções do registro"><button type="button" class="tab" role="tab" aria-selected="true">Dados</button><button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1">Histórico<span class="nav-count">3</span></button></div></div>
+    <div class="record-tabs"><div class="tabs" role="tablist" aria-label="Seções do registro"><button type="button" class="tab" role="tab" aria-selected="true">Dados</button><button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1">Histórico</button></div></div>
     <div class="record-body"><p class="overline">Identificação</p></div>
   </div>
   <footer class="record-foot"><span class="record-keys">Alt+↑ ↓ muda de registro</span><span class="record-pos">12 de 2.175</span></footer>
@@ -964,7 +965,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.38</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.39</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>

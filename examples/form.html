@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exemplo: cadastro de pessoa · Grin</title>
 <meta name="description" content="Exemplo do Grin: formulário de cadastro com seções, validação ao sair do campo e resumo de erros.">
-<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles/fonts.css">
 <link rel="stylesheet" href="../styles/variables.css">
@@ -46,7 +46,7 @@
     <div class="page-header"><nav class="breadcrumb" aria-label="Trilha de navegação"><a href="dashboard.html">Pessoas</a><i data-icon="chevron-right"></i><span aria-current="page">Nova pessoa</span></nav><div class="page-title-row"><div><h1>Nova pessoa</h1><p class="text-secondary" style="margin-top:4px">Campos com <span class="text-crit">*</span> são obrigatórios. Exemplo com dados fictícios: nada é enviado.</p></div></div></div>
     <main class="page-content">
       <form class="form" id="form" novalidate>
-        <div class="alert crit" id="error-summary" role="alert" tabindex="-1" hidden><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title" id="error-summary-title"></span> Corrija os campos marcados e tente de novo.</div></div>
+        <div class="alert crit" id="error-summary" role="alert" tabindex="-1" hidden><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title" id="error-summary-title"></span></div></div>
 
         <section class="form-section" aria-labelledby="s-id">
           <header><h3 id="s-id">Identificação</h3><p>Como a pessoa aparece nas listas e nos crachás.</p></header>

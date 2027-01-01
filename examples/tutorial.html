@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exemplo: tutorial · Grin</title>
 <meta name="description" content="Exemplo do Grin: tutorial com índice, passos, termos com definição, perguntas frequentes, glossário e tour guiado.">
-<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles/fonts.css">
 <link rel="stylesheet" href="../styles/variables.css">
@@ -70,7 +70,7 @@
           <p>A importação precisa de uma planilha com uma linha por pessoa e os nomes das colunas na primeira linha. A agenda lê o <button type="button" class="term" aria-expanded="false" data-popover="def-cnpj">CNPJ</button> para ligar cada pessoa à empresa certa.</p>
           <div class="popover" id="def-cnpj" role="dialog" aria-label="CNPJ"><span class="popover-title"><span>CNPJ<small>Cadastro Nacional da Pessoa Jurídica</small></span></span><p>O número que identifica uma empresa no Brasil: 14 dígitos, como 12.345.678/0001-90.</p><div class="popover-footer"><a class="link" href="#g-cnpj">Ver no glossário</a></div></div>
           <ul><li>Formatos: .xlsx e .csv, até 5.000 linhas.</li><li>Colunas obrigatórias: nome e e-mail.</li><li>Colunas opcionais: empresa, CNPJ, cargo, telefone.</li></ul>
-          <div class="alert"><i data-icon="lightbulb"></i><div class="alert-body"><span class="alert-title">Dica.</span> Exporte a lista do seu evento anterior e use como modelo: as colunas já estão na ordem certa.</div></div>
+          <div class="alert"><i data-icon="lightbulb"></i><div class="alert-body"><span class="alert-title">Dica.</span> A lista exportada de um evento anterior serve de modelo, com as colunas na ordem certa.</div></div>
 
           <h2 id="passos">Passo a passo</h2>
           <ol class="steps">
@@ -90,7 +90,7 @@
 
           <h2 id="perguntas">Perguntas frequentes</h2>
           <div class="accordion">
-            <details open><summary>A planilha original é alterada?</summary><div class="accordion-body"><p>Não. A agenda lê uma cópia; o arquivo no seu computador fica como estava.</p></div></details>
+            <details open><summary>A planilha original é alterada?</summary><div class="accordion-body"><p>Não. A agenda lê uma cópia; o arquivo original fica como estava.</p></div></details>
             <details><summary>Posso desfazer uma importação?</summary><div class="accordion-body"><p>Sim, por 30 dias, em <b>Importações</b>. As pessoas saem da agenda e dos eventos.</p></div></details>
             <details><summary>O que acontece com pessoas repetidas?</summary><div class="accordion-body"><p>Vão para <b>Duplicados</b>, onde cada par pode ser mesclado ou mantido.</p></div></details>
           </div>
@@ -106,7 +106,7 @@
               <article class="glossary-item" id="g-pend"><div class="glossary-head"><h4>Pendência</h4><span class="badge">Importação</span></div><p>Um dado que falta ou parece errado numa linha. Crítica impede a importação; atenção não.</p></article></section>
           </div>
           <h2 id="sobre">Sobre</h2>
-          <p>Agenda 1.2, por Saúl Ossorio. Feita com o <a href="../index.html">Grin 3.38</a>.</p>
+          <p>Agenda 1.2, por Saúl Ossorio. Feita com o <a href="../index.html">Grin 3.39</a>.</p>
           <p class="row" style="gap:8px"><a class="btn" href="../index.html"><i data-icon="book"></i>Código e documentação</a><button type="button" class="btn" data-clear-cache><i data-icon="brush-cleaning"></i>Limpar cache</button></p>
         </article>
               </div>

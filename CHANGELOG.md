@@ -1,5 +1,15 @@
 # Mudanças
 
+## 3.39 · 01/01/2027
+- Preferências antes da pintura: o trecho de código aplicava a densidade compacta, que é o padrão desde a 3.0, e ignorava a confortável. Quem salvou a confortável via a tela mudar de tamanho ao abrir. As ferramentas que copiaram o trecho precisam trocá-lo.
+- Verificador de tom: encontra ordens em textos que começam com espaço, os verbos "Complete", "Tire" e "Edite" e as formas "seu computador", "seu evento", "seu navegador" e "seu arquivo". No repositório do Grin, lê também os exemplos dos componentes e a página inicial.
+- Mensagens de erro: o padrão diz o que falta ou o que aconteceu, sem ordens, e a saída vem num botão.
+- Exemplos de componentes e páginas de exemplo com textos impessoais.
+- Exemplos novos do filtro por campo, da tela inicial e da tela de opções em `components/`.
+- Barra lateral: os exemplos têm Aparência e Ajuda no rodapé.
+- Página de apresentação: o nome acessível do botão de tema acompanha o tema.
+- Documentação: densidades, temas, comportamento da barra lateral no celular, partes obrigatórias, lista de componentes e de arquivos conferidos com o código.
+
 ## 3.38 · 20/12/2026
 - Registro em página inteira (`.record-page`): barra com a volta à lista, a posição com as setas e as ações; cabeçalho em duas colunas, com avatar de 56 px, nome, selos e linha de contexto à esquerda e resumo (`dl.record-meta`) e ação principal à direita; abas, conteúdo e rodapé na mesma margem. No celular, o resumo e a ação descem para baixo do nome, e a posição vai para o rodapé.
 - Avatar: `.avatar.square`, para empresas e organizações.
@@ -81,7 +91,7 @@
 - Confirmação antes de apagar dados salvos. O evento `grin:clear-cache-check` recebe da ferramenta, em `e.detail.saved`, um texto por tipo de dado salvo. Com algum texto, um diálogo do Grin pede confirmação, com o foco em Cancelar. O evento `grin:clear-cache` continua depois da limpeza.
 
 ## 3.23 · 06/12/2026
-- Tela de opções (`.option-screen`, `.option-cards`, `.option-card`): para a tela cujo único trabalho é escolher um caminho, como o início do Webb e Dados financeiros no Vezen. Fica no centro da área principal, na vertical e na horizontal; cards inteiros clicáveis, com ícone grande, nome e uma linha; nenhum vem destacado.
+- Tela de opções (`.option-screen`, `.option-cards`, `.option-card`): para a tela cujo único trabalho é escolher um caminho. Fica no centro da área principal, na vertical e na horizontal; cards inteiros clicáveis, com ícone grande, nome e uma linha; nenhum vem destacado.
 
 ## 3.22 · 06/12/2026
 - Limpar cache: antes de recarregar, `clearCache()` dispara o evento `grin:clear-cache` no `document`. A ferramenta que tem dados de exemplo ouve esse evento e apaga o que foi feito com eles, e o exemplo volta ao estado inicial. Os dados próprios da pessoa ficam.
@@ -133,7 +143,7 @@
 - O botão de tema (`data-theme-toggle`) passa a ser opcional. O tema se escolhe no painel Aparência, que continua obrigatório; o botão fica para a ferramenta que quiser a troca a um clique, logo acima de Aparência. Sem ele, a barra lateral ganha espaço.
 
 ## 3.10 · 02/12/2026
-- Site da documentação: o botão Aparência sai da barra superior e vai para o rodapé da barra lateral, logo abaixo do botão de tema, como no Vezen e no Laika.
+- Site da documentação: o botão Aparência sai da barra superior e vai para o rodapé da barra lateral, logo abaixo do botão de tema.
 
 ## 3.9 · 02/12/2026
 - Página inicial: a seção de exemplos passa a se chamar "Visão geral", com descrição impessoal ("Exemplos dos componentes do Grin com dados fictícios. Cada exemplo abre a documentação do componente.").
@@ -156,7 +166,7 @@
 ## 3.4 · 01/12/2026
 - Upload de arquivo com respiro: `.dropzone` com 48px de altura interna, ícone separado do texto, título com os formatos aceitos, uma linha de apoio e os botões em `.dropzone-actions`, lado a lado, sem "ou" solto entre eles.
 - Exemplos da documentação sem ordem ("A exportação guarda uma cópia", "Importação de planilha").
-- `tools/check-tone.cjs` recusa qualquer "ainda" e "empresas suas", como os verificadores do Vezen e do Laika.
+- `tools/check-tone.cjs` recusa qualquer "ainda" e "empresas suas".
 
 ## 3.3 · 01/12/2026
 - Verificador de tom: `tools/check-tone.cjs` confere os textos de interface dos componentes e dos exemplos e falha com segunda pessoa, ordens, "ainda", "dá para" e exclamação. Entra na lista de "Antes de commitar" do AGENTS.md como regra dura.
@@ -322,7 +332,7 @@ Partes obrigatórias em toda ferramenta feita com o Grin, para que todas tenham 
 - Exemplos de lista, formulário e tutorial com as partes obrigatórias. Saiu o botão próprio de recolher a barra do exemplo de lista.
 
 ## 2.20 · 21/11/2026
-Correções e acréscimos encontrados ao aplicar o Grin no Vezen.
+Correções e acréscimos.
 - Correção: os scripts quebravam quando um evento chegava direto ao `document` (sem elemento de origem). Todos os `closest` e `matches` sobre o alvo do evento passaram a ser seguros.
 - Correção: `grin.css` tinha uma chave `}` sobrando no fim da barra lateral.
 - Correção: nos passos horizontais, a linha entre os passos começava 4 px antes do título.

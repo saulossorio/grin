@@ -7,12 +7,12 @@ Design system para ferramentas web que trabalham com dados, como bases de regist
 ## O que tem
 
 - **Tokens** em três camadas (core, semântica, temas), em JSON, com gerador de CSS.
-- **Temas** claro e escuro, cada um com alto contraste; **densidades** confortável (44 px, padrão) e compacta (36 px); fonte em 100%, 112,5% e 125%.
+- **Temas** claro e escuro, cada um com alto contraste; **densidades** compacta (32 px, padrão) e confortável (44 px); fonte em 100%, 112,5% e 125%.
 - **Cor:** seis escalas de 12 passos em OKLCH (gray, green, teal, blue, amber, red), em claro e escuro. Marca: `#8dc63f`, usada só como acento.
 - **Tipografia:** Geist e Geist Mono, servidas pelo próprio repositório (`assets/fonts`, licença OFL).
-- **35 componentes:** botão, campo de formulário, campo com prefixo e sufixo, combobox, upload de arquivo, checkbox, rádio e interruptor, controle segmentado, slider, chip de filtro, badge, status e avatar, medidor, alerta, banner, toast, card, card de ação e indicador, tabela, abas, menu, modal e drawer, estado vazio, navegação; para dados e cálculos: gráfico, fórmula e histórico; para tutoriais e ajuda: texto corrido, stepper, acordeão, barra de progresso, tooltip, popover e termo, glossário, índice da página e tour guiado. A documentação lista os outros nomes de cada um, e a busca acha por qualquer um deles.
+- **Componentes:** botão, campo de formulário, campo com prefixo e sufixo, campo de data, campo com máscara, filtro por campo, combobox, upload de arquivo, checkbox, rádio e interruptor, controle segmentado, slider, chip de filtro, badge, status e avatar, indicador de saúde, medidor, alerta, banner, toast, card, card de ação e indicador, tabela, abas, menu, modal e drawer, registro em página inteira, tela de opções, estado vazio, navegação, Aparência e Ajuda; para dados e cálculos: gráfico, fórmula e histórico; para tutoriais e ajuda: texto corrido, stepper, acordeão, barra de progresso, tooltip, popover e termo, glossário, índice da página e tour guiado. A documentação lista os outros nomes de cada um, e a busca acha por qualquer um deles.
 - **Guias:** instalação, fundamentos, componentes, padrões e acessibilidade. **Exemplos:** lista de dados, formulário, tutorial e página de apresentação.
-- **Verificações:** contraste nos quatro temas e coerência entre HTML, CSS e ícones.
+- **Verificações:** contraste nos quatro temas, coerência entre HTML, CSS e ícones e tom dos textos de interface.
 
 ## Usar numa ferramenta
 
@@ -21,7 +21,7 @@ Para uma ferramenta em uso, copie os arquivos de `dist/` de uma versão publicad
 Copie `styles/`, `scripts/`, `components/` e `assets/` e ponha no `<head>`:
 
 ```html
-<script>/* evita piscar o tema errado: aplica a escolha salva antes de pintar */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* evita piscar o tema errado: aplica a escolha salva antes de pintar */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="stylesheet" href="styles/fonts.css">
 <link rel="stylesheet" href="styles/variables.css">
 <link rel="stylesheet" href="styles/global.css">
@@ -34,7 +34,7 @@ Copie `styles/`, `scripts/`, `components/` e `assets/` e ponha no `<head>`:
 | nenhum | Segue o sistema (claro, escuro ou alto contraste) |
 | `data-theme="light"` ou `"dark"` | Fixa o tema |
 | `data-contrast="more"` ou `"normal"` | Liga ou desliga o alto contraste, no claro e no escuro |
-| `data-density="compact"` | Controles de 36 px e texto de 14 px |
+| `data-density="comfortable"` | Controles de 44 px, texto de 16 px e linha de 48 px |
 | `data-scale="112"` ou `"125"` | Fonte em 112,5% ou 125% |
 
 `data-theme` e `data-density` também valem numa seção (qualquer elemento), por exemplo para mostrar um painel escuro dentro de uma página clara.
@@ -62,10 +62,10 @@ styles/
   home.css              só da página inicial (index.html)
 components/<nome>/      <nome>.html (exemplo comentado), <nome>.css, <nome>.js quando há comportamento
                         ("input" guarda os campos e "sidebar" guarda a casca do app)
-scripts/                theme.js, utils.js (ícones, contraste), animations.js, docs-shell.js (só documentação)
+scripts/                theme.js, view.js, cache.js, utils.js (ícones, contraste), animations.js, docs-shell.js (só documentação)
 assets/                 fonts/ (Geist, Geist Mono, OFL.txt) e favicon.svg
-tools/                  build-tokens.mjs, check-contrast.mjs, check-markup.mjs, bundle.mjs
-dist/                   grin.css, grin.inline.css, grin.js e fonts/, para copiar (gerado por tools/bundle.mjs)
+tools/                  build-tokens.mjs, check-contrast.mjs, check-markup.mjs, check-tone.cjs, bundle.mjs
+dist/                   grin.css, grin.inline.css, grin.js, check-tone.cjs e fonts/, para copiar (gerado por tools/bundle.mjs)
 ```
 
 ## Convenções
@@ -82,7 +82,7 @@ dist/                   grin.css, grin.inline.css, grin.js e fonts/, para copiar
 |---|---|
 | Mudar uma cor, medida ou fonte | Edite o JSON em `tokens/`, rode `node tools/build-tokens.mjs` e `node tools/check-contrast.mjs` |
 | Criar um componente | Siga "Novo componente" em `docs/components.html` |
-| Conferir antes de publicar | `node tools/check-contrast.mjs && node tools/check-markup.mjs` |
+| Conferir antes de publicar | `node tools/check-contrast.mjs && node tools/check-markup.mjs && node tools/check-tone.cjs` |
 
 Anote cada mudança em `CHANGELOG.md`.
 

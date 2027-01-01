@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padrões · Grin</title>
 <meta name="description" content="Como os componentes do Grin trabalham juntos: estrutura de tela, filtros, formulários, mensagens, confirmação e estados.">
-<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='compact')r.dataset.density='compact';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
+<script>/* Grin: apply the saved theme, density and font size before the first paint */try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get('theme')||localStorage.getItem('grin-theme'),c=p.get('contrast')||localStorage.getItem('grin-contrast');if(t==='hc'){t='light';c='more';}if(t&&t!=='system')r.dataset.theme=t;if(c&&c!=='system')r.dataset.contrast=c;if(localStorage.getItem('grin-density')==='comfortable')r.dataset.density='comfortable';var s=localStorage.getItem('grin-scale');if(s&&s!=='100')r.dataset.scale=s;}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles/fonts.css">
 <link rel="stylesheet" href="../styles/variables.css">
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', render); if (document.readyState !
           </div><div class="tab-panel" role="tabpanel" id="sp-form" aria-labelledby="st-form" hidden>
             <p class="guide-note screen-when"><b>Quando usar.</b> Para criar ou editar um item com vários campos. <a class="link" href="../examples/form.html">Ver o exemplo de formulário</a></p>
             <div class="anatomy">
-              <div class="wire" aria-hidden="true"><div class="wire-row"><span class="wire-block grow"><span class="wire-num">1</span>Corrija 2 campos para salvar</span></div><div class="wire-row"><span class="wire-block "><span class="wire-num">2</span>Identificação</span><span class="wire-block grow"><span class="wire-num">3</span>Nome · E-mail</span></div><div class="wire-row"><span class="wire-block ">Contato</span><span class="wire-block grow">Telefone · CEP</span></div><div class="wire-row"><span class="wire-block ">Empresa</span><span class="wire-block grow">Empresa · Cargo · Nível</span></div><div class="wire-row"><span class="spacer"></span><span class="wire-block "><span class="wire-num">4</span>Cancelar</span><span class="wire-block primary">Salvar pessoa</span></div></div>
+              <div class="wire" aria-hidden="true"><div class="wire-row"><span class="wire-block grow"><span class="wire-num">1</span>2 campos precisam de correção</span></div><div class="wire-row"><span class="wire-block "><span class="wire-num">2</span>Identificação</span><span class="wire-block grow"><span class="wire-num">3</span>Nome · E-mail</span></div><div class="wire-row"><span class="wire-block ">Contato</span><span class="wire-block grow">Telefone · CEP</span></div><div class="wire-row"><span class="wire-block ">Empresa</span><span class="wire-block grow">Empresa · Cargo · Nível</span></div><div class="wire-row"><span class="spacer"></span><span class="wire-block "><span class="wire-num">4</span>Cancelar</span><span class="wire-block primary">Salvar pessoa</span></div></div>
               <ol class="legend"><li><span class="wire-num">1</span><div><b>Resumo de erros</b><span>Aparece no topo só depois de tentar salvar, com link para cada campo.</span></div></li><li><span class="wire-num">2</span><div><b>Título da seção</b><span>À esquerda, com uma frase sobre o que a seção pede.</span></div></li><li><span class="wire-num">3</span><div><b>Campos</b><span>À direita, com rótulo em cima. Os obrigatórios levam asterisco.</span></div></li><li><span class="wire-num">4</span><div><b>Ações</b><span>No fim do formulário. Cancelar primeiro, salvar por último.</span></div></li></ol>
             </div>
           </div><div class="tab-panel" role="tabpanel" id="sp-dash" aria-labelledby="st-dash" hidden>
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', render); if (document.readyState !
             </div>
           </div>
         <h3 class="screen-sub" id="start">Tela inicial</h3>
-        <p class="text-secondary">A primeira tela de uma ferramenta, antes de haver dados para trabalhar, segue a mesma estrutura das outras telas. O cabeçalho fica no mesmo lugar e com o mesmo tamanho, e o conteúdo usa a largura da página. Assim o título e o conteúdo não mudam de posição quando a pessoa passa para outra tela. Só o texto corrido fica limitado a <code>--size-prose</code> (cerca de 70 caracteres por linha), para a leitura. Não centralize a tela inicial numa coluna estreita nem na vertical. O espaço livre abaixo do conteúdo fica vazio: não estique cartões nem o dropzone e não acrescente conteúdo só para preenchê-lo. Use <code>.page-header</code> e, embaixo, <code>main.page-content.start-screen</code> com o conteúdo em <code>.start-screen-body</code>. A assinatura da ferramenta fica no painel Ajuda, não na tela.</p>
+        <p class="text-secondary">A primeira tela de uma ferramenta, antes de haver dados para trabalhar, segue a mesma estrutura das outras telas. O cabeçalho fica no mesmo lugar e com o mesmo tamanho, e o conteúdo usa a largura da página. Assim o título e o conteúdo não mudam de posição quando a pessoa passa para outra tela. Só o texto corrido fica limitado a <code>--size-prose</code> (cerca de 70 caracteres por linha), para a leitura. Não centralize a tela inicial numa coluna estreita nem na vertical. O espaço livre abaixo do conteúdo fica vazio: não estique cartões nem o dropzone e não acrescente conteúdo só para preenchê-lo. Use <code>.page-header</code> e, embaixo, <code>main.page-content.start-screen</code> com o conteúdo em <code>.start-screen-body</code>. A assinatura da ferramenta fica só na seção Sobre da página de Ajuda.</p>
         <p class="text-secondary">Sem dados, a tela inicial mostra a descrição da ferramenta no cabeçalho e, logo abaixo, as formas de começar em <code>.action-cards.start-actions</code>: um card por ação, com ícone, título e uma linha, no lugar de um estado vazio com passos. As margens são as de todas as telas: 48 px em cima e 56 px dos lados.</p>
       </section>
 
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', render); if (document.readyState !
         <div class="dodont">
           <div>
             <span class="dodont-label"><i data-icon="check-circle"></i>Faça</span>
-            <div class="field"><label class="field-label" for="pf-1">E-mail corporativo <span class="required">*</span></label><input class="input" id="pf-1" value="ana@gmail.com" aria-invalid="true"><span class="field-message"><i data-icon="alert-circle"></i>Use o e-mail da empresa.</span></div>
+            <div class="field"><label class="field-label" for="pf-1">E-mail corporativo <span class="required">*</span></label><input class="input" id="pf-1" value="ana@gmail.com" aria-invalid="true"><span class="field-message"><i data-icon="alert-circle"></i>gmail.com é um provedor pessoal. O convite vale com o e-mail corporativo.</span></div>
             <div class="row"><button type="button" class="btn primary">Salvar pessoa</button></div>
             <p>Rótulo visível acima do campo e asterisco nos obrigatórios. O erro fica abaixo do campo. O botão tem verbo e objeto.</p>
           </div>
@@ -175,22 +175,22 @@ document.addEventListener('DOMContentLoaded', render); if (document.readyState !
       </section>
 
       <section class="docs-section" id="messages" aria-labelledby="t-messages">
-        <header><h2 id="t-messages">Mensagens de erro</h2><p>A mensagem diz o que aconteceu e o que fazer. Erros do sistema trazem também um código para o suporte.</p></header>
+        <header><h2 id="t-messages">Mensagens de erro</h2><p>A mensagem diz o que falta ou o que aconteceu, sem dar ordens. Quando há uma saída, ela vem num botão. Erros do sistema trazem também um código para o suporte.</p></header>
         <div class="guide-grid">
           <div class="guide-card">
             <h3>Campo obrigatório</h3>
-            <div class="guide-stage"><div class="field"><label class="field-label" for="pm-1">Nome <span class="required">*</span></label><input class="input" id="pm-1" aria-invalid="true"><span class="field-message"><i data-icon="alert-circle"></i>Informe o nome da pessoa.</span></div></div>
-            <div class="msg-parts"><span class="msg-part do">O que fazer</span></div>
+            <div class="guide-stage"><div class="field"><label class="field-label" for="pm-1">Nome <span class="required">*</span></label><input class="input" id="pm-1" aria-invalid="true"><span class="field-message"><i data-icon="alert-circle"></i>Falta o nome da pessoa.</span></div></div>
+            <div class="msg-parts"><span class="msg-part what">O que falta</span></div>
           </div>
           <div class="guide-card">
             <h3>Formato</h3>
-            <div class="guide-stage"><div class="field"><label class="field-label" for="pm-2">E-mail corporativo</label><input class="input" id="pm-2" value="ana@gmail.com" aria-invalid="true"><span class="field-message"><i data-icon="alert-circle"></i>Use o e-mail corporativo. gmail.com é um provedor pessoal.</span></div></div>
-            <div class="msg-parts"><span class="msg-part do">O que fazer</span><span class="msg-part what">Por quê</span></div>
+            <div class="guide-stage"><div class="field"><label class="field-label" for="pm-2">E-mail corporativo</label><input class="input" id="pm-2" value="ana@gmail.com" aria-invalid="true"><span class="field-message"><i data-icon="alert-circle"></i>gmail.com é um provedor pessoal. O convite vale com o e-mail corporativo.</span></div></div>
+            <div class="msg-parts"><span class="msg-part what">O que aconteceu</span><span class="msg-part do">O que é aceito</span></div>
           </div>
           <div class="guide-card">
             <h3>Sistema</h3>
-            <div class="guide-stage"><div class="alert crit"><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title">Não foi possível salvar agora.</span> Seus dados continuam no formulário. Tente de novo em instantes. Código ERR-7F3A.</div></div></div>
-            <div class="msg-parts"><span class="msg-part what">O que aconteceu</span><span class="msg-part do">O que fazer</span><span class="msg-part code">Código</span></div>
+            <div class="guide-stage"><div class="alert crit"><i data-icon="alert-circle"></i><div class="alert-body"><span class="alert-title">Não foi possível salvar agora.</span> Os dados continuam no formulário. Código: ERR-7F3A<div class="alert-actions"><button type="button" class="btn xs">Tentar de novo</button></div></div></div></div>
+            <div class="msg-parts"><span class="msg-part what">O que aconteceu</span><span class="msg-part do">Saída</span><span class="msg-part code">Código</span></div>
           </div>
         </div>
       </section>
@@ -326,7 +326,7 @@ Grin.swapView(() =&gt; mostrarEtapa(anterior), { direction: 'back' });</code></p
         <ul class="docs-list"><li>O texto diz o dado ou o fato e para aí. Não acrescente uma frase que explica o cálculo ("estimada pela ferramenta", "entra na conta", "só para comparação"), o que a pessoa pode fazer com o dado ("Os valores podem ser corrigidos", "à mão"), um aviso antes da ação, uma confirmação que repete o que a tela já mostra ou um lembrete de backup. O verificador de tom (<code>tools/check-tone.cjs</code>) recusa essas frases.</li><li>Códigos internos de registro, como PES-000123, não aparecem na interface: nem no cabeçalho, nem em colunas, menus ou buscas. O registro se reconhece pelo nome. O código de erro do sistema continua na mensagem de erro, para o suporte.</li></ul>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.38</span><a href="../index.html">Início</a></footer>
+      <footer class="docs-footer"><span>Grin 3.39</span><a href="../index.html">Início</a></footer>
     </main>
   </div>
 </div>
