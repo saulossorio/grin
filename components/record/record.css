@@ -52,3 +52,43 @@
   .record-meta dd { white-space: normal; }
   .record-tabs { padding-top: var(--space-4); }
 }
+
+/* Registro na gaveta (dialog.drawer.record): cabeçalho com avatar, nome, selos e ações em ícones; abas; blocos; rodapé com a posição */
+.drawer.record { --record-x: var(--space-6); width: min(var(--size-drawer-record), calc(100vw - 24px)); }
+.drawer.record .drawer-header { flex: none; flex-direction: column; align-items: stretch; gap: var(--space-3); padding-bottom: var(--space-3); }
+.drawer.record .record-id { gap: var(--space-3-5); }
+.drawer.record .avatar.lg { width: 52px; height: 52px; }
+.drawer.record .record-name { flex: 1 1 auto; }
+.drawer.record .record-title h2 { font-size: var(--text-xl); letter-spacing: normal; }
+.drawer.record .record-sub { font-size: var(--text-sm); }
+.drawer.record .record-tools { flex: none; gap: var(--space-0-5); margin-right: 0; }
+.drawer.record .record-foot { padding: var(--space-4) var(--record-x); }
+.drawer.record .record-foot .record-pos { display: inline; }
+
+/* Bloco do registro: título, texto da verificação, ações e conteúdo. Serve à gaveta e à página inteira */
+.record-block { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.record-block-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 28px; }
+.record-block-header .overline { margin: 0; }
+.record-block-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-1); margin-left: auto; }
+.record-check { margin-right: var(--space-1); font-size: var(--text-xs); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.record-check.recent { color: var(--brand-fg); }
+.record-check.never { color: var(--warn-fg); }
+.record-check.confirmed { animation: grin-fade var(--dur-slow) var(--ease); }
+.record-fields { display: grid; grid-template-columns: minmax(140px, 210px) minmax(0, 1fr); gap: 10px var(--space-4); margin: 0; padding: var(--space-3-5) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.record-fields dt { display: flex; align-items: flex-start; gap: var(--space-0-5); font-size: var(--text-sm); color: var(--muted-foreground); }
+.record-fields dt .help-button { margin-block: -2px; }
+.record-fields dd { min-width: 0; margin: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.record-fields dd .link { padding: 0; font-size: inherit; font-weight: var(--weight-medium); }
+.record-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px var(--space-4); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); font-size: var(--text-sm); }
+.record-empty p { margin: 0; }
+.record-form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); }
+.record-form > .field-hint { flex-basis: 100%; margin: 0; }
+
+@media (max-width: 520px) {
+  .drawer.record .record-id { flex-wrap: wrap; }
+  .drawer.record .record-tools { order: -1; margin-left: auto; }
+  .drawer.record .avatar { order: -2; }
+  .drawer.record .record-name { flex-basis: 100%; }
+  .record-fields { grid-template-columns: minmax(96px, 38%) minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .record-check.confirmed { animation: none; } }

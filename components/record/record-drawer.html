@@ -1,0 +1,41 @@
+<!-- Grin registro na gaveta. Abre com dialog.js (data-open). Blocos: .record-block com .record-fields (dados) ou .record-empty (sem itens).
+     .record-check: .recent (verificado há pouco tempo), .never (nunca verificado), .confirmed (entrada do texto ao verificar). -->
+<button type="button" class="btn" data-open="rec-drawer">Abrir registro</button>
+<dialog class="drawer record" id="rec-drawer" aria-labelledby="rec-drawer-t">
+  <div class="drawer-header">
+    <div class="record-id">
+      <span class="avatar lg brand" aria-hidden="true">AL</span>
+      <div class="record-name">
+        <div class="record-title"><h2 id="rec-drawer-t">Ana Lima</h2><span class="record-badges"><span class="badge warn"><i data-icon="alert-triangle"></i>Atenção</span></span></div>
+        <div class="record-sub">Gerente de TI · <a class="link" href="#record">Norte Sul Seguros</a></div>
+      </div>
+      <div class="record-tools">
+        <button type="button" class="btn ghost icon" aria-label="Verificar tudo" data-tooltip="Verificar tudo"><i data-icon="check"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Mais ações" aria-haspopup="menu"><i data-icon="more-horizontal"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Registro anterior (Alt+↑)"><i data-icon="chevron-up"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Próximo registro (Alt+↓)"><i data-icon="chevron-down"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Abrir em página inteira"><i data-icon="maximize-2"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Fechar" data-close><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Seções do registro"><button type="button" class="tab" role="tab" aria-selected="true">Dados</button><button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1">Eventos<span class="nav-count">0</span></button></div>
+  </div>
+  <div class="drawer-body">
+    <section class="record-block" aria-labelledby="rec-drawer-b1">
+      <div class="record-block-header">
+        <h3 class="overline" id="rec-drawer-b1">Contato</h3>
+        <div class="record-block-actions">
+          <span class="record-check recent">Verificado em 12/05/2025</span>
+          <button type="button" class="btn ghost icon xs" aria-pressed="true" aria-label="Verificar Contato"><i data-icon="check" data-size="14"></i></button>
+          <button type="button" class="btn ghost icon xs" aria-label="Editar Contato"><i data-icon="pencil" data-size="14"></i></button>
+        </div>
+      </div>
+      <dl class="record-fields"><dt>E-mail corporativo</dt><dd><a class="link" href="mailto:ana@nortesul.example">ana@nortesul.example</a></dd><dt>Status<button type="button" class="help-button" aria-label="Ajuda de Status" data-tooltip="Situação da pessoa na lista de contatos."><i data-icon="info" data-size="14"></i></button></dt><dd>Ativa</dd></dl>
+    </section>
+    <section class="record-block" aria-labelledby="rec-drawer-b2">
+      <div class="record-block-header"><h3 class="overline" id="rec-drawer-b2">Eventos</h3></div>
+      <div class="record-empty"><p>Nenhum evento desta pessoa.</p><button type="button" class="btn sm primary"><i data-icon="plus"></i>Adicionar evento</button></div>
+    </section>
+  </div>
+  <footer class="record-foot"><span class="record-pos">12 de 2.175</span></footer>
+</dialog>

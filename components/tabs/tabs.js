@@ -21,10 +21,12 @@ function select(tab) {
   }
   place(list);
 }
+const sizes = typeof ResizeObserver === 'function' ? new ResizeObserver((all) => all.forEach((e) => place(e.target))) : null;
 function place(list) {
   const on = list.querySelector('[role="tab"][aria-selected="true"], a.tab[aria-current="page"]');
   let bar = list.querySelector('.tabs-indicator');
   if (!on || !list.classList.contains('tabs')) return;
+  sizes?.observe(list); // tabs inside a closed dialog or a hidden panel have no size until it opens
   if (!bar) { bar = document.createElement('span'); bar.className = 'tabs-indicator'; bar.setAttribute('aria-hidden', 'true'); list.prepend(bar); list.classList.add('tabs-ready'); }
   bar.style.width = `${on.offsetWidth}px`; bar.style.height = `${on.offsetHeight}px`;
   bar.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
@@ -32,4 +34,5 @@ function place(list) {
 const placeAll = () => document.querySelectorAll('.tabs').forEach(place);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', placeAll, { once: true }); else placeAll();
 addEventListener('resize', placeAll);
+addEventListener('grin:morph', placeAll); // a redraw with morph() may bring tabs or change the chosen one
 document.fonts?.ready.then(placeAll);

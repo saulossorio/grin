@@ -1,5 +1,16 @@
 # Mudanças
 
+## 3.40 · 02/01/2027
+- `morph(elemento, html)` (`scripts/morph.js`): redesenha uma parte da página e mantém os elementos que continuam nela. As transições, o foco e a rolagem não se perdem, como acontece com `innerHTML`.
+- Registro na gaveta (`dialog.drawer.record`), de até 860 px, com cabeçalho, abas, blocos e rodapé com a posição.
+- Blocos do registro: `.record-block`, `.record-check`, `.record-fields`, `.record-empty` e `.record-form`, para a gaveta e a página inteira.
+- Botão ligado: mantém a cor com o mouse em cima. `.btn.confirmed` faz a animação de confirmação, em 320 ms.
+- Campo de formulário: larguras `.w-xs` a `.w-full` e a legenda "* obrigatório" documentada.
+- Gaveta: até 520 px, os botões do rodapé dividem a largura e quebram linha, como no modal.
+- Ajuda de campo: ícone `info` com tooltip. O popover com `help-circle` fica para explicações longas.
+- Abas: o indicador acompanha a aba escolhida depois de um redesenho com `morph` e aparece nas abas de um modal ou de uma gaveta que abre.
+- Página de Acessibilidade: a tabela de contraste aparece também quando o script carrega antes do CSS.
+
 ## 3.39 · 01/01/2027
 - Preferências antes da pintura: o trecho de código aplicava a densidade compacta, que é o padrão desde a 3.0, e ignorava a confortável. Quem salvou a confortável via a tela mudar de tamanho ao abrir. As ferramentas que copiaram o trecho precisam trocá-lo.
 - Verificador de tom: encontra ordens em textos que começam com espaço, os verbos "Complete", "Tire" e "Edite" e as formas "seu computador", "seu evento", "seu navegador" e "seu arquivo". No repositório do Grin, lê também os exemplos dos componentes e a página inicial.

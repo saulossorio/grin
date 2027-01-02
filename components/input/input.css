@@ -27,6 +27,9 @@
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field-label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--foreground); }
 .required { color: var(--crit-fg); margin-left: 2px; }
+/* Field width by the expected number of characters (34 px: padding and border). In a wrapping row, such as .record-form */
+.field.w-xs { width: calc(6ch + 34px); } .field.w-sm { width: calc(12ch + 34px); } .field.w-md { width: calc(24ch + 34px); } .field.w-lg { width: calc(40ch + 34px); } .field.w-full { width: 100%; }
+.field:is(.w-xs, .w-sm, .w-md, .w-lg, .w-full) { min-width: 0; max-width: 100%; }
 .field-hint { font-size: var(--text-sm); color: var(--muted-foreground); line-height: var(--leading-ui); }
 .field-message { display: flex; gap: 6px; align-items: flex-start; font-size: var(--text-sm); line-height: var(--leading-ui); color: var(--crit-fg); animation: grin-rise var(--dur) var(--ease); }
 .field-message.warn { color: var(--warn-fg); }

@@ -121,6 +121,10 @@
       "$value": "480px",
       "$description": "Largura máxima da gaveta."
     },
+    "drawer-record": {
+      "$value": "860px",
+      "$description": "Largura máxima da gaveta com um registro inteiro."
+    },
     "target-min": {
       "$value": "24px",
       "$description": "Menor alvo de clique permitido (WCAG 2.5.8)."

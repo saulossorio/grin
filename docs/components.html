@@ -50,7 +50,7 @@ document.addEventListener('click', (e) => {
     <header class="topbar" data-docs-top data-title="Componentes"></header>
     <main class="docs-main" id="content">
       <section class="docs-hero"><span class="overline">Guia</span><h1>Componentes</h1>
-        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência, tema e Ajuda</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#record">Registro em página inteira</a><a href="#new">Novo componente</a></nav>
+        <nav class="docs-toc" aria-label="Nesta página"><a href="#button">Botão</a><a href="#field">Campo</a><a href="#choice">Checkbox e rádio</a><a href="#badge">Badge</a><a href="#chip">Chip</a><a href="#segmented">Segmentado</a><a href="#slider">Slider</a><a href="#tabs">Abas</a><a href="#alert">Alerta</a><a href="#toast">Toast</a><a href="#card">Card</a><a href="#table">Tabela</a><a href="#menu">Menu</a><a href="#dialog">Modal e drawer</a><a href="#empty">Estado vazio</a><a href="#shell">Navegação</a><a href="#appearance">Aparência, tema e Ajuda</a><a href="#help">Tooltip e popover</a><a href="#prose">Texto corrido</a><a href="#steps">Stepper</a><a href="#accordion">Acordeão</a><a href="#progress">Progresso</a><a href="#glossary">Glossário</a><a href="#toc">Índice</a><a href="#tour">Tour</a><a href="#input-group">Prefixo e sufixo</a><a href="#combobox">Combobox e select</a><a href="#datefield">Campo de data</a><a href="#mask">Campo com máscara</a><a href="#filter">Filtro por campo</a><a href="#health">Indicador de saúde</a><a href="#dropzone">Upload</a><a href="#banner">Banner</a><a href="#option-screen">Tela de opções</a><a href="#action-card">Card de ação</a><a href="#meter">Medidor</a><a href="#chart">Gráfico</a><a href="#formula">Fórmula</a><a href="#timeline">Histórico</a><a href="#record">Registro em página inteira</a><a href="#record-drawer">Registro na gaveta</a><a href="#new">Novo componente</a></nav>
       </section>
 
       <section class="docs-section" id="button" aria-labelledby="t-button">
@@ -114,7 +114,11 @@ document.addEventListener('click', (e) => {
   <div class="field"><label class="field-label" for="ex-sm">Campo e botão pequenos</label><div class="row"><input class="input sm" id="ex-sm" value="Norte Sul" style="flex:1"><button type="button" class="btn sm">Buscar</button></div></div>
 </div>
         </div></div>
-        <p class="class-list"><code>.field</code> · <code>data-state="missing"</code> (dado que falta, diferente de erro) · <code>.input.sm</code>, <code>.select.sm</code>, <code>.search.sm</code> (32 px na compacta, 40 px na confortável) · <code>.field-label</code> · <code>.required</code> · <code>.field-hint</code> · <code>.field-message</code> (<code>.warn</code>, <code>.info</code>) · <code>.field-grid</code> · <code>.field-row</code> · <code>.input</code> · <code>.select</code> · <code>.textarea</code> · <code>.search</code></p>
+        <p class="class-list"><code>.field</code> · <code>data-state="missing"</code> (dado que falta, diferente de erro) · <code>.input.sm</code>, <code>.select.sm</code>, <code>.search.sm</code> (32 px na compacta, 40 px na confortável) · <code>.field-label</code> · <code>.required</code> · <code>.field.w-xs</code>, <code>.w-sm</code>, <code>.w-md</code>, <code>.w-lg</code>, <code>.w-full</code> (largura pela quantidade de caracteres) · <code>.field-hint</code> · <code>.field-message</code> (<code>.warn</code>, <code>.info</code>) · <code>.field-grid</code> · <code>.field-row</code> · <code>.input</code> · <code>.select</code> · <code>.textarea</code> · <code>.search</code></p>
+        <ul class="docs-list">
+          <li>Um formulário com campo obrigatório mostra a legenda <code>&lt;p class="field-hint"&gt;&lt;span class="required"&gt;*&lt;/span&gt; obrigatório&lt;/p&gt;</code> antes do primeiro campo.</li>
+          <li>Num formulário com campos lado a lado (<code>.record-form</code>), a largura segue a quantidade de caracteres esperada: <code>.w-xs</code> (6) para siglas, <code>.w-sm</code> (12) para o ano e números curtos, <code>.w-md</code> (24) para valores e listas curtas, <code>.w-lg</code> (40) para nomes e cargos e <code>.w-full</code> para textos longos.</li>
+        </ul>
       </section>
 
       <section class="docs-section" id="choice" aria-labelledby="t-choice">
@@ -448,7 +452,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         <p class="class-list"><code>dialog.dialog</code> (<code>.wide</code> até 880 px) · <code>.dialog-header</code> · <code>.dialog-icon</code> + tom · <code>.dialog-body</code> · <code>.dialog-footer</code> · <code>dialog.drawer</code> · <code>.drawer-header</code> · <code>.drawer-heading</code> · <code>.drawer-body</code> · <code>.facts</code> · <code>.drawer-footer</code> · <code>[data-open]</code> · <code>[data-close]</code> · <code>.dialog-veil</code></p>
         <ul class="docs-list">
           <li>O cabeçalho tem o título, que repete a ação e a quantidade ("Excluir 3 pessoas?"), e o botão Fechar com o ícone <code>x</code>.</li>
-          <li>O rodapé do modal e do drawer tem só botões. Cancelar vem primeiro e a ação por último. Dicas de teclado não aparecem no rodapé; o atalho vai no <code>title</code> do botão. Elas empurram os botões para outra linha em 480 px.</li>
+          <li>O rodapé do modal e do drawer tem só botões, menos no <a class="link" href="#record-drawer">registro na gaveta</a>. Cancelar vem primeiro e a ação por último. Dicas de teclado não aparecem no rodapé; o atalho vai no <code>title</code> do botão. Elas empurram os botões para outra linha em 480 px.</li>
           <li>Num diálogo de confirmação, o foco começa em Cancelar (<code>autofocus</code>). Num diálogo com campos, começa no primeiro campo. Nunca começa no botão Fechar nem na ação destrutiva.</li>
           <li>Esc e o clique fora fecham o diálogo como Cancelar.</li>
           <li>Uma ferramenta que redesenha a tela inteira a cada mudança desenha o diálogo já aberto (<code>open aria-modal="true"</code>, sem <code>showModal()</code>), com <code>.dialog-veil</code> logo antes dele, e marca o resto da tela com <code>inert</code> enquanto ele está aberto. Assim o foco não sai do diálogo, e os toasts, menus e tooltips continuam visíveis. Num diálogo aberto com <code>showModal()</code>, eles ficariam embaixo do diálogo, e o redesenho fecharia e abriria o diálogo a cada tecla. A ferramenta cuida do Esc, do clique no véu e do foco.</li>
@@ -537,6 +541,10 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
 </div>
         </div></div>
         <p class="class-list"><code>[data-tooltip]</code> · <code>.tooltip</code> · <code>.popover</code> · <code>.popover-title</code> · <code>.popover-footer</code> · <code>.help-button</code> · <code>.term</code> · <code>[data-popover]</code> · <code>components/popover/popover.js</code> · <code>hideTip()</code> (esconde o tooltip quando a página redesenha o elemento)</p>
+        <ul class="docs-list">
+          <li>A ajuda de um campo usa <code>.help-button</code> com o ícone <code>info</code> e mostra o texto em <code>data-tooltip</code>, no hover e no foco.</li>
+          <li>A explicação com título, link ou mais de duas frases abre num popover, com o ícone <code>help-circle</code>.</li>
+        </ul>
       </section>
 
       <section class="docs-section" id="prose" aria-labelledby="t-prose">
@@ -954,6 +962,61 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         <p class="class-list"><code>.record-page</code> · <code>.record-bar</code> com <code>.record-back</code> e <code>.record-tools</code> (<code>.record-pos</code>, <code>.record-collapse</code>) · <code>.record-scroll</code> · <code>.record-head</code> com <code>.record-id</code> (<code>.avatar.lg</code>, <code>.avatar.square</code>, <code>.record-name</code>, <code>.record-title</code>, <code>.record-badges</code>, <code>.record-sub</code>) e <code>.record-side</code> (<code>dl.record-meta</code>, ação principal) · <code>.record-tabs</code> · <code>.record-body</code> · <code>.record-foot</code> (<code>.record-keys</code>, <code>.record-pos</code>)</p>
       </section>
 
+      <section class="docs-section" id="record-drawer" aria-labelledby="t-record-drawer">
+        <header><h2 id="t-record-drawer">Registro na gaveta</h2><p class="aka">Também chamado: ficha, painel do registro, record drawer, detalhe lateral</p></header>
+        <div class="demo" data-code><div class="demo-stage">
+<button type="button" class="btn" data-open="ex-rec-drawer">Abrir registro</button>
+<dialog class="drawer record" id="ex-rec-drawer" aria-labelledby="ex-rec-drawer-t">
+  <div class="drawer-header">
+    <div class="record-id">
+      <span class="avatar lg brand" aria-hidden="true">AL</span>
+      <div class="record-name">
+        <div class="record-title"><h2 id="ex-rec-drawer-t">Ana Lima</h2><span class="record-badges"><span class="badge warn"><i data-icon="alert-triangle"></i>Atenção</span></span></div>
+        <div class="record-sub">Gerente de TI · <a class="link" href="#record">Norte Sul Seguros</a></div>
+      </div>
+      <div class="record-tools">
+        <button type="button" class="btn ghost icon" aria-label="Verificar tudo" data-tooltip="Verificar tudo"><i data-icon="check"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Mais ações" aria-haspopup="menu"><i data-icon="more-horizontal"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Registro anterior (Alt+↑)"><i data-icon="chevron-up"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Próximo registro (Alt+↓)"><i data-icon="chevron-down"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Abrir em página inteira"><i data-icon="maximize-2"></i></button>
+        <button type="button" class="btn ghost icon" aria-label="Fechar" data-close><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Seções do registro"><button type="button" class="tab" role="tab" aria-selected="true">Dados</button><button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1">Eventos<span class="nav-count">0</span></button></div>
+  </div>
+  <div class="drawer-body">
+    <section class="record-block" aria-labelledby="ex-rec-drawer-b1">
+      <div class="record-block-header">
+        <h3 class="overline" id="ex-rec-drawer-b1">Contato</h3>
+        <div class="record-block-actions">
+          <span class="record-check recent">Verificado em 12/05/2025</span>
+          <button type="button" class="btn ghost icon xs" aria-pressed="true" aria-label="Verificar Contato"><i data-icon="check" data-size="14"></i></button>
+          <button type="button" class="btn ghost icon xs" aria-label="Editar Contato"><i data-icon="pencil" data-size="14"></i></button>
+        </div>
+      </div>
+      <dl class="record-fields"><dt>E-mail corporativo</dt><dd><a class="link" href="mailto:ana@nortesul.example">ana@nortesul.example</a></dd><dt>Status<button type="button" class="help-button" aria-label="Ajuda de Status" data-tooltip="Situação da pessoa na lista de contatos."><i data-icon="info" data-size="14"></i></button></dt><dd>Ativa</dd></dl>
+    </section>
+    <section class="record-block" aria-labelledby="ex-rec-drawer-b2">
+      <div class="record-block-header"><h3 class="overline" id="ex-rec-drawer-b2">Eventos</h3></div>
+      <div class="record-empty"><p>Nenhum evento desta pessoa.</p><button type="button" class="btn sm primary"><i data-icon="plus"></i>Adicionar evento</button></div>
+    </section>
+  </div>
+  <footer class="record-foot"><span class="record-pos">12 de 2.175</span></footer>
+</dialog>
+        </div></div>
+        <p class="class-list"><code>dialog.drawer.record</code> · <code>.drawer-header</code> com <code>.record-id</code>, <code>.record-tools</code> e <code>.tabs</code> · <code>.record-block</code> · <code>.record-block-header</code> · <code>.record-block-actions</code> · <code>.record-check</code> (<code>.recent</code>, <code>.never</code>, <code>.confirmed</code>) · <code>dl.record-fields</code> · <code>.record-empty</code> · <code>.record-form</code> · <code>.record-foot</code></p>
+        <ul class="docs-list">
+          <li>A gaveta tem até 860 px (<code>--size-drawer-record</code>). O formulário de um bloco abre num modal de 480 px.</li>
+          <li>O status do registro aparece como badge só quando é diferente de ativo. O cabeçalho não tem resumo de números: eles ficam nos blocos e na contagem das abas.</li>
+          <li>As abas mostram a quantidade de itens, menos a aba Histórico.</li>
+          <li>O rodapé mostra a posição do registro na lista. É a única gaveta com texto no rodapé.</li>
+          <li>O botão de verificar fica ligado (<code>aria-pressed="true"</code>) quando a verificação é recente. No clique, a página põe <code>.confirmed</code> no botão e no texto.</li>
+          <li>Os botões que acrescentam itens ao bloco usam <code>.btn.sm</code> e ficam depois do texto da verificação.</li>
+          <li>Um bloco vazio usa <code>.record-empty</code>. O <code>.empty-state</code> centralizado é para a tela inteira.</li>
+        </ul>
+      </section>
+
       <section class="docs-section" id="new" aria-labelledby="t-new">
         <header><h2 id="t-new">Novo componente</h2></header>
         <ol class="docs-list">
@@ -965,7 +1028,7 @@ toast('Não foi possível exportar.', { type: 'crit' });</code></pre>
         </ol>
       </section>
 
-      <footer class="docs-footer"><span>Grin 3.39</span><a href="../index.html">Voltar à visão geral</a></footer>
+      <footer class="docs-footer"><span>Grin 3.40</span><a href="../index.html">Voltar à visão geral</a></footer>
     </main>
   </div>
 </div>

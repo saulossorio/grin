@@ -53,7 +53,12 @@
 
 /* Toggle button: stays pressed while its option is on (aria-pressed="true") */
 .btn[aria-pressed="true"] { background: var(--brand-bg); border-color: var(--brand-border); color: var(--brand-fg); }
+.btn[aria-pressed="true"]:hover { background: var(--brand-bg); color: var(--brand-fg); }
 .btn[aria-pressed="true"] svg { color: currentColor; }
+/* Confirmation when the button turns on: the page adds .confirmed on that click and removes it on the next redraw */
+.btn.confirmed { animation: grin-confirm var(--dur-slow) var(--ease-spring); }
+@keyframes grin-confirm { 0% { transform: scale(1); box-shadow: 0 0 0 0 var(--ok-border); } 40% { transform: scale(1.18); } 100% { transform: scale(1); box-shadow: 0 0 0 8px transparent; } }
+@media (prefers-reduced-motion: reduce) { .btn.confirmed { animation: none; } }
 
 /* Phones: in a filter row or toolbar, .btn-text hides the text of a button that has an icon, leaving the icon and the
    count. The text stays for screen readers; the full name also goes in data-tooltip. */

@@ -10,6 +10,7 @@ const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function setup(box) {
+  box.dataset.grinCombobox = '1'; // morph() replaces a combobox that was set up instead of comparing it
   const input = box.querySelector('.combobox-input'), list = box.querySelector('.combobox-list');
   const control = box.querySelector('.combobox-control'), hidden = box.querySelector('input[type="hidden"]');
   const multiple = box.classList.contains('multiple');

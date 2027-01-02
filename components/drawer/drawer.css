@@ -7,7 +7,8 @@
 .drawer-heading { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .drawer-heading h2 { font-size: var(--text-xl); }
 .drawer-body { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 20px; padding: 20px 24px 24px; }
-.drawer-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--border-soft); }
+.drawer-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--border-soft); }
+@media (max-width: 520px) { .drawer-footer > .btn { flex: 1 1 auto; } }
 
 /* Facts: two to four short numbers at the top of a record (Eventos 4 · Atualizado há 5 min) */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--border); }
