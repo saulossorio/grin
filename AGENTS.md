@@ -46,7 +46,17 @@ Leia esta seção antes de escrever qualquer texto. Ela vale para a documentaç�
 
 Os textos de interface dentro dos exemplos fictícios (por exemplo, os botões e mensagens do produto "Agenda") seguem a seção Escrita de `docs/patterns.html`, porque simulam o texto de um produto.
 
-### Antes de commitar texto
+### Controle de revisão das fontes externas
+
+**Última atualização: 02/01/2027.** Cada pesquisa leva a data em que a fonte foi aberta pela última vez. Ao revisar: abrir a fonte de novo, corrigir o texto e o código, trocar a data aqui e anotar no `CHANGELOG.md`. Não trocar a data sem ter aberto a fonte. "Não registrada" indica pesquisa feita antes desta tabela, sem data escrita: convém conferir na próxima vez que o assunto for mexido.
+
+| Pesquisa | Última conferência | Rever | O que conferir | Onde está |
+|---|---|---|---|---|
+| WCAG 2.2, nível AA | Não registrada | 06/2027 | Versão nova da recomendação do W3C; contraste mínimo e tamanho do alvo | `docs/accessibility.html`, `tools/check-contrast.mjs` |
+| Geist e Geist Mono | Não registrada | 06/2027 | Versão nova da fonte e licença | `assets/fonts` |
+| Lucide, base do desenho dos ícones | Não registrada | 06/2027 | Licença e mudança de desenho dos ícones em uso | `ICONS` em `scripts/utils.js` |
+
+## Antes de commitar texto
 
 Releia cada frase nova contra as regras acima. Se uma frase tiver dois-pontos seguidos de lista, um adjetivo de valor, uma metáfora ou falar com o usuário final, reescreva.
 
